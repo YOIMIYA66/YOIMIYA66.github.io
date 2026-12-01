@@ -1,10 +1,14 @@
 import { chromium } from 'playwright';
 import { spawn } from 'child_process';
+import fs from 'fs';
 import path from 'path';
 
-const ARTIFACT_DIR = 'C:/Users/86198/.gemini/antigravity-cli/brain/647cd0d5-209f-4d73-b53c-7e350e24ec9a';
+const ARTIFACT_DIR = process.env.VERIFY_ARTIFACT_DIR
+  ? path.resolve(process.env.VERIFY_ARTIFACT_DIR)
+  : path.resolve(process.cwd(), '.verify-artifacts');
 
 async function main() {
+  fs.mkdirSync(ARTIFACT_DIR, { recursive: true });
   const preview = spawn('npx', ['vite', 'preview', '--port', '4173'], { shell: true, stdio: 'pipe' });
   await new Promise(r => setTimeout(r, 1500));
 
