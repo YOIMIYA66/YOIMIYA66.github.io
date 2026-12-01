@@ -4,3 +4,4 @@ dist/
 *.log
 screenshot-*.png
 test-screenshot.js
+.verify-artifacts/
