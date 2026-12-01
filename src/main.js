@@ -5,41 +5,56 @@
   const root = document.documentElement;
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
 
-  /* ---------- 1. 语言切换 ---------- */
-  function markLang(l) {
-    document.querySelectorAll('[data-set-lang]').forEach(b => {
+  const PAGE_TITLES = {
+    zh: '吕炳荣 · Lyu Bingrong | AI 系统与大模型安全评测求职主页',
+    en: 'Lyu Bingrong (YOIMIYA66) | AI Systems & LLM Safety Evaluation Portfolio'
+  };
+
+  /* ---------- 1. 语言切换与标题/提示同步 ---------- */
+  function applyLang(l) {
+    root.setAttribute('data-lang', l);
+    root.lang = l === 'zh' ? 'zh-CN' : 'en';
+    document.title = PAGE_TITLES[l] || PAGE_TITLES.zh;
+
+    document.querySelectorAll('[data-set-lang]').forEach((b) => {
       b.setAttribute('aria-pressed', String(b.dataset.setLang === l));
+    });
+
+    document.querySelectorAll('[data-title-zh][data-title-en]').forEach((el) => {
+      el.setAttribute('title', l === 'en' ? el.dataset.titleEn : el.dataset.titleZh);
     });
   }
 
-  document.querySelectorAll('[data-set-lang]').forEach(b => {
+  document.querySelectorAll('[data-set-lang]').forEach((b) => {
     b.addEventListener('click', () => {
       const l = b.dataset.setLang;
-      root.setAttribute('data-lang', l);
-      root.lang = l === 'zh' ? 'zh-CN' : 'en';
-      markLang(l);
+      applyLang(l);
       try { localStorage.setItem('rz-lang', l); } catch (e) {}
     });
   });
 
-  // 读取已存语言
   const initialLang = root.getAttribute('data-lang') || 'zh';
-  markLang(initialLang);
+  applyLang(initialLang);
 
-  /* ---------- 2. 复制文本 ---------- */
-  document.querySelectorAll('[data-copy]').forEach(btn => {
+  /* ---------- 2. 复制文本（防连点覆盖原标签） ---------- */
+  document.querySelectorAll('[data-copy]').forEach((btn) => {
+    const note = btn.querySelector('.note') || btn;
+    const originalHtml = note.innerHTML;
+    let resetTimer = null;
+
     btn.addEventListener('click', () => {
       const text = btn.dataset.copy;
+
       function done() {
         btn.classList.add('copied');
-        const note = btn.querySelector('.note') || btn;
-        const keep = note.innerHTML;
         note.innerHTML = '<span class="zh">复制成功</span><span class="en">Copied!</span>';
-        setTimeout(() => {
+        clearTimeout(resetTimer);
+        resetTimer = setTimeout(() => {
           btn.classList.remove('copied');
-          note.innerHTML = keep;
+          note.innerHTML = originalHtml;
         }, 2000);
       }
+
       function fallback() {
         try {
           const ta = document.createElement('textarea');
@@ -55,6 +70,7 @@
           done();
         }
       }
+
       if (navigator.clipboard && navigator.clipboard.writeText) {
         navigator.clipboard.writeText(text).then(done, fallback);
       } else {
@@ -63,18 +79,20 @@
     });
   });
 
-  /* ---------- 3. 台灯与动态阴影：鼠标处更亮，纸偶和卡纸的影子往远离鼠标的方向落 ---------- */
+  /* ---------- 3. 台灯与动态阴影（批量读后再批量写，避免布局抖动） ---------- */
   const lamp = document.querySelector('.lamp');
-  const lit = Array.prototype.slice.call(document.querySelectorAll('.lit, .term, .doll, .stage, .like-badge-btn'));
+  const lit = Array.from(document.querySelectorAll('.lit, .term, .doll, .stage, .like-badge-btn'));
   let light = null;
   let lightQueued = false;
 
   function shade() {
     lightQueued = false;
     if (!light || !lamp || reduce.matches) return;
-    lamp.style.setProperty('--mx', light.x + 'px');
-    lamp.style.setProperty('--my', light.y + 'px');
+
     const vh = window.innerHeight;
+    const updates = [];
+
+    // Read phase: batch all getBoundingClientRect() measurements
     for (let i = 0; i < lit.length; i++) {
       const el = lit[i];
       const r = el.getBoundingClientRect();
@@ -83,8 +101,16 @@
       const dy = (r.top + r.height * 0.45) - light.y;
       const len = Math.max(1, Math.hypot(dx, dy));
       const s = Math.min(20, 4 + len / 60);
-      el.style.setProperty('--sx', (dx / len * s).toFixed(1) + 'px');
-      el.style.setProperty('--sy', (dy / len * s).toFixed(1) + 'px');
+      updates.push([el, (dx / len * s).toFixed(1) + 'px', (dy / len * s).toFixed(1) + 'px']);
+    }
+
+    // Write phase: batch all CSS custom property mutations
+    lamp.style.setProperty('--mx', light.x + 'px');
+    lamp.style.setProperty('--my', light.y + 'px');
+    for (let i = 0; i < updates.length; i++) {
+      const [el, sx, sy] = updates[i];
+      el.style.setProperty('--sx', sx);
+      el.style.setProperty('--sy', sy);
     }
   }
 
@@ -97,20 +123,20 @@
     }
   }
 
-  window.addEventListener('pointermove', e => aim(e.clientX, e.clientY), { passive: true });
+  window.addEventListener('pointermove', (e) => aim(e.clientX, e.clientY), { passive: true });
   window.addEventListener('scroll', () => { if (light) aim(light.x, light.y); }, { passive: true });
 
-  /* ---------- 4. 像素风桌宠伴侣 (致敬 Clawd on Desk 像素艺术) ---------- */
+  /* ---------- 4. 像素风虚拟形象 ---------- */
   const pixelCanvas = document.getElementById('pixel-canvas');
   if (pixelCanvas) {
     import('./pixel-companion.js').then(({ PixelCompanion }) => {
       window.pixelCompanion = new PixelCompanion(pixelCanvas);
-    }).catch(err => {
+    }).catch((err) => {
       console.warn('Pixel companion load fallback:', err);
     });
   }
 
-  /* ---------- 4b. 展台轻 3D 倾斜：跟随鼠标微微转动 ---------- */
+  /* ---------- 4b. 展台轻 3D 倾斜 ---------- */
   const stage = document.querySelector('.stage');
   if (stage && !reduce.matches) {
     let tiltQueued = false;
@@ -124,7 +150,7 @@
       stage.style.setProperty('--ty', (nx * 7).toFixed(2) + 'deg');
       stage.style.setProperty('--tx', (-ny * 5).toFixed(2) + 'deg');
     }
-    window.addEventListener('pointermove', e => {
+    window.addEventListener('pointermove', (e) => {
       tp = { x: e.clientX, y: e.clientY };
       if (!tiltQueued) { tiltQueued = true; requestAnimationFrame(tilt); }
     }, { passive: true });
@@ -144,7 +170,6 @@
     } catch (e) {}
     likeCountEl.textContent = likes;
 
-    // 趣味开发者感谢短语库（双语对应，纯粹赞赏与激励，不重复显示总数字）
     const THANK_MESSAGES = [
       { zh: '感谢你的认可与支持！♥', en: 'Thank you for your support! ♥' },
       { zh: '收到一份鼓励，更有动力了！✨', en: 'Energy recharged! Thanks for the boost! ✨' },
@@ -155,26 +180,16 @@
     let msgIndex = 0;
     let tooltipTimer = null;
 
-    function resetTooltip() {
-      egg.classList.remove('show-tooltip');
-    }
-
     likeBtn.addEventListener('click', () => {
       likes++;
-      try {
-        localStorage.setItem('yoimiya_likes', likes);
-      } catch (e) {}
+      try { localStorage.setItem('yoimiya_likes', String(likes)); } catch (e) {}
       likeCountEl.textContent = likes;
 
-      // 1. 按钮弹性微跳动与心跳重触发
       likeBtn.classList.remove('popped');
-      void likeBtn.offsetWidth; // trigger reflow
+      void likeBtn.offsetWidth;
       likeBtn.classList.add('popped');
-      setTimeout(() => {
-        likeBtn.classList.remove('popped');
-      }, 400);
+      setTimeout(() => { likeBtn.classList.remove('popped'); }, 400);
 
-      // 2. 弹出双语感谢气泡（干净清晰，无浮字重叠）
       const item = THANK_MESSAGES[msgIndex % THANK_MESSAGES.length];
       msgIndex++;
       if (tooltipZh) tooltipZh.textContent = item.zh;
@@ -183,21 +198,36 @@
       egg.classList.add('show-tooltip');
       clearTimeout(tooltipTimer);
       tooltipTimer = setTimeout(() => {
-        resetTooltip();
+        egg.classList.remove('show-tooltip');
       }, 2500);
     });
   }
 
-  /* ---------- 6. 悬浮回到顶部按钮 ---------- */
+  /* ---------- 6. 吸顶刊头状态回退（Firefox/Safari 等未支持 scroll-state 浏览器） ---------- */
+  const mastWrap = document.querySelector('.mast-wrap');
+  if (mastWrap && !(window.CSS && CSS.supports && CSS.supports('container-type', 'scroll-state'))) {
+    const stuckObserver = new IntersectionObserver(
+      ([entry]) => {
+        mastWrap.classList.toggle('is-stuck', entry.intersectionRatio < 1);
+      },
+      { threshold: [1], rootMargin: '-1px 0px 0px 0px' }
+    );
+    stuckObserver.observe(mastWrap);
+  }
+
+  /* ---------- 7. 悬浮回到顶部按钮与焦点保护 ---------- */
   const backTop = document.getElementById('back-top');
+  const mainRegion = document.querySelector('main');
   if (backTop) {
     let scrollQueued = false;
     function checkScroll() {
       scrollQueued = false;
-      if (window.scrollY > 420) {
-        backTop.classList.add('show');
-      } else {
-        backTop.classList.remove('show');
+      const shouldShow = window.scrollY > 420;
+      const wasFocused = document.activeElement === backTop;
+      backTop.classList.toggle('show', shouldShow);
+      if (!shouldShow && wasFocused && mainRegion) {
+        mainRegion.setAttribute('tabindex', '-1');
+        mainRegion.focus({ preventScroll: true });
       }
     }
     window.addEventListener('scroll', () => {
@@ -207,25 +237,51 @@
       }
     }, { passive: true });
     backTop.addEventListener('click', () => {
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+      window.scrollTo({ top: 0, behavior: reduce.matches ? 'auto' : 'smooth' });
+    });
+    backTop.addEventListener('focusout', (e) => {
+      if (!backTop.classList.contains('show') && !e.relatedTarget && mainRegion) {
+        mainRegion.setAttribute('tabindex', '-1');
+        mainRegion.focus({ preventScroll: true });
+      }
     });
   }
 
-  /* ---------- 7. 顶部栏目导航高亮跟踪 (ScrollSpy) ---------- */
-  const navLinks = document.querySelectorAll('.nav a[href^="#"]');
-  const sections = Array.from(navLinks).map(a => document.querySelector(a.getAttribute('href'))).filter(Boolean);
+  /* ---------- 8. 顶部栏目导航高亮跟踪（含页底联系栏兜底） ---------- */
+  const navLinks = Array.from(document.querySelectorAll('.nav a[href^="#"]'));
+  const sections = navLinks.map((a) => document.querySelector(a.getAttribute('href'))).filter(Boolean);
 
-  if (navLinks.length && sections.length && 'IntersectionObserver' in window) {
-    const navObserver = new IntersectionObserver((entries) => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          const id = '#' + entry.target.id;
-          navLinks.forEach(a => {
-            a.classList.toggle('active', a.getAttribute('href') === id);
-          });
+  function setActiveNav(id) {
+    navLinks.forEach((a) => {
+      a.classList.toggle('active', a.getAttribute('href') === id);
+    });
+  }
+
+  if (navLinks.length && sections.length) {
+    if ('IntersectionObserver' in window) {
+      const navObserver = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            setActiveNav('#' + entry.target.id);
+          }
+        });
+      }, { rootMargin: '-18% 0px -65% 0px' });
+      sections.forEach((sec) => navObserver.observe(sec));
+    }
+
+    let spyQueued = false;
+    window.addEventListener('scroll', () => {
+      if (spyQueued) return;
+      spyQueued = true;
+      requestAnimationFrame(() => {
+        spyQueued = false;
+        const nearBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 40;
+        if (nearBottom) {
+          setActiveNav('#' + sections[sections.length - 1].id);
+        } else if (window.scrollY < 160) {
+          setActiveNav('');
         }
       });
-    }, { rootMargin: '-15% 0px -70% 0px' });
-    sections.forEach(sec => navObserver.observe(sec));
+    }, { passive: true });
   }
 })();

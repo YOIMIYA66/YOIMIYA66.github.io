@@ -5,3 +5,4 @@ dist/
 screenshot-*.png
 test-screenshot.js
 .verify-artifacts/
+__pycache__/

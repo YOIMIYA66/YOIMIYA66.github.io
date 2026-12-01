@@ -33,7 +33,7 @@ def get_fonts():
 
 def create_work02_eye_showcase():
     f = get_fonts()
-    raw_arch = Image.open('public/assets/eye-detection-architecture.png').convert('RGB')
+    raw_arch = Image.open('scripts/source-assets/eye-detection-architecture.png').convert('RGB')
     
     # 1. Cleanly crop out empty white padding on left (x<100) and right (x>1175)
     # Bounding box of content: (107, 67, 1167, 535)
@@ -63,7 +63,7 @@ def create_work02_eye_showcase():
     # === Section Header ===
     sec_top = 50
     draw.rectangle([margin_x, sec_top, margin_x + inner_w, sec_top + 28], fill=(16, 24, 39, 255))
-    draw.text((margin_x + 12, sec_top + 6), "“明眸八极”双眼孪生权重共享卷积主干网络 (Weight-shared Twin CNN) 与特征交叉融合架构", fill=(56, 189, 248, 255), font=f['zh_title'])
+    draw.text((margin_x + 12, sec_top + 6), "“明眸八疾”双眼孪生权重共享卷积主干网络 (Weight-shared Twin CNN) 与特征交叉融合架构", fill=(56, 189, 248, 255), font=f['zh_title'])
     
     # === Main Architecture Card ===
     arch_card_top = sec_top + 28
@@ -107,7 +107,8 @@ def create_work02_eye_showcase():
         draw.text((cx + 18, bar_top + 33), val, fill=color, font=f['zh_tag'])
         
     canvas.save('public/assets/work02-vision-showcase.png', 'PNG', optimize=True)
-    print("Created cropped work02-vision-showcase.png successfully!")
+    canvas.convert('RGB').save('public/assets/work02-vision-showcase.webp', 'WEBP', quality=90, method=6)
+    print("Created cropped work02-vision-showcase.png and .webp successfully!")
 
 if __name__ == '__main__':
     create_work02_eye_showcase()
