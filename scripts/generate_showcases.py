@@ -38,7 +38,7 @@ except ImportError:
 
 def create_work03():
     f = get_fonts()
-    kaggle_img = Image.open('public/assets/kaggle-medals-record.png').convert('RGBA')
+    kaggle_img = Image.open('scripts/source-assets/kaggle-medals-record.png').convert('RGBA')
     
     canvas_w, canvas_h = 1000, 480
     canvas = Image.new('RGBA', (canvas_w, canvas_h), (13, 17, 23, 255))
@@ -116,7 +116,8 @@ def create_work03():
     draw.text((col3_x + 16, b_top + 98), "腾讯推荐多任务表征与大规模召回", fill=(148, 163, 184, 255), font=f['zh_body'])
 
     canvas.save('public/assets/work03-kaggle-showcase.png', 'PNG', optimize=True)
-    print("Created work03-kaggle-showcase.png successfully!")
+    canvas.convert('RGB').save('public/assets/work03-kaggle-showcase.webp', 'WEBP', quality=90, method=6)
+    print("Created work03-kaggle-showcase.png and .webp successfully!")
 
 if __name__ == '__main__':
     create_work02()

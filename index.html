@@ -20,9 +20,9 @@
 <link rel="icon" type="image/svg+xml" href="./favicon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="preload" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..900;1,9..144,400..900&family=Newsreader:ital,opsz,wght@0,6..72,300..800;1,6..72,300..800&family=Geist+Mono:wght@400;500;600&family=Noto+Serif+SC:wght@400;500;600;700;900&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'">
+<link rel="preload" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400..800;1,6..72,400..800&family=Geist+Mono:wght@400;500;600;700&family=Noto+Serif+SC:wght@400;600;700&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'">
 <noscript>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..900;1,9..144,400..900&family=Newsreader:ital,opsz,wght@0,6..72,300..800;1,6..72,300..800&family=Geist+Mono:wght@400;500;600&family=Noto+Serif+SC:wght@400;500;600;700;900&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400..800;1,6..72,400..800&family=Geist+Mono:wght@400;500;600;700&family=Noto+Serif+SC:wght@400;600;700&display=swap">
 </noscript>
 <script type="application/ld+json">
 {
@@ -63,6 +63,9 @@
   }
   document.documentElement.setAttribute("data-lang", l);
   document.documentElement.lang = l === "zh" ? "zh-CN" : "en";
+  if (l === "en") {
+    document.title = "Lyu Bingrong (YOIMIYA66) | AI Systems & LLM Safety Evaluation Portfolio";
+  }
 })();
 </script>
 <link rel="stylesheet" href="./src/style.css">
@@ -71,29 +74,31 @@
 <!-- 台灯：鼠标处更亮、远处稍暗 -->
 <div class="lamp" aria-hidden="true"></div>
 
-<div class="page">
-  <!-- ===== 刊头 ===== -->
-  <header class="mast" id="top">
-    <div class="brand-group">
-      <a class="logo" href="#top"><span class="px-spark" aria-hidden="true"></span>Lyu Bingrong</a>
-      <span class="pixel-sys-tag">
-        <span class="pixel-led-sm" style="background:#10B981;" aria-hidden="true"></span>
-        <span class="zh">STATUS: READY · 随时到岗</span>
-        <span class="en">STATUS: READY · AVAILABLE</span>
-      </span>
-    </div>
-    <nav class="nav" aria-label="栏目 / Sections">
-      <a href="#about"><span class="zh">关于</span><span class="en">About</span></a>
-      <a href="#work"><span class="zh">作品</span><span class="en">Work</span></a>
-      <a href="#experience"><span class="zh">经历</span><span class="en">Experience</span></a>
-      <a href="#honors"><span class="zh">荣誉</span><span class="en">Honors</span></a>
-      <a href="#contact"><span class="zh">联系</span><span class="en">Contact</span></a>
-    </nav>
-    <div class="lang" role="group" aria-label="语言 / Language">
-      <button type="button" id="lang-zh" data-set-lang="zh" aria-pressed="false">中</button>
-      <button type="button" id="lang-en" data-set-lang="en" aria-pressed="false">EN</button>
-    </div>
-  </header>
+<div class="page" id="top">
+  <!-- ===== 刊头（吸顶状态感知容器） ===== -->
+  <div class="mast-wrap">
+    <header class="mast">
+      <div class="brand-group">
+        <a class="logo" href="#top"><span class="px-spark" aria-hidden="true"></span>Lyu Bingrong</a>
+        <span class="pixel-sys-tag">
+          <span class="pixel-led-sm pixel-led--emerald" aria-hidden="true"></span>
+          <span class="zh">STATUS: READY · 随时到岗</span>
+          <span class="en">STATUS: READY · AVAILABLE</span>
+        </span>
+      </div>
+      <nav class="nav" aria-label="栏目 / Sections">
+        <a href="#about"><span class="zh">关于</span><span class="en">About</span></a>
+        <a href="#work"><span class="zh">作品</span><span class="en">Work</span></a>
+        <a href="#experience"><span class="zh">经历</span><span class="en">Experience</span></a>
+        <a href="#honors"><span class="zh">荣誉</span><span class="en">Honors</span></a>
+        <a href="#contact"><span class="zh">联系</span><span class="en">Contact</span></a>
+      </nav>
+      <div class="lang" role="group" aria-label="语言 / Language">
+        <button type="button" id="lang-zh" data-set-lang="zh" aria-pressed="false">中</button>
+        <button type="button" id="lang-en" data-set-lang="en" aria-pressed="false">EN</button>
+      </div>
+    </header>
+  </div>
 
   <main>
     <!-- ===== 封面故事 ===== -->
@@ -138,7 +143,7 @@
         </dl>
         <p class="links">
           <a class="go" href="#work"><span class="zh">阅览作品 ↓</span><span class="en">See my work ↓</span></a>
-          <a class="print-btn" href="./resume.pdf" download="吕炳荣-简历.pdf" target="_blank" title="下载吕炳荣的个人简历 (PDF)">
+          <a class="print-btn" href="./resume.pdf" download="吕炳荣-简历.pdf" target="_blank" rel="noopener" title="下载吕炳荣的个人简历 (PDF)" data-title-zh="下载吕炳荣的个人简历 (PDF)" data-title-en="Download Lyu Bingrong's Resume (PDF)">
             <svg class="dl-icon" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <path d="M2.5 11v2.5a.5.5 0 0 0 .5.5h10a.5.5 0 0 0 .5-.5V11"/>
               <polyline points="4.5 7.5 8 11 11.5 7.5"/>
@@ -159,21 +164,21 @@
         </p>
       </div>
 
-      <!-- 右侧展台：像素风开发者伙伴 (致敬 Clawd on Desk 开源桌宠美学) -->
+      <!-- 右侧展台：16-bit 像素风开发者伙伴 -->
       <figure class="plate">
         <div class="stage lit">
           <div class="stage-bar">
             <span class="stage-tag">
-              <span class="pixel-led-sm" style="background:#10B981;"></span>
+              <span class="pixel-led-sm pixel-led--emerald" aria-hidden="true"></span>
               <span class="zh">小吕正在coding</span>
               <span class="en">Lyu is coding...</span>
             </span>
             <span class="stage-mode">HOVER &amp; CLICK</span>
           </div>
-          <button class="doll" type="button" id="doll" aria-label="Interactive Pixel Avatar">
+          <button class="doll" type="button" id="doll" aria-label="Interactive 16-bit Pixel Avatar">
             <span class="zh vh">小吕的 16-bit 像素虚拟形象，点击互动</span>
             <span class="en vh">Lyu's 16-bit pixel avatar. Click to interact</span>
-            <canvas id="pixel-canvas" width="80" height="80" style="width:100%;height:100%;image-rendering:pixelated;image-rendering:crisp-edges;display:block;"></canvas>
+            <canvas id="pixel-canvas" width="96" height="96"></canvas>
           </button>
         </div>
         <figcaption class="caption">
@@ -252,7 +257,7 @@
             <span class="en">Core Capabilities &amp; Technical Stack</span>
           </div>
           <span class="skills-status">
-            <span class="pixel-led-sm" style="background:#10B981;"></span>
+            <span class="pixel-led-sm pixel-led--emerald" aria-hidden="true"></span>
             <span>4 DOMAINS · FULL-STACK</span>
           </span>
         </div>
@@ -380,7 +385,7 @@
           <span class="zh"><span class="pixel-chip flagship-chip">FLAGSHIP · 标杆项目</span> 作品 01 · 核心维护者 (Maintainer) · 66 Merged PRs</span>
           <span class="en"><span class="pixel-chip flagship-chip">FLAGSHIP PROJECT</span> Work 01 · Core Maintainer · 66 Merged PRs</span>
         </p>
-        <h3 class="ftitle">Clawd on Desk <span class="pixel-badge star-badge"><span class="p-dot gold"></span>★ 6,500+ STARS</span> <span class="pixel-badge" style="background:#EEF2FF;border-color:var(--ink);color:#4338CA;"><span class="p-dot" style="background:#6366F1;"></span>XERJ ★16.8K 官方参考语料</span></h3>
+        <h3 class="ftitle">Clawd on Desk <span class="pixel-badge star-badge"><span class="p-dot gold"></span>★ 6,500+ STARS</span> <span class="pixel-badge xerj-badge"><span class="p-dot indigo"></span><span class="zh">XERJ ★16.8K 官方参考语料</span><span class="en">XERJ ★16.8K Reference Corpus</span></span></h3>
         <p class="dek">
           <span class="zh">把 26 款主流 AI 编程工具的工作状态、等待与权限请求可视化的轻量桌面伴侣：支持 Claude Code、Codex、Cursor、Gemini 等主流 Agent，提供统一配置架构、运行时多 Agent 异步 Hook、多屏 DPI 自适应，已上架 Windows 官方包管理器 winget。</span>
           <span class="en">A cross-platform desktop companion visualizing the working, waiting, and approval states of 26 AI coding agents including Claude Code, Codex, Cursor, and Gemini. Features a unified settings architecture, multi-agent async hooks, and official winget distribution.</span>
@@ -393,24 +398,24 @@
               <div class="monitor-card">
                 <div class="monitor-header">
                   <span class="stage-tag"><span class="p-dot green"></span>AGENT_SYS · DESKTOP_RUNTIME</span>
-                  <span class="pixel-led-sm" style="background:#5E8C4A;"></span>
+                  <span class="pixel-led-sm pixel-led--ok" aria-hidden="true"></span>
                 </div>
                 <div class="monitor-glyph" aria-label="Clawd on Desk Icon">
-                  <img class="clawd-crab-img" src="./assets/clawd-icon.png" width="56" height="56" alt="Clawd on Desk Icon">
+                  <img class="clawd-crab-img" src="./assets/clawd-icon.png" width="56" height="56" alt="Clawd on Desk Icon" loading="lazy" decoding="async">
                 </div>
                 <div class="monitor-name">Clawd on Desk</div>
                 <div class="monitor-desc">Multi-Agent Coding Desktop Companion</div>
                 <div class="monitor-footer">
-                  <span class="pixel-led-sm" style="background:#10B981;"></span>
+                  <span class="pixel-led-sm pixel-led--emerald" aria-hidden="true"></span>
                   <div class="monitor-footer-lines">
                     <span>AGENT_HOOKS: [26/26 ACTIVE]</span>
-                    <span class="monitor-footer-highlight" style="color:#34D399;">6,500+ STARS · AGPL-3.0 LICENSED</span>
+                    <span class="monitor-footer-highlight">6,500+ STARS · AGPL-3.0 LICENSED</span>
                   </div>
                 </div>
               </div>
             </div>
             <figcaption class="caption">
-              <div class="caption-chip"><span class="pixel-chip"><span class="pixel-led-sm" style="background:#10B981;"></span>STATUS: OK</span></div>
+              <div class="caption-chip"><span class="pixel-chip"><span class="pixel-led-sm pixel-led--emerald" aria-hidden="true"></span>STATUS: OK</span></div>
               <div class="caption-desc">
                 <span class="zh">跨平台多端运行伴侣与实时状态机</span>
                 <span class="en">Cross-platform companion &amp; real-time state machine</span>
@@ -422,10 +427,10 @@
             <dl class="data">
               <div><dt>GitHub stars</dt><dd>6,500+</dd></div>
               <div><dt><span class="zh">核心 PR 提交已合并</span><span class="en">Merged PRs</span></dt><dd>66</dd></div>
-              <div><dt><span class="zh">个正式发布版本</span><span class="en">releases</span></dt><dd>38</dd></div>
-              <div><dt><span class="zh">全平台累计下载</span><span class="en">downloads</span></dt><dd><span class="zh">11.54万+</span><span class="en">115.4k+</span></dd></div>
-              <div><dt><span class="zh">款主流 AI 工具接入</span><span class="en">AI coding tools</span></dt><dd>26</dd></div>
-              <div><dt><span class="zh">种界面语言支持</span><span class="en">UI languages</span></dt><dd>7</dd></div>
+              <div><dt><span class="zh">个正式发布版本</span><span class="en">Releases</span></dt><dd>38</dd></div>
+              <div><dt><span class="zh">全平台累计下载</span><span class="en">Downloads</span></dt><dd><span class="zh">11.54万+</span><span class="en">115.4k+</span></dd></div>
+              <div><dt><span class="zh">款主流 AI 工具接入</span><span class="en">AI Coding Tools</span></dt><dd>26</dd></div>
+              <div><dt><span class="zh">种界面语言支持</span><span class="en">UI Languages</span></dt><dd>7</dd></div>
             </dl>
             <p class="asof">
               <span class="zh">开源项目代码与社区数据持续同步 · 核心贡献涵盖全局设置架构与 Agent Hooks</span>
@@ -454,17 +459,20 @@
               <div class="showcase-bar">
                 <div class="showcase-dots"><i></i><i></i><i></i></div>
                 <span class="showcase-title">
-                  <span class="pixel-led-sm" style="background:#10B981;" aria-hidden="true"></span>
+                  <span class="pixel-led-sm pixel-led--emerald" aria-hidden="true"></span>
                   <span class="zh">桌面实机运行 · 会话状态切换</span>
                   <span class="en">Runtime Demo · Agent States</span>
                 </span>
               </div>
               <div class="showcase-screen">
-                <img class="clawd-hero-img" src="./assets/clawd-hero.gif" width="1040" height="500" alt="Clawd on Desk 实时桌面运行动效" loading="lazy">
+                <picture>
+                  <source srcset="./assets/clawd-hero-poster.webp" type="image/webp" media="(prefers-reduced-motion: reduce)">
+                  <img class="clawd-hero-img" src="./assets/clawd-hero.webp" width="1040" height="500" alt="Clawd on Desk 实时桌面运行动效" loading="lazy" decoding="async" fetchpriority="low">
+                </picture>
               </div>
             </div>
             <figcaption class="caption">
-              <div class="caption-chip"><span class="pixel-chip"><span class="pixel-led-sm" style="background:#10B981;"></span>DESKTOP RUNTIME</span></div>
+              <div class="caption-chip"><span class="pixel-chip"><span class="pixel-led-sm pixel-led--emerald" aria-hidden="true"></span>DESKTOP RUNTIME</span></div>
               <div class="caption-desc">
                 <span class="zh">Clawd on Desk 界面动效实录：右下角像素桌宠实时感知 Claude Code 会话状态与休眠唤醒</span>
                 <span class="en">Clawd on Desk in action: pixel companion reacting to Claude Code sessions, waiting, and working states</span>
@@ -476,17 +484,14 @@
           <div class="xerj-showcase-card lit">
             <div class="xerj-card-header">
               <div class="xerj-badge-row">
-                <span class="pixel-chip" style="background:#4F46E5;color:#FFFFFF;border-color:var(--ink);">🛰️ XERJ CORPUS HUB · ★16.8K</span>
+                <span class="pixel-chip pixel-chip--xerj">🛰️ XERJ CORPUS HUB · ★16.8K</span>
                 <span class="xerj-status-tag">PINNED WORKED-EXAMPLE</span>
               </div>
-              <span class="pixel-led-sm" style="background:#6366F1;" aria-hidden="true"></span>
+              <span class="pixel-led-sm pixel-led--indigo" aria-hidden="true"></span>
             </div>
 
             <div class="xerj-card-body">
-              <h4 class="xerj-card-title">
-                <span class="zh">Selected Reference Corpus by XERJ (★16.8K)</span>
-                <span class="en">Selected Reference Corpus by XERJ (★16.8K)</span>
-              </h4>
+              <h4 class="xerj-card-title">Selected Reference Corpus by XERJ (★16.8K)</h4>
               <p class="xerj-subtitle">
                 <span class="zh">核心架构提交入选 AI 搜索引擎官方智能体范式参考语料</span>
                 <span class="en">Architectural Commit Pinned as AI Coding Agent Reference Corpus</span>
@@ -520,7 +525,8 @@
                   <span class="en">View XERJ Hub Entry ↗</span>
                 </a>
                 <a href="https://github.com/rullerzhou-afk/clawd-on-desk/commit/a86f96e6f4c44beb3c47b219aaee1c1b2ac6cd0c" target="_blank" rel="noopener" class="proof-card-link">
-                  <span>查看 Commit <code>a86f96e</code> ↗</span>
+                  <span class="zh">查看 Commit <code>a86f96e</code> ↗</span>
+                  <span class="en">View Commit <code>a86f96e</code> ↗</span>
                 </a>
               </div>
             </div>
@@ -548,10 +554,10 @@
         <div class="reading">
           <h4><span class="zh">延伸阅读</span><span class="en">Further reading</span></h4>
           <ul>
-            <li><a href="https://github.com/rullerzhou-afk/clawd-on-desk" target="_blank" rel="noopener">GitHub 仓库 ↗</a></li>
+            <li><a href="https://github.com/rullerzhou-afk/clawd-on-desk" target="_blank" rel="noopener"><span class="zh">GitHub 仓库</span><span class="en">GitHub Repo</span> ↗</a></li>
             <li><a href="https://github.com/rullerzhou-afk/clawd-on-desk/pulls?q=is%3Apr+author%3AYOIMIYA66" target="_blank" rel="noopener"><span class="zh">我的 66 个已合并 PR 记录</span><span class="en">My 66 Merged PRs</span> ↗</a></li>
             <li><a href="https://github.com/rullerzhou-afk/clawd-on-desk/releases" target="_blank" rel="noopener"><span class="zh">版本发布日志</span><span class="en">Releases</span> ↗</a></li>
-            <li><a href="https://ossinsight.io/analyze/rullerzhou-afk/clawd-on-desk" target="_blank" rel="noopener">OSSInsight 数据分析 ↗</a></li>
+            <li><a href="https://ossinsight.io/analyze/rullerzhou-afk/clawd-on-desk" target="_blank" rel="noopener"><span class="zh">OSSInsight 数据分析</span><span class="en">OSSInsight Analytics</span> ↗</a></li>
           </ul>
         </div>
       </article>
@@ -574,17 +580,20 @@
               <div class="showcase-bar">
                 <div class="showcase-dots"><i></i><i></i><i></i></div>
                 <span class="showcase-title">
-                  <span class="pixel-led-sm" style="background:#0284C7;" aria-hidden="true"></span>
+                  <span class="pixel-led-sm pixel-led--cyan" aria-hidden="true"></span>
                   <span class="zh">“明眸八疾”双眼孪生主干网络与特征融合原理拓扑</span>
                   <span class="en">Mingmou Baji: Bilateral Twin CNN &amp; Feature Fusion Architecture</span>
                 </span>
               </div>
               <div class="showcase-screen">
-                <img class="showcase-img" src="./assets/work02-vision-showcase.png" width="1100" height="640" alt="“明眸八疾”双眼孪生权重共享卷积主干网络与特征交叉融合架构原理示意图" loading="lazy">
+                <picture>
+                  <source srcset="./assets/work02-vision-showcase.webp" type="image/webp">
+                  <img class="showcase-img" src="./assets/work02-vision-showcase.png" width="1100" height="640" alt="“明眸八疾”双眼孪生权重共享卷积主干网络与特征交叉融合架构原理示意图" loading="lazy" decoding="async" fetchpriority="low">
+                </picture>
               </div>
             </div>
             <figcaption class="caption">
-              <div class="caption-chip"><span class="pixel-chip"><span class="pixel-led-sm" style="background:#0284C7;"></span>CLINICAL OPHTHALMIC AI</span></div>
+              <div class="caption-chip"><span class="pixel-chip"><span class="pixel-led-sm pixel-led--cyan" aria-hidden="true"></span>CLINICAL OPHTHALMIC AI</span></div>
               <div class="caption-desc">
                 <span class="zh">双眼孪生权重共享主干网络 (Weight-shared Backbone) 与跨眼特征交叉融合拓扑架构 (综合多病种 AUC 98.4%)</span>
                 <span class="en">Bilateral weight-shared twin CNN topology &amp; cross-eye feature fusion architecture (AUC 98.4%)</span>
@@ -594,11 +603,11 @@
 
           <div>
             <dl class="data">
-              <div><dt><span class="zh">国家级竞赛奖项</span><span class="en">National titles</span></dt><dd>2 项</dd></div>
+              <div><dt><span class="zh">国家级竞赛奖项</span><span class="en">National titles</span></dt><dd><span class="zh">2 项</span><span class="en">2 Awards</span></dd></div>
               <div><dt><span class="zh">多病种综合诊断 AUC</span><span class="en">Multi-label AUC</span></dt><dd>98.4%</dd></div>
-              <div><dt><span class="zh">眼底病种解耦诊断</span><span class="en">Retinal diseases</span></dt><dd>8 类</dd></div>
+              <div><dt><span class="zh">眼底病种解耦诊断</span><span class="en">Retinal diseases</span></dt><dd><span class="zh">8 类</span><span class="en">8 Classes</span></dd></div>
               <div><dt><span class="zh">双眼对称特征融合</span><span class="en">Bilateral fusion</span></dt><dd>Cross-Eye</dd></div>
-              <div><dt><span class="zh">累计评测医学样本</span><span class="en">Evaluated samples</span></dt><dd>10万+ 张</dd></div>
+              <div><dt><span class="zh">累计评测医学样本</span><span class="en">Evaluated samples</span></dt><dd><span class="zh">10万+ 张</span><span class="en">100k+</span></dd></div>
               <div><dt><span class="zh">端侧平均推理延迟</span><span class="en">Edge inference</span></dt><dd>&lt;18ms</dd></div>
             </dl>
             <p class="asof">
@@ -607,8 +616,8 @@
             </p>
 
             <div class="proof-bar">
-              <div style="display:inline-flex;align-items:center;gap:8px;">
-                <span class="pixel-led-sm" style="background:#0284C7;" aria-hidden="true"></span>
+              <div class="proof-bar-label">
+                <span class="pixel-led-sm pixel-led--cyan" aria-hidden="true"></span>
                 <span class="proof-bar-text">
                   <span class="zh">“挑战杯”国赛一等奖官方报道</span>
                   <span class="en">CERTIFIED NATIONAL 1ST PRIZE</span>
@@ -666,17 +675,20 @@
               <div class="showcase-bar">
                 <div class="showcase-dots"><i></i><i></i><i></i></div>
                 <span class="showcase-title">
-                  <span class="pixel-led-sm" style="background:#D97706;" aria-hidden="true"></span>
+                  <span class="pixel-led-sm pixel-led--amber" aria-hidden="true"></span>
                   <span class="zh">Kaggle 国际竞赛奖牌与全球战绩看板</span>
                   <span class="en">Kaggle Medals &amp; Global Standings</span>
                 </span>
               </div>
               <div class="showcase-screen">
-                <img class="showcase-img" src="./assets/work03-kaggle-showcase.png" width="1000" height="480" alt="Kaggle 国际竞赛奖牌与全球战绩看板" loading="lazy">
+                <picture>
+                  <source srcset="./assets/work03-kaggle-showcase.webp" type="image/webp">
+                  <img class="showcase-img" src="./assets/work03-kaggle-showcase.png" width="1000" height="480" alt="Kaggle 国际竞赛奖牌与全球战绩看板" loading="lazy" decoding="async" fetchpriority="low">
+                </picture>
               </div>
             </div>
             <figcaption class="caption">
-              <div class="caption-chip"><span class="pixel-chip"><span class="pixel-led-sm" style="background:#D97706;"></span>VERIFIED STANDINGS</span></div>
+              <div class="caption-chip"><span class="pixel-chip"><span class="pixel-led-sm pixel-led--amber" aria-hidden="true"></span>VERIFIED STANDINGS</span></div>
               <div class="caption-desc">
                 <span class="zh">Deep Past 铜牌 (Rank 141/2,674 · 前 5.3%) · NVIDIA Nemotron 铜牌 (Rank 256/4,185 · 前 6.1%) · KDD Cup 全球前 8.5%</span>
                 <span class="en">Deep Past Bronze (141/2,674 · Top 5.3%) · Nemotron Bronze (256/4,185 · Top 6.1%) · KDD Cup Top 8.5%</span>
@@ -687,11 +699,11 @@
           <div>
             <dl class="data">
               <div><dt><span class="zh">阿卡德古语翻译排位</span><span class="en">Deep Past Rank</span></dt><dd>Top 5.3%</dd></div>
-              <div><dt><span class="zh">Nemotron 推理排位</span><span class="en">Nemotron reasoning</span></dt><dd>Top 6.1%</dd></div>
-              <div><dt><span class="zh">KDD Cup 推荐全球排位</span><span class="en">KDD Cup global rank</span></dt><dd>Top 8.5%</dd></div>
-              <div><dt><span class="zh">Kaggle 国际竞赛奖牌</span><span class="en">Kaggle medals</span></dt><dd>2× 铜牌</dd></div>
+              <div><dt><span class="zh">Nemotron 推理排位</span><span class="en">Nemotron Reasoning</span></dt><dd>Top 6.1%</dd></div>
+              <div><dt><span class="zh">KDD Cup 推荐全球排位</span><span class="en">KDD Cup Global Rank</span></dt><dd>Top 8.5%</dd></div>
+              <div><dt><span class="zh">Kaggle 国际竞赛奖牌</span><span class="en">Kaggle Medals</span></dt><dd><span class="zh">2× 铜牌</span><span class="en">2× Bronze</span></dd></div>
               <div><dt><span class="zh">阿卡德古语翻译 BLEU</span><span class="en">Translation BLEU</span></dt><dd>38.2</dd></div>
-              <div><dt><span class="zh">竞赛评测提交验证率</span><span class="en">Verified submissions</span></dt><dd>100%</dd></div>
+              <div><dt><span class="zh">竞赛评测提交验证率</span><span class="en">Verified Submissions</span></dt><dd>100%</dd></div>
             </dl>
             <p class="asof">
               <span class="zh">Kaggle @lvbingrong 国际官方认证提交 · 腾讯 TAAC × KDD Cup 2026 前 8.5% (160 / 1,873)</span>
@@ -699,8 +711,8 @@
             </p>
 
             <div class="proof-bar">
-              <div style="display:inline-flex;align-items:center;gap:8px;">
-                <span class="pixel-led-sm" style="background:#D97706;" aria-hidden="true"></span>
+              <div class="proof-bar-label">
+                <span class="pixel-led-sm pixel-led--amber" aria-hidden="true"></span>
                 <span class="proof-bar-text">
                   <span class="zh">Kaggle 官方认证战绩</span>
                   <span class="en">VERIFIED KAGGLE PROFILE</span>
@@ -716,17 +728,17 @@
 
         <div class="points">
           <div>
-            <h4><small><span class="pixel-chip">NVIDIA</span>Kaggle 铜牌</small><span class="zh">Nemotron 模型推理挑战赛</span><span class="en">Nemotron Reasoning (Top 6.1%)</span></h4>
+            <h4><small><span class="pixel-chip">NVIDIA</span><span class="zh">Kaggle 铜牌</span><span class="en">Kaggle Bronze</span></small><span class="zh">Nemotron 模型推理挑战赛</span><span class="en">Nemotron Reasoning (Top 6.1%)</span></h4>
             <p class="zh">Kaggle 国际铜牌（Rank 256 / 4,185 · 全球前 6.1% · 2026.06）。针对前沿大语言模型构建测试时提示搜索策略（Test-Time Search）与细粒度思维链剪枝，显著提升复杂逻辑与规则推理的泛化准确率。</p>
             <p class="en">Kaggle Bronze Medal (Rank 256 / 4,185 · Top 6.1% · 2026.06). Engineered test-time reasoning search and chain-of-thought pruning to boost frontier LLM logic extrapolation.</p>
           </div>
           <div>
-            <h4><small><span class="pixel-chip">NLP</span>Kaggle 铜牌</small><span class="zh">Deep Past 阿卡德语低资源英译</span><span class="en">Low-Resource Translation</span></h4>
+            <h4><small><span class="pixel-chip">NLP</span><span class="zh">Kaggle 铜牌</span><span class="en">Kaggle Bronze</span></small><span class="zh">Deep Past 阿卡德语低资源英译</span><span class="en">Low-Resource Translation</span></h4>
             <p class="zh">Kaggle 国际铜牌（Rank 141 / 2,674 · 全球前 5.3% · 2026.03）。针对稀缺古代语料开展半监督数据增强与参数高效微调（PEFT/LoRA），有效攻克极小样本泛化难题，提升 BLEU 与语义一致性。</p>
             <p class="en">Kaggle Bronze Medal (Rank 141 / 2,674 · Top 5.3% · 2026.03). Designed synthetic data augmentation and PEFT/LoRA fine-tuning for rare ancient cuneiform languages.</p>
           </div>
           <div>
-            <h4><small><span class="pixel-chip">KDD CUP</span>全球前 8.5%</small><span class="zh">TAAC × KDD Cup 2026 腾讯赛</span><span class="en">Tencent Uni-Rec Challenge</span></h4>
+            <h4><small><span class="pixel-chip">KDD CUP</span><span class="zh">全球前 8.5%</span><span class="en">Global Top 8.5%</span></small><span class="zh">TAAC × KDD Cup 2026 腾讯赛</span><span class="en">Tencent Uni-Rec Challenge</span></h4>
             <p class="zh">全球总排名前 8.5%（160 / 1,873 · 2026.05）。在腾讯大规模异构推荐基准中构建多任务特征交叉与深层表征模型，实现高并发场景下的精准度量与召回。</p>
             <p class="en">Global Top 8.5% (160 / 1,873 · 2026.05). Built multi-task representation models on Tencent's unified recommendation benchmark for high-throughput precision ranking.</p>
           </div>
@@ -752,7 +764,7 @@
       <div class="wins">
         <div>
           <small><span class="pixel-chip">BAAI</span> <span class="zh">实习单位</span><span class="en">Organization</span></small>
-          <b>BAAI 智源</b>
+          <b><span class="zh">BAAI 智源</span><span class="en">BAAI</span></b>
           <p><span class="zh">北京智源人工智能研究院 · 智能评测组</span><span class="en">Beijing Academy of Artificial Intelligence</span></p>
         </div>
         <div>
@@ -839,7 +851,7 @@
       <div class="top-honors-grid">
         <div class="top-honor-card lit">
           <div class="top-honor-badge">
-            <span class="pixel-chip" style="background:#DC2626;color:#fff;border-color:var(--ink);">🥇 全国一等奖</span>
+            <span class="pixel-chip pixel-chip--red"><span class="zh">🥇 全国一等奖</span><span class="en">🥇 Nat'l 1st Prize</span></span>
             <span class="top-honor-year">2025</span>
           </div>
           <h4 class="top-honor-title">
@@ -858,7 +870,7 @@
 
         <div class="top-honor-card lit">
           <div class="top-honor-badge">
-            <span class="pixel-chip" style="background:#D97706;color:#fff;border-color:var(--ink);">🥈 国家二等奖</span>
+            <span class="pixel-chip pixel-chip--amber"><span class="zh">🥈 国家二等奖</span><span class="en">🥈 Nat'l 2nd Prize</span></span>
             <span class="top-honor-year">2026.08</span>
           </div>
           <h4 class="top-honor-title">
@@ -873,7 +885,7 @@
 
         <div class="top-honor-card lit">
           <div class="top-honor-badge">
-            <span class="pixel-chip" style="background:#B45309;color:#fff;border-color:var(--ink);">🥉 2× 国际铜牌</span>
+            <span class="pixel-chip pixel-chip--bronze"><span class="zh">🥉 2× 国际铜牌</span><span class="en">🥉 2× Int'l Bronze</span></span>
             <span class="top-honor-year">2026</span>
           </div>
           <h4 class="top-honor-title">
@@ -882,7 +894,7 @@
           </h4>
           <p class="top-honor-detail">
             <span class="zh">NVIDIA Nemotron 推理赛铜牌 (前 6.1%) · Deep Past 稀缺语料翻译铜牌 (前 5.3%) · KDD Cup 前 8.5%</span>
-            <span class="en">Nemotron Reasoning Bronze (Top 6.1%) · Deep Past Translation Bronze (Top 5.3%)</span>
+            <span class="en">Nemotron Reasoning Bronze (Top 6.1%) · Deep Past Translation Bronze (Top 5.3%) · KDD Cup Top 8.5%</span>
           </p>
           <a class="top-honor-link" href="https://www.kaggle.com/lvbingrong" target="_blank" rel="noopener">
             <span class="zh">Kaggle 官方认证主页 ↗</span>
@@ -900,7 +912,7 @@
       <table class="honors-table">
         <tbody>
           <tr>
-            <td class="award-rank"><span class="pixel-chip">🥈 NATL_2ND</span> <b>国家二等奖</b></td>
+            <td class="award-rank"><span class="pixel-chip">🥈 NATL_2ND</span> <b><span class="zh">国家二等奖</span><span class="en">Nat'l 2nd</span></b></td>
             <td class="award-name">
               <span class="zh">2026 年机器人开发者大赛（RAICOM）算法与视觉赛道 全国总决赛 国家级二等奖（恶劣天气与复杂路况交通标识识别）</span>
               <span class="en">2026 RAICOM Robotics Developer Competition Finals — National 2nd Prize (Adverse Weather &amp; Traffic Sign Recognition)</span>
@@ -908,7 +920,7 @@
             <td class="award-date">2026.08</td>
           </tr>
           <tr>
-            <td class="award-rank"><span class="pixel-chip">🥉 BRONZE</span> <b>国际铜牌</b></td>
+            <td class="award-rank"><span class="pixel-chip">🥉 BRONZE</span> <b><span class="zh">国际铜牌</span><span class="en">Int'l Bronze</span></b></td>
             <td class="award-name">
               <span class="zh">Kaggle · NVIDIA Nemotron 复杂模型推理挑战赛 国际铜牌（Rank 256 / 4,185 · Top 6.1%）</span>
               <span class="en">Kaggle NVIDIA Nemotron Model Reasoning Challenge — Bronze Medal (Rank 256 / 4,185 · Top 6.1%)</span>
@@ -916,7 +928,7 @@
             <td class="award-date">2026.06</td>
           </tr>
           <tr>
-            <td class="award-rank"><span class="pixel-chip">🚀 TOP_8.5%</span> <b>全球前8.5%</b></td>
+            <td class="award-rank"><span class="pixel-chip">🚀 TOP_8.5%</span> <b><span class="zh">全球前8.5%</span><span class="en">Top 8.5%</span></b></td>
             <td class="award-name">
               <span class="zh">TAAC × KDD Cup 2026 · 腾讯 Uni-Rec 推荐挑战赛 总排名前 8.5%（160 / 1,873）</span>
               <span class="en">TAAC × KDD Cup 2026 — Tencent Uni-Rec Challenge (Global Top 8.5% · 160 / 1,873)</span>
@@ -924,7 +936,7 @@
             <td class="award-date">2026.05</td>
           </tr>
           <tr>
-            <td class="award-rank"><span class="pixel-chip">🥉 BRONZE</span> <b>国际铜牌</b></td>
+            <td class="award-rank"><span class="pixel-chip">🥉 BRONZE</span> <b><span class="zh">国际铜牌</span><span class="en">Int'l Bronze</span></b></td>
             <td class="award-name">
               <span class="zh">Kaggle · Deep Past 挑战赛：阿卡德语低资源英译 国际铜牌（Rank 141 / 2,674 · Top 5.3%）</span>
               <span class="en">Kaggle Deep Past Challenge: Translate Akkadian to English — Bronze Medal (Rank 141 / 2,674 · Top 5.3%)</span>
@@ -932,15 +944,15 @@
             <td class="award-date">2026.03</td>
           </tr>
           <tr>
-            <td class="award-rank"><span class="pixel-chip">🥇 NATL_1ST</span> <b>国家一等奖</b></td>
+            <td class="award-rank"><span class="pixel-chip">🥇 NATL_1ST</span> <b><span class="zh">国家一等奖</span><span class="en">Nat'l 1st</span></b></td>
             <td class="award-name">
-              <span class="zh">第十九届“挑战杯”全国大学生课外学术科技作品竞赛“人工智能+”专项赛 全国一等奖（“明眸八疾”双眼眼底多病种智能诊断系统） <a href="https://ss.nuc.edu.cn/info/1012/11280.htm" target="_blank" rel="noopener" style="font-size:11.5px;color:var(--brand-deep);margin-left:4px;">[学院报道 ↗]</a></span>
-              <span class="en">19th "Challenge Cup" AI Special Track — National 1st Prize (Bilateral Retinal 8-Disease AI) <a href="https://ss.nuc.edu.cn/info/1012/11280.htm" target="_blank" rel="noopener" style="font-size:11.5px;color:var(--brand-deep);margin-left:4px;">[Official Report ↗]</a></span>
+              <span class="zh">第十九届“挑战杯”全国大学生课外学术科技作品竞赛“人工智能+”专项赛 全国一等奖（“明眸八疾”双眼眼底多病种智能诊断系统） <a class="honor-inline-link" href="https://ss.nuc.edu.cn/info/1012/11280.htm" target="_blank" rel="noopener">[学院报道 ↗]</a></span>
+              <span class="en">19th "Challenge Cup" AI Special Track — National 1st Prize (Bilateral Retinal 8-Disease AI) <a class="honor-inline-link" href="https://ss.nuc.edu.cn/info/1012/11280.htm" target="_blank" rel="noopener">[Official Report ↗]</a></span>
             </td>
             <td class="award-date">2025</td>
           </tr>
           <tr>
-            <td class="award-rank"><span class="pixel-chip">🥉 NATL_3RD</span> <b>国家三等奖</b></td>
+            <td class="award-rank"><span class="pixel-chip">🥉 NATL_3RD</span> <b><span class="zh">国家三等奖</span><span class="en">Nat'l 3rd</span></b></td>
             <td class="award-name">
               <span class="zh">第十六届中国大学生服务外包创新创业大赛 国家级三等奖</span>
               <span class="en">16th Chinese College Students Service Outsourcing Competition — National 3rd Prize</span>
@@ -948,7 +960,7 @@
             <td class="award-date">2025</td>
           </tr>
           <tr>
-            <td class="award-rank"><span class="pixel-chip">🥉 NATL_BRONZE</span> <b>国家级铜奖</b></td>
+            <td class="award-rank"><span class="pixel-chip">🥉 NATL_BRONZE</span> <b><span class="zh">国家级铜奖</span><span class="en">Nat'l Bronze</span></b></td>
             <td class="award-name">
               <span class="zh">中国国际大学生创新大赛（原“互联网+”）全国总决赛 国家级铜奖</span>
               <span class="en">China International College Students' Innovation Competition — National Bronze</span>
@@ -956,7 +968,7 @@
             <td class="award-date">2024</td>
           </tr>
           <tr>
-            <td class="award-rank"><span class="pixel-chip">🥉 GLOBAL_3RD</span> <b>全球总决赛季军</b></td>
+            <td class="award-rank"><span class="pixel-chip">🥉 GLOBAL_3RD</span> <b><span class="zh">全球总决赛季军</span><span class="en">Global 3rd</span></b></td>
             <td class="award-name">
               <span class="zh">第六届中关村人才创客大赛 全球总决赛 季军</span>
               <span class="en">6th Zhongguancun Talent Maker Competition — Global Final 2nd Runner-up</span>
@@ -964,7 +976,7 @@
             <td class="award-date">2024</td>
           </tr>
           <tr>
-            <td class="award-rank"><span class="pixel-chip">🥈 PROV_2ND</span> <b>省级二等奖</b></td>
+            <td class="award-rank"><span class="pixel-chip">🥈 PROV_2ND</span> <b><span class="zh">省级二等奖</span><span class="en">Prov. 2nd</span></b></td>
             <td class="award-name">
               <span class="zh">中国高校计算机大赛 (C4) 团体程序设计天梯赛 省级二等奖</span>
               <span class="en">China University Computer Competition (C4) — Provincial 2nd Prize</span>
@@ -986,7 +998,7 @@
 
       <div class="contact-card lit">
         <div class="contact-card-header">
-          <span class="contact-card-tag"><span class="pixel-led-sm" style="background:#5E8C4A;"></span>DISPATCH_ONLINE · STATUS: READY</span>
+          <span class="contact-card-tag"><span class="pixel-led-sm pixel-led--ok" aria-hidden="true"></span>DISPATCH_ONLINE · STATUS: READY</span>
           <span class="contact-card-sub">OFFICIAL INBOX · QUICK RESPONSE</span>
         </div>
         <div class="contact-card-body">
@@ -1003,9 +1015,9 @@
             <span class="en">I'm actively seeking full-time opportunities in LLM evaluation, AI agent runtime engineering, and Computer Vision.<br>Graduated with B.S., ready for remote interviews and immediate start. Feel free to reach out!</span>
           </p>
           <div class="social">
-            <a href="./resume.pdf" download="吕炳荣-简历.pdf" target="_blank" style="background:#FEF3C7;border-color:#D97706;font-weight:700;"><span class="p-dot red"></span> <span class="zh">📄 个人简历 (PDF 下载) ↗</span><span class="en">📄 Resume (PDF Download) ↗</span></a>
+            <a class="social-resume" href="./resume.pdf" download="吕炳荣-简历.pdf" target="_blank" rel="noopener" title="下载吕炳荣的个人简历 (PDF)" data-title-zh="下载吕炳荣的个人简历 (PDF)" data-title-en="Download Lyu Bingrong's Resume (PDF)"><span class="p-dot red"></span> <span class="zh">📄 个人简历 (PDF 下载) ↗</span><span class="en">📄 Resume (PDF Download) ↗</span></a>
             <a href="https://github.com/YOIMIYA66" target="_blank" rel="noopener"><span class="p-dot"></span> GitHub · YOIMIYA66 ↗</a>
-            <a href="https://www.linkedin.com/in/%E7%82%B3%E8%8D%A3-%E5%90%95-3a13ab3a2/" target="_blank" rel="noopener"><span class="p-dot cyan"></span> LinkedIn · 吕炳荣 (Lyu Bingrong) ↗</a>
+            <a href="https://www.linkedin.com/in/%E7%82%B3%E8%8D%A3-%E5%90%95-3a13ab3a2/" target="_blank" rel="noopener"><span class="p-dot cyan"></span> LinkedIn · <span class="zh">吕炳荣 (Lyu Bingrong)</span><span class="en">Lyu Bingrong</span> ↗</a>
             <a href="https://www.kaggle.com/lvbingrong" target="_blank" rel="noopener"><span class="p-dot amber"></span> Kaggle · @lvbingrong ↗</a>
             <a href="https://aistudio.baidu.com/personalcenter/thirdview/4207625" target="_blank" rel="noopener"><span class="p-dot gold"></span> <span class="zh">百度飞桨 AI Studio (中北大学领航团团长) ↗</span><span class="en">Baidu AI Studio (PaddlePilot Leader) ↗</span></a>
           </div>
@@ -1016,7 +1028,7 @@
 
   <!-- 悬浮回到顶部按钮 -->
   <button type="button" id="back-top" class="back-top" aria-label="回到顶部 / Back to top">
-    <span class="back-top-arrow">▲</span>
+    <span class="back-top-arrow" aria-hidden="true">▲</span>
     <span class="back-top-text">TOP</span>
   </button>
 
@@ -1047,11 +1059,11 @@
       </button>
     </div>
     <span>
-      <span class="pixel-chip"><span class="p-dot green"></span> STATUS: AVAILABLE · 随时到岗</span>
+      <span class="pixel-chip"><span class="p-dot green"></span> <span class="zh">STATUS: AVAILABLE · 随时到岗</span><span class="en">STATUS: AVAILABLE · IMMEDIATE</span></span>
       <span class="zh">吕炳荣 · 个人求职主页 · 全职求职中</span>
       <span class="en">Lyu Bingrong · Career Profile · Available Immediately</span>
     </span>
-    <span>© 2026 吕炳荣 (Lyu Bingrong / YOIMIYA66)</span>
+    <span>© 2026 <span class="zh">吕炳荣 (Lyu Bingrong / YOIMIYA66)</span><span class="en">Lyu Bingrong (YOIMIYA66)</span></span>
   </footer>
 </div>
 
