@@ -1,5 +1,6 @@
 import { chromium } from 'playwright';
-import { spawn } from 'child_process';
+import { spawn, execSync } from 'child_process';
+import assert from 'assert';
 import fs from 'fs';
 import path from 'path';
 
@@ -7,93 +8,178 @@ const ARTIFACT_DIR = process.env.VERIFY_ARTIFACT_DIR
   ? path.resolve(process.env.VERIFY_ARTIFACT_DIR)
   : path.resolve(process.cwd(), '.verify-artifacts');
 
+function stopPreview(child) {
+  if (!child || !child.pid) return;
+  try {
+    if (process.platform === 'win32') {
+      execSync(`taskkill /pid ${child.pid} /t /f`, { stdio: 'ignore' });
+    } else {
+      child.kill('SIGTERM');
+    }
+  } catch (e) {}
+}
+
 async function main() {
   fs.mkdirSync(ARTIFACT_DIR, { recursive: true });
   const preview = spawn('npx', ['vite', 'preview', '--port', '4173'], { shell: true, stdio: 'pipe' });
-  await new Promise(r => setTimeout(r, 1500));
+  await new Promise((r) => setTimeout(r, 1500));
 
   const browser = await chromium.launch({ channel: 'msedge' });
-  const page = await browser.newPage({ viewport: { width: 1200, height: 900 } });
+  try {
+    const page = await browser.newPage({ viewport: { width: 1200, height: 900 } });
 
-  const errors = [];
-  page.on('console', msg => {
-    if (msg.type() === 'error') errors.push(msg.text());
-  });
-  page.on('pageerror', err => errors.push(err.message));
+    const errors = [];
+    page.on('console', (msg) => {
+      if (msg.type() === 'error') errors.push(msg.text());
+    });
+    page.on('pageerror', (err) => errors.push(err.message));
 
-  await page.goto('http://localhost:4173/', { waitUntil: 'networkidle' });
+    await page.goto('http://localhost:4173/', { waitUntil: 'networkidle' });
 
-  // Test companion bubble click
-  const doll = await page.$('#doll');
-  if (doll) {
-    await doll.click();
+    // Force ZH first for deterministic screenshots
+    await page.click('#lang-zh');
+    await page.waitForTimeout(150);
+
+    // 1. Companion bubble click & close-up screenshot
+    const doll = await page.$('#doll');
+    if (doll) {
+      await doll.click();
+      await page.waitForTimeout(250);
+      const plate = await page.$('.plate');
+      if (plate) await plate.screenshot({ path: path.join(ARTIFACT_DIR, 'bubble_preview.png') });
+    }
+
+    // 2. Verify double-click on copy button does not permanently overwrite its label
+    const copyBtn = await page.$('#copy-mail-cover');
+    assert(copyBtn, '#copy-mail-cover should exist');
+    await copyBtn.click();
+    await page.waitForTimeout(150);
+    await copyBtn.click();
+    await page.waitForTimeout(2200);
+    const restoredCopyText = (await copyBtn.$eval('.note .zh', (el) => el.textContent.trim()));
+    assert.strictEqual(restoredCopyText, '复制', `Copy button label should restore after rapid double-click, got "${restoredCopyText}"`);
+
+    // 3. Verify previously undefined CSS vars now resolve cleanly
+    const xerjBg = await page.$eval('.xerj-commit-box', (el) => getComputedStyle(el).backgroundColor);
+    assert.notStrictEqual(xerjBg, 'rgba(0, 0, 0, 0)', '.xerj-commit-box should have a non-transparent background');
+
+    // 4. Desktop section screenshots
+    const sections = [
+      ['.cover', 'desktop_hero.png'],
+      ['.skills-block', 'desktop_skills.png'],
+      ['#clawd-on-desk', 'desktop_work01.png'],
+      ['#cv-projects', 'desktop_work02.png'],
+      ['#kaggle-project', 'desktop_work03.png'],
+      ['#experience', 'desktop_experience.png'],
+      ['#honors', 'desktop_honors.png'],
+      ['#contact', 'desktop_contact.png']
+    ];
+    for (const [sel, file] of sections) {
+      const el = await page.$(sel);
+      if (el) await el.screenshot({ path: path.join(ARTIFACT_DIR, file) });
+    }
+
+    // 5. Verify Back-to-Top does not overlap XERJ card text or honors table dates at 1200px
+    await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
     await page.waitForTimeout(300);
-    const plate = await page.$('.plate');
-    if (plate) await plate.screenshot({ path: path.join(ARTIFACT_DIR, 'bubble_preview.png') });
-  }
+    const overlapCheck = await page.evaluate(() => {
+      const backTop = document.getElementById('back-top');
+      const bt = backTop.getBoundingClientRect();
+      const card = document.querySelector('.xerj-showcase-card');
+      const cardRect = card ? card.getBoundingClientRect() : null;
+      const contactActive = document.querySelector('.nav a[href="#contact"]')?.classList.contains('active');
+      return {
+        backTopLeft: Math.round(bt.left),
+        backTopRight: Math.round(bt.right),
+        cardRight: cardRect ? Math.round(cardRect.right) : 0,
+        contactActive
+      };
+    });
+    assert(overlapCheck.backTopLeft >= overlapCheck.cardRight, `Back-to-Top overlaps content column: ${JSON.stringify(overlapCheck)}`);
+    assert.strictEqual(overlapCheck.contactActive, true, 'Bottom scroll should activate #contact nav link');
 
-  // Desktop Screenshots
-  const heroEl = await page.$('.cover');
-  if (heroEl) await heroEl.screenshot({ path: path.join(ARTIFACT_DIR, 'desktop_hero.png') });
+    // 6. EN-mode completeness check (no accidental visible Chinese text outside .seal and #lang-zh)
+    await page.evaluate(() => window.scrollTo(0, 0));
+    await page.click('#lang-en');
+    await page.waitForTimeout(200);
+    const enCheck = await page.evaluate(() => {
+      const leaks = [];
+      const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+      let node;
+      while ((node = walker.nextNode())) {
+        const text = node.textContent.trim();
+        if (!text || !/[\u4e00-\u9fff]/.test(text)) continue;
+        const el = node.parentElement;
+        if (!el) continue;
+        if (el.closest('.seal') || el.closest('#lang-zh')) continue;
+        const style = getComputedStyle(el);
+        if (style.display === 'none' || style.visibility === 'hidden') continue;
+        const r = el.getBoundingClientRect();
+        if (r.width === 0 && r.height === 0) continue;
+        leaks.push(`${el.tagName}.${el.className}: ${text.slice(0, 60)}`);
+      }
+      return {
+        lang: document.documentElement.lang,
+        title: document.title,
+        leaks
+      };
+    });
+    assert.strictEqual(enCheck.lang, 'en', 'EN mode should set lang="en"');
+    assert(!/[\u4e00-\u9fff]/.test(enCheck.title), `EN mode document.title should not contain Chinese: ${enCheck.title}`);
+    assert.strictEqual(enCheck.leaks.length, 0, `EN mode leaked visible Chinese text:\n${enCheck.leaks.join('\n')}`);
 
-  const skillsEl = await page.$('.skills-block');
-  if (skillsEl) await skillsEl.screenshot({ path: path.join(ARTIFACT_DIR, 'desktop_skills.png') });
+    const enHero = await page.$('.cover');
+    if (enHero) await enHero.screenshot({ path: path.join(ARTIFACT_DIR, 'desktop_hero_en.png') });
+    const enStatusFit = await page.evaluate(() => {
+      const status = document.querySelector('.status');
+      const col = status?.parentElement;
+      if (!status || !col) return true;
+      return status.getBoundingClientRect().right <= col.getBoundingClientRect().right + 2;
+    });
+    assert.strictEqual(enStatusFit, true, 'EN mode .status should not overflow hero left column');
+    await page.click('#lang-zh');
 
-  const work01El = await page.$('#clawd-on-desk');
-  if (work01El) await work01El.screenshot({ path: path.join(ARTIFACT_DIR, 'desktop_work01.png') });
+    // 7. Print media check
+    await page.emulateMedia({ media: 'print' });
+    await page.waitForTimeout(200);
+    const printHero = await page.$('.cover');
+    if (printHero) await printHero.screenshot({ path: path.join(ARTIFACT_DIR, 'print_preview.png') });
+    await page.emulateMedia({ media: 'screen' });
 
-  const work02El = await page.$('#cv-projects');
-  if (work02El) await work02El.screenshot({ path: path.join(ARTIFACT_DIR, 'desktop_work02.png') });
+    // 8. Mobile viewport check (390x844)
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.waitForTimeout(400);
 
-  const work03El = await page.$('#kaggle-project');
-  if (work03El) await work03El.screenshot({ path: path.join(ARTIFACT_DIR, 'desktop_work03.png') });
-
-  const expEl = await page.$('#experience');
-  if (expEl) await expEl.screenshot({ path: path.join(ARTIFACT_DIR, 'desktop_experience.png') });
-
-  const honorsEl = await page.$('#honors');
-  if (honorsEl) await honorsEl.screenshot({ path: path.join(ARTIFACT_DIR, 'desktop_honors.png') });
-
-  // Test Print Media simulation
-  await page.emulateMedia({ media: 'print' });
-  await page.waitForTimeout(200);
-  const printHero = await page.$('.cover');
-  if (printHero) await printHero.screenshot({ path: path.join(ARTIFACT_DIR, 'print_preview.png') });
-  await page.emulateMedia({ media: 'screen' });
-
-  // Mobile Viewport Check
-  await page.setViewportSize({ width: 390, height: 844 });
-  await page.waitForTimeout(500);
-
-  const overflow = await page.evaluate(() => {
-    return {
+    const overflow = await page.evaluate(() => ({
       scrollWidth: document.documentElement.scrollWidth,
       innerWidth: window.innerWidth,
       bodyScrollWidth: document.body.scrollWidth
-    };
-  });
+    }));
+    assert.strictEqual(overflow.scrollWidth, overflow.innerWidth, `Mobile horizontal overflow detected: ${JSON.stringify(overflow)}`);
 
-  const mobileHeroEl = await page.$('.cover');
-  if (mobileHeroEl) await mobileHeroEl.screenshot({ path: path.join(ARTIFACT_DIR, 'mobile_hero.png') });
+    for (const [sel, file] of [
+      ['.cover', 'mobile_hero.png'],
+      ['.skills-block', 'mobile_skills.png'],
+      ['#clawd-on-desk', 'mobile_work01.png'],
+      ['#experience', 'mobile_experience.png']
+    ]) {
+      const el = await page.$(sel);
+      if (el) await el.screenshot({ path: path.join(ARTIFACT_DIR, file) });
+    }
 
-  const mobileSkillsEl = await page.$('.skills-block');
-  if (mobileSkillsEl) await mobileSkillsEl.screenshot({ path: path.join(ARTIFACT_DIR, 'mobile_skills.png') });
-
-  const mobileWork01El = await page.$('#clawd-on-desk');
-  if (mobileWork01El) await mobileWork01El.screenshot({ path: path.join(ARTIFACT_DIR, 'mobile_work01.png') });
-
-  const mobileExpEl = await page.$('#experience');
-  if (mobileExpEl) await mobileExpEl.screenshot({ path: path.join(ARTIFACT_DIR, 'mobile_experience.png') });
-
-  console.log('Errors:', errors);
-  console.log('Mobile overflow check:', overflow);
-
-  await browser.close();
-  preview.kill();
+    assert.strictEqual(errors.length, 0, `Console/page errors detected: ${errors.join('; ')}`);
+    console.log('All behavioral checks passed!');
+    console.log('Back-to-Top / ScrollSpy check:', overlapCheck);
+    console.log('EN-mode leaks:', enCheck.leaks.length);
+    console.log('Mobile overflow check:', overflow);
+  } finally {
+    await browser.close();
+    stopPreview(preview);
+  }
   process.exit(0);
 }
 
-main().catch(err => {
+main().catch((err) => {
   console.error(err);
   process.exit(1);
 });
