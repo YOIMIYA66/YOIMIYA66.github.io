@@ -93,7 +93,7 @@ def create_work03():
     # Bronze badge box
     draw.rectangle([card_margin + 16, b_top + 68, card_margin + 160, b_top + 88], fill=(180, 83, 9, 255))
     draw.text((card_margin + 24, b_top + 71), "BRONZE · TOP 5.3%", fill=(255, 255, 255, 255), font=f['sm'])
-    draw.text((card_margin + 16, b_top + 98), "阿卡德古语稀缺语料跨模态与 PEFT", fill=(148, 163, 184, 255), font=f['zh_body'])
+    draw.text((card_margin + 16, b_top + 98), "阿卡德古语稀缺语料增强与 PEFT 微调", fill=(148, 163, 184, 255), font=f['zh_body'])
     
     # Col 2: Nemotron
     col2_x = card_margin + col_w + 12
