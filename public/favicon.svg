@@ -1,38 +1,62 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" shape-rendering="crispEdges">
-  <!-- Dark Background / Terminal -->
+  <!-- Warm dark terminal card background -->
   <rect width="32" height="32" fill="#1F1E1D"/>
-  <!-- Sony Headphones Headband -->
-  <rect x="9" y="4" width="14" height="2" fill="#8DA2B6"/>
-  <rect x="8" y="6" width="2" height="4" fill="#8DA2B6"/>
-  <rect x="22" y="6" width="2" height="4" fill="#8DA2B6"/>
-  <!-- Earcups & Gold Accent -->
-  <rect x="7" y="9" width="3" height="6" fill="#1F1E1D"/>
-  <rect x="7" y="10" width="1" height="4" fill="#D97757"/>
-  <rect x="22" y="9" width="3" height="6" fill="#1F1E1D"/>
-  <rect x="24" y="10" width="1" height="4" fill="#D97757"/>
-  <!-- Hair -->
-  <rect x="11" y="5" width="10" height="4" fill="#1F1E1D"/>
-  <rect x="10" y="7" width="12" height="3" fill="#1F1E1D"/>
+  <!-- Textured short black crop hair -->
+  <rect x="11" y="4" width="10" height="2" fill="#111319"/>
+  <rect x="9" y="5" width="14" height="3" fill="#111319"/>
+  <rect x="8" y="7" width="16" height="5" fill="#111319"/>
+  <rect x="12" y="6" width="5" height="1" fill="#2A303E"/>
+  <!-- Ears -->
+  <rect x="7" y="12" width="2" height="4" fill="#F5D6C1"/>
+  <rect x="23" y="12" width="2" height="4" fill="#F5D6C1"/>
   <!-- Face -->
-  <rect x="10" y="9" width="12" height="8" fill="#FCD5B5"/>
-  <rect x="11" y="17" width="10" height="2" fill="#F5AF8B"/>
-  <!-- Glasses -->
-  <rect x="11" y="10" width="4" height="3" stroke="#8DA2B6" stroke-width="1" fill="none"/>
-  <rect x="17" y="10" width="4" height="3" stroke="#8DA2B6" stroke-width="1" fill="none"/>
-  <rect x="15" y="11" width="2" height="1" fill="#8DA2B6"/>
+  <rect x="9" y="10" width="14" height="9" fill="#F5D6C1"/>
+  <rect x="11" y="19" width="10" height="1" fill="#E5B99E"/>
+  <rect x="13" y="20" width="6" height="2" fill="#E5B99E"/>
+  <!-- Feathered fringe -->
+  <rect x="9" y="10" width="2" height="1" fill="#111319"/>
+  <rect x="12" y="10" width="3" height="1" fill="#111319"/>
+  <rect x="17" y="10" width="3" height="1" fill="#111319"/>
+  <rect x="21" y="10" width="2" height="1" fill="#111319"/>
+  <!-- Arched eyebrows -->
+  <rect x="10" y="11" width="4" height="1" fill="#1A1D24"/>
+  <rect x="18" y="11" width="4" height="1" fill="#1A1D24"/>
   <!-- Eyes -->
-  <rect x="12" y="11" width="2" height="2" fill="#1F1E1D"/>
-  <rect x="18" y="11" width="2" height="2" fill="#1F1E1D"/>
-  <!-- Smile -->
-  <rect x="14" y="15" width="4" height="1" fill="#B5593B"/>
-  <!-- Plaid Flannel Shirt (#D97757 & #B5593B) -->
-  <rect x="6" y="19" width="20" height="13" fill="#D97757"/>
-  <rect x="10" y="19" width="2" height="13" fill="#B5593B"/>
-  <rect x="14" y="19" width="4" height="13" fill="#B5593B"/>
-  <rect x="20" y="19" width="2" height="13" fill="#B5593B"/>
-  <rect x="6" y="22" width="20" height="2" fill="#B5593B"/>
-  <rect x="6" y="27" width="20" height="2" fill="#B5593B"/>
-  <!-- Collar -->
-  <polygon points="14,19 16,22 15,19" fill="#FAF9F5"/>
-  <polygon points="18,19 16,22 17,19" fill="#FAF9F5"/>
+  <rect x="11" y="13" width="2" height="2" fill="#14171F"/>
+  <rect x="19" y="13" width="2" height="2" fill="#14171F"/>
+  <rect x="11" y="13" width="1" height="1" fill="#FFFDF8"/>
+  <rect x="19" y="13" width="1" height="1" fill="#FFFDF8"/>
+  <!-- Signature dark-top / silver-rim thin glasses -->
+  <rect x="9" y="12" width="6" height="1" fill="#2D323E"/>
+  <rect x="17" y="12" width="6" height="1" fill="#2D323E"/>
+  <rect x="9" y="13" width="1" height="3" fill="#B8C3D0"/>
+  <rect x="14" y="13" width="1" height="3" fill="#B8C3D0"/>
+  <rect x="10" y="15" width="4" height="1" fill="#CBD5E1"/>
+  <rect x="17" y="13" width="1" height="3" fill="#B8C3D0"/>
+  <rect x="22" y="13" width="1" height="3" fill="#B8C3D0"/>
+  <rect x="18" y="15" width="4" height="1" fill="#CBD5E1"/>
+  <rect x="15" y="13" width="2" height="1" fill="#CBD5E1"/>
+  <!-- Calm smile -->
+  <rect x="14" y="17" width="4" height="1" fill="#C88275"/>
+  <!-- Authentic charcoal + cream + terracotta plaid flannel shirt -->
+  <rect x="5" y="21" width="22" height="11" fill="#2C303A"/>
+  <!-- Terracotta orange plaid bands -->
+  <rect x="7" y="21" width="2" height="11" fill="#DF6A2E"/>
+  <rect x="23" y="21" width="2" height="11" fill="#DF6A2E"/>
+  <rect x="5" y="25" width="22" height="2" fill="#DF6A2E"/>
+  <!-- Cream white plaid bands -->
+  <rect x="11" y="21" width="2" height="11" fill="#F3EFE8"/>
+  <rect x="19" y="21" width="2" height="11" fill="#F3EFE8"/>
+  <rect x="5" y="29" width="22" height="2" fill="#F3EFE8"/>
+  <!-- Plaid intersections -->
+  <rect x="7" y="25" width="2" height="2" fill="#B94514"/>
+  <rect x="23" y="25" width="2" height="2" fill="#B94514"/>
+  <rect x="11" y="25" width="2" height="2" fill="#EE8B53"/>
+  <rect x="19" y="25" width="2" height="2" fill="#EE8B53"/>
+  <!-- Shirt collar & dark button -->
+  <rect x="12" y="21" width="3" height="2" fill="#F3EFE8"/>
+  <rect x="17" y="21" width="3" height="2" fill="#F3EFE8"/>
+  <rect x="15" y="21" width="2" height="2" fill="#E5B99E"/>
+  <rect x="15" y="23" width="2" height="9" fill="#353A45"/>
+  <rect x="15" y="26" width="2" height="1" fill="#14161C"/>
 </svg>
