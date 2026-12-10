@@ -73,11 +73,13 @@ async function main() {
     assert.strictEqual(altVal, 'lvbingrong0129@gmail.com', `Unexpected backup email data-copy on #copy-mail-alt: ${altVal}`);
     assert.strictEqual(await page.$('#copy-mail-cover-alt'), null, 'Hero should only display primary email');
 
-    // 2b. Verify mailto links, honors table row count, credibility guardrails, and live stats hydration
-    const mailtoCount = await page.$$eval('a[href="mailto:lyubingrong@foxmail.com"]', (els) => els.length);
-    const altMailtoCount = await page.$$eval('a[href="mailto:lvbingrong0129@gmail.com"]', (els) => els.length);
-    assert.strictEqual(mailtoCount, 2, `Expected 2 primary mailto links (hero + contact), got ${mailtoCount}`);
-    assert.strictEqual(altMailtoCount, 1, `Expected 1 backup mailto link (contact only), got ${altMailtoCount}`);
+    // 2b. Verify no dead mailto links remain, honors table row count, credibility guardrails, and live stats hydration
+    const mailtoCount = await page.$$eval('a[href^="mailto:"]', (els) => els.length);
+    assert.strictEqual(mailtoCount, 0, `Site should not use mailto: links (use selectable email + copy button instead), got ${mailtoCount}`);
+    const displayedPrimaryEmails = await page.$$eval('.email-send, #contact .mail .addr', (els) => els.map((e) => e.textContent.trim()));
+    assert.deepStrictEqual(displayedPrimaryEmails, ['lyubingrong@foxmail.com', 'lyubingrong@foxmail.com'], `Expected primary email in hero + contact, got ${JSON.stringify(displayedPrimaryEmails)}`);
+    const displayedBackupEmail = await page.$eval('#contact .mail-alt .addr', (e) => e.textContent.trim());
+    assert.strictEqual(displayedBackupEmail, 'lvbingrong0129@gmail.com', `Expected backup email in contact, got ${displayedBackupEmail}`);
 
     const credibilityCheck = await page.evaluate(() => {
       const fullText = document.body.textContent + ' ' + Array.from(document.querySelectorAll('meta[content]')).map((m) => m.content).join(' ');
@@ -85,15 +87,21 @@ async function main() {
         hasXerjStars: /26\.7K|2\.67\s*万/i.test(fullText),
         hasOldCommitScale: /477\s*行|\+477\s*L/.test(fullText),
         hasIntlBronze: /国际铜牌|Int'l Bronze/.test(fullText),
+        hasFakeNemotronTts: /Test-Time Search|思维链剪枝|测试时推理搜索|测试时提示搜索/i.test(fullText),
+        hasFakeDeepPastPeft: /低资源古语料\s*PEFT|Low-Resource PEFT/i.test(fullText),
         hasXerjCard: Boolean(document.querySelector('.xerj-showcase-card')),
-        hasXerjFootnote: Boolean(document.querySelector('.xerj-footnote'))
+        hasXerjFootnote: Boolean(document.querySelector('.xerj-footnote')),
+        hasDeepPastNote: Boolean(document.querySelector('#kaggle-project .work-note'))
       };
     });
     assert.strictEqual(credibilityCheck.hasXerjStars, false, 'Site should not advertise XERJ star count');
     assert.strictEqual(credibilityCheck.hasOldCommitScale, false, 'Site should use verified commit a86f96e scale (8 files, +535/-56)');
     assert.strictEqual(credibilityCheck.hasIntlBronze, false, 'Site should use "Kaggle 铜牌 / Kaggle Bronze" without "国际 / Int\'l"');
+    assert.strictEqual(credibilityCheck.hasFakeNemotronTts, false, 'Site should not claim Test-Time Search / CoT pruning on Nemotron');
+    assert.strictEqual(credibilityCheck.hasFakeDeepPastPeft, false, 'Site should not claim PEFT/LoRA fine-tuning on Deep Past');
     assert.strictEqual(credibilityCheck.hasXerjCard, false, 'Oversized XERJ card should be removed');
     assert.strictEqual(credibilityCheck.hasXerjFootnote, true, 'Compact XERJ footnote should exist in Work 01');
+    assert.strictEqual(credibilityCheck.hasDeepPastNote, true, 'Deep Past data-bottleneck post-mortem .work-note should exist in Work 03');
 
     const honorsRows = await page.$$eval('.honors-table tbody tr', (rows) => rows.length);
     assert.strictEqual(honorsRows, 8, `Expected 8 pure awards in honors table, got ${honorsRows}`);
@@ -289,9 +297,41 @@ async function main() {
     if (printHero) await printHero.screenshot({ path: path.join(ARTIFACT_DIR, 'print_preview.png') });
     await page.emulateMedia({ media: 'screen' });
 
-    // 7b. Wide desktop (1920x1080) Back-to-Top clearance check & bottom viewport screenshot
+    // 7b. Wide desktop (1920x1080) Back-to-Top clearance, full-bleed sticky header & Work 02 viewport screenshot
     await page.setViewportSize({ width: 1920, height: 1080 });
     await page.mouse.move(0, 0);
+    await page.evaluate(() => {
+      const work02 = document.getElementById('cv-projects');
+      if (work02) work02.scrollIntoView({ behavior: 'instant', block: 'start' });
+    });
+    await page.waitForTimeout(250);
+    const stickyHeaderCheck = await page.evaluate(() => {
+      const shell = document.querySelector('.mast-shell');
+      const mast = document.querySelector('.mast');
+      const pageEl = document.querySelector('.page');
+      const sr = shell.getBoundingClientRect();
+      const mr = mast.getBoundingClientRect();
+      const pr = pageEl.getBoundingClientRect();
+      const st = getComputedStyle(shell);
+      return {
+        shellLeft: Math.round(sr.left),
+        shellWidth: Math.round(sr.width),
+        viewportWidth: window.innerWidth,
+        mastLeft: Math.round(mr.left),
+        pageLeft: Math.round(pr.left),
+        mastWidth: Math.round(mr.width),
+        pageWidth: Math.round(pr.width),
+        bgColor: st.backgroundColor,
+        borderBottom: st.borderBottomColor
+      };
+    });
+    assert.strictEqual(stickyHeaderCheck.shellLeft, 0, `Sticky .mast-shell should span full left edge: ${JSON.stringify(stickyHeaderCheck)}`);
+    assert.strictEqual(stickyHeaderCheck.shellWidth, stickyHeaderCheck.viewportWidth, `Sticky .mast-shell should span full viewport width without truncation: ${JSON.stringify(stickyHeaderCheck)}`);
+    assert(Math.abs(stickyHeaderCheck.mastLeft - stickyHeaderCheck.pageLeft) <= 1, `.mast should align horizontally with .page: ${JSON.stringify(stickyHeaderCheck)}`);
+    assert(Math.abs(stickyHeaderCheck.mastWidth - stickyHeaderCheck.pageWidth) <= 1, `.mast width should match .page width: ${JSON.stringify(stickyHeaderCheck)}`);
+    assert.notStrictEqual(stickyHeaderCheck.bgColor, 'rgba(0, 0, 0, 0)', `Scrolled sticky .mast-shell should render translucent backdrop: ${JSON.stringify(stickyHeaderCheck)}`);
+    await page.screenshot({ path: path.join(ARTIFACT_DIR, 'desktop_1920_work02_sticky.png') });
+
     await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
     await page.waitForTimeout(300);
     const wideBackTop = await page.evaluate(() => {

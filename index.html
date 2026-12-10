@@ -64,17 +64,18 @@
 </script>
 <link rel="stylesheet" href="./src/style.css">
 </head>
-<body>
+<body id="top">
 <!-- 台灯：鼠标处更亮、远处稍暗 -->
 <div class="lamp" aria-hidden="true"></div>
 
-<div class="page" id="top">
-  <a class="skip-link" href="#main-content">
-    <span class="zh">跳至正文</span>
-    <span class="en">Skip to main content</span>
-  </a>
-  <!-- ===== 刊头（吸顶状态感知容器） ===== -->
-  <div class="mast-wrap">
+<a class="skip-link" href="#main-content">
+  <span class="zh">跳至正文</span>
+  <span class="en">Skip to main content</span>
+</a>
+
+<!-- ===== 刊头（全幅边到边状态感知吸顶栏） ===== -->
+<div class="mast-wrap">
+  <div class="mast-shell">
     <header class="mast">
       <div class="brand-group">
         <a class="logo" href="#top"><span class="px-spark" aria-hidden="true"></span>Lyu Bingrong</a>
@@ -97,7 +98,9 @@
       </div>
     </header>
   </div>
+</div>
 
+<div class="page">
   <main id="main-content" tabindex="-1">
     <!-- ===== 封面故事 ===== -->
     <section class="cover">
@@ -154,7 +157,7 @@
           </div>
           <div class="links-row links-row--mail">
             <span class="email-pill">
-              <a class="email-send" href="mailto:lyubingrong@foxmail.com" title="点击直接发送邮件至主邮箱" data-title-zh="点击直接发送邮件至主邮箱" data-title-en="Send email to primary inbox">lyubingrong@foxmail.com</a>
+              <span class="email-send">lyubingrong@foxmail.com</span>
               <button class="email-copy" type="button" id="copy-mail-cover" data-copy="lyubingrong@foxmail.com" aria-label="复制主邮箱 / Copy primary email">
                 <span class="note"><span class="zh">复制</span><span class="en">copy</span></span>
               </button>
@@ -331,15 +334,15 @@
               <li class="highlight">双眼孪生网络与 SE 通道注意力融合</li>
               <li>异构视觉融合 (ConvNeXt / MaxVit / DINOv3)</li>
               <li>防泄露分组验证 (按患者 / aHash 去重)</li>
-              <li>测试时推理搜索与思维链剪枝</li>
-              <li>低资源古语料 PEFT / LoRA 微调</li>
+              <li>多模 MBR 集成解码与离线推理优化</li>
+              <li>MoE 推理 LoRA (r≤32) 与 CoT 适配</li>
             </ul>
             <ul class="skill-tags en">
               <li class="highlight">Bilateral Twin CNN &amp; SE Cross-Eye Fusion</li>
               <li>Vision Ensembles (ConvNeXt / MaxVit / DINOv3)</li>
               <li>Leak-Free CV (Patient / aHash Grouping)</li>
-              <li>Test-Time Search &amp; CoT Pruning</li>
-              <li>Low-Resource PEFT / LoRA Fine-Tuning</li>
+              <li>ByT5 Ensemble, Geometric MBR &amp; Post-Proc</li>
+              <li>Hybrid-MoE LoRA (r≤32) &amp; CoT Alignment</li>
             </ul>
           </div>
 
@@ -452,28 +455,67 @@
           </div>
         </div>
 
-        <!-- 作品 01 实机运行展台 -->
+        <!-- 作品 01 实机运行展台 + 侧栏状态机速览 -->
         <figure class="clawd-showcase-media">
-          <div class="showcase-frame lit">
-            <div class="showcase-bar">
-              <div class="showcase-dots"><i></i><i></i><i></i></div>
-              <span class="showcase-title">
-                <span class="pixel-led-sm pixel-led--emerald" aria-hidden="true"></span>
-                <span class="zh">桌面实机运行 · 会话状态切换</span>
-                <span class="en">Runtime Demo · Agent States</span>
-              </span>
+          <div class="clawd-showcase-stage">
+            <div class="showcase-frame lit">
+              <div class="showcase-bar">
+                <div class="showcase-dots"><i></i><i></i><i></i></div>
+                <span class="showcase-title">
+                  <span class="pixel-led-sm pixel-led--emerald" aria-hidden="true"></span>
+                  <span class="zh">桌面实机运行 · 会话状态切换</span>
+                  <span class="en">Runtime Demo · Agent States</span>
+                </span>
+              </div>
+              <div class="showcase-screen">
+                <picture>
+                  <source srcset="./assets/clawd-hero-poster.webp" type="image/webp" media="(prefers-reduced-motion: reduce)">
+                  <img class="clawd-hero-img" src="./assets/clawd-hero.webp" width="1040" height="500" alt="Clawd on Desk 实时桌面运行动效" data-alt-zh="Clawd on Desk 实时桌面运行动效" data-alt-en="Clawd on Desk live desktop companion runtime demo" loading="lazy" decoding="async">
+                </picture>
+              </div>
             </div>
-            <div class="showcase-screen">
-              <picture>
-                <source srcset="./assets/clawd-hero-poster.webp" type="image/webp" media="(prefers-reduced-motion: reduce)">
-                <img class="clawd-hero-img" src="./assets/clawd-hero.webp" width="1040" height="500" alt="Clawd on Desk 实时桌面运行动效" data-alt-zh="Clawd on Desk 实时桌面运行动效" data-alt-en="Clawd on Desk live desktop companion runtime demo" loading="lazy" decoding="async">
-              </picture>
-            </div>
+
+            <aside class="clawd-side-card lit" aria-label="Clawd on Desk 运行时状态与维护速览 / Runtime & maintenance summary">
+              <div class="clawd-side-head">
+                <span class="clawd-side-title"><span class="pixel-led-sm pixel-led--emerald" aria-hidden="true"></span>RUNTIME_SPEC</span>
+                <span class="clawd-side-ver">AGPL-3.0</span>
+              </div>
+
+              <div class="clawd-side-block">
+                <span class="clawd-side-label"><span class="zh">状态机实时流转</span><span class="en">Live State Machine</span></span>
+                <ul class="clawd-state-list">
+                  <li><span class="state-chip state-chip--green">working</span><span class="zh">捕获读写代码与命令执行</span><span class="en">Code edits &amp; shell runs</span></li>
+                  <li><span class="state-chip state-chip--amber">juggling</span><span class="zh">多 Subagent 并发任务感知</span><span class="en">Parallel subagent activity</span></li>
+                  <li><span class="state-chip state-chip--cyan">waiting</span><span class="zh">权限确认与审批气泡提醒</span><span class="en">Permission prompt bubbles</span></li>
+                  <li><span class="state-chip state-chip--slate">sleeping</span><span class="zh">会话空闲自动休眠降耗</span><span class="en">Idle low-overhead sleep</span></li>
+                </ul>
+              </div>
+
+              <div class="clawd-side-block">
+                <span class="clawd-side-label"><span class="zh">代表维护记录</span><span class="en">Key Contributions</span></span>
+                <ul class="clawd-pr-list">
+                  <li><a href="https://github.com/rullerzhou-afk/clawd-on-desk/pull/1043" target="_blank" rel="noopener"><code>#1043</code></a> <span class="zh">抽出 <code>createSubpageHost</code> 治理子页</span><span class="en">Extracted <code>createSubpageHost</code></span></li>
+                  <li><a href="https://github.com/rullerzhou-afk/clawd-on-desk/pull/1227" target="_blank" rel="noopener"><code>#1227</code></a> / <a href="https://github.com/rullerzhou-afk/clawd-on-desk/pull/1391" target="_blank" rel="noopener"><code>#1391</code></a> <span class="zh">Hook 诊断与安装回馈</span><span class="en">Hook diagnostics &amp; UX</span></li>
+                  <li><a href="https://github.com/rullerzhou-afk/clawd-on-desk/releases" target="_blank" rel="noopener"><code>winget</code></a> <span class="zh">Windows 托盘/DPI 与自动发版</span><span class="en">Win tray/DPI &amp; release CI</span></li>
+                </ul>
+              </div>
+
+              <div class="clawd-side-actions">
+                <a class="proof-card-link" href="https://github.com/rullerzhou-afk/clawd-on-desk/pulls?q=is%3Apr+author%3AYOIMIYA66" target="_blank" rel="noopener">
+                  <span class="zh"><span data-stat="clawd-prs">74</span> 个已合并 PR ↗</span>
+                  <span class="en"><span data-stat="clawd-prs">74</span> Merged PRs ↗</span>
+                </a>
+                <a class="proof-card-link" href="https://github.com/rullerzhou-afk/clawd-on-desk" target="_blank" rel="noopener">
+                  <span class="zh">GitHub 仓库 ↗</span>
+                  <span class="en">Repo ↗</span>
+                </a>
+              </div>
+            </aside>
           </div>
           <figcaption class="caption">
             <div class="caption-desc">
-              <span class="zh">Clawd on Desk 实机运行动效：右下角像素桌宠实时感知 Claude Code 等会话的工作、等待与休眠状态</span>
-              <span class="en">Clawd on Desk in action: pixel companion reacting to Claude Code working, waiting, and idle states</span>
+              <span class="zh">Clawd on Desk 实机运行动效：右下角像素桌宠实时感知 Claude Code 等会话的工作、多智能体并发、等待审批与休眠状态</span>
+              <span class="en">Clawd on Desk in action: pixel companion reacting to Claude Code working, juggling, waiting, and idle states</span>
             </div>
           </figcaption>
         </figure>
@@ -507,7 +549,6 @@
             <li><a href="https://github.com/rullerzhou-afk/clawd-on-desk" target="_blank" rel="noopener"><span class="zh">GitHub 仓库</span><span class="en">GitHub Repo</span> ↗</a></li>
             <li><a href="https://github.com/rullerzhou-afk/clawd-on-desk/pulls?q=is%3Apr+author%3AYOIMIYA66" target="_blank" rel="noopener"><span class="zh">我的 <span data-stat="clawd-prs">74</span> 个已合并 PR 记录</span><span class="en">My <span data-stat="clawd-prs">74</span> Merged PRs</span> ↗</a></li>
             <li><a href="https://github.com/rullerzhou-afk/clawd-on-desk/releases" target="_blank" rel="noopener"><span class="zh">版本发布日志</span><span class="en">Releases</span> ↗</a></li>
-            <li><a href="https://ossinsight.io/analyze/rullerzhou-afk/clawd-on-desk" target="_blank" rel="noopener"><span class="zh">OSSInsight 数据分析</span><span class="en">OSSInsight Analytics</span> ↗</a></li>
           </ul>
         </div>
       </article>
@@ -520,40 +561,40 @@
         </p>
         <h3 class="ftitle"><span class="zh">双眼眼底多病种辅助筛查 · 极端天气与交通标识视觉识别</span><span class="en">Bilateral Retinal Screening · Adverse-Weather &amp; Traffic Sign Vision</span></h3>
         <p class="dek">
-          <span class="zh">围绕医学影像辅助筛查与复杂交通天气感知主导完成两项计算机视觉竞赛系统：利用双眼对称先验联合筛查 8 类眼疾（ODIR-5K+ 按患者划分防泄露，Macro-AUC 0.9183，获批软著），以及 RAICOM 初赛 4 类天气分类（Macro-F1 0.9450）与决赛 25 类恶劣天气交通标识识别（ConvNeXt-Small + DINOv3 异构融合达 0.969），分别获国家级竞赛一、二等奖。</span>
-          <span class="en">Led two applied computer-vision competition systems: bilateral retinal screening across 8 eye conditions (patient-level ODIR-5K+ split, Macro-AUC 0.9183, software copyright granted), and RAICOM 4-class weather (0.9450 Macro-F1) plus 25-class adverse-weather traffic sign classification (ConvNeXt-Small + DINOv3 fusion at 0.969), earning National 1st and 2nd prizes respectively.</span>
+          <span class="zh">围绕医学影像辅助筛查与复杂交通天气感知完成两项计算机视觉竞赛系统（分别担任技术负责人与项目负责人）：利用双眼对称先验联合筛查 8 类眼疾（ODIR-5K+ 按患者划分防泄露，Macro-AUC 0.9183，获批软著），以及 RAICOM 初赛 4 类天气分类（自建外源数据清洗 + 两阶段 sqrt 权重单模 0.9425、三模融合 0.9450）与决赛 25 类恶劣天气交通标识识别（5 折 ConvNeXt-Small + 单折 DINOv3 异构融合达 0.969），分别获国家级竞赛一、二等奖。</span>
+          <span class="en">Engineered two applied computer-vision competition systems (Technical Lead on retinal screening; Project Lead on RAICOM): bilateral retinal screening across 8 eye conditions (patient-level ODIR-5K+ split, Macro-AUC 0.9183, software copyright granted), and RAICOM 4-class weather (cleaned external-data pretrain → official sqrt-weighted single model 0.9425; 3-model ensemble 0.9450) plus 25-class adverse-weather traffic signs (5-fold ConvNeXt-Small + 1-fold DINOv3 fusion at 0.969), earning National 1st and 2nd prizes.</span>
         </p>
 
-        <div class="fgrid showcase-grid">
+        <div class="fgrid showcase-grid showcase-grid--cv">
           <figure class="fig">
             <div class="frame lit showcase-card">
               <div class="showcase-screen">
                 <picture>
                   <source srcset="./assets/work02-vision-showcase.webp" data-srcset-zh="./assets/work02-vision-showcase.webp" data-srcset-en="./assets/work02-vision-showcase-en.webp" type="image/webp">
-                  <img class="showcase-img" src="./assets/work02-vision-showcase.png" data-src-zh="./assets/work02-vision-showcase.png" data-src-en="./assets/work02-vision-showcase-en.png" width="1100" height="640" alt="“明眸八疾”双眼孪生权重共享卷积主干网络与特征交叉融合架构原理示意图" data-alt-zh="“明眸八疾”双眼孪生权重共享卷积主干网络与特征交叉融合架构原理示意图" data-alt-en="Mingmou Baji bilateral weight-shared twin CNN and cross-eye feature fusion architecture diagram" loading="lazy" decoding="async">
+                  <img class="showcase-img" src="./assets/work02-vision-showcase.png" data-src-zh="./assets/work02-vision-showcase.png" data-src-en="./assets/work02-vision-showcase-en.png" width="1100" height="660" alt="视觉双赛道架构蓝图：明眸八疾双眼孪生 ResNeXt + SE 跨眼融合与 RAICOM ConvNeXt-Small + DINOv3 异构融合" data-alt-zh="视觉双赛道架构蓝图：明眸八疾双眼孪生 ResNeXt + SE 跨眼融合与 RAICOM ConvNeXt-Small + DINOv3 异构融合" data-alt-en="Dual-track computer vision blueprint: Mingmou Baji bilateral weight-shared ResNeXt + SE fusion and RAICOM ConvNeXt-Small + DINOv3 ensemble" loading="lazy" decoding="async">
                 </picture>
               </div>
             </div>
             <figcaption class="caption">
               <div class="caption-desc">
-                <span class="zh">双眼孪生权重共享主干（ResNeXt）与跨眼特征融合结构示意图（ODIR-5K+ · 8 类眼底病种 · Macro-AUC 0.9183）</span>
-                <span class="en">Bilateral weight-shared ResNeXt twin CNN &amp; cross-eye feature fusion architecture (ODIR-5K+ · 8 retinal conditions · Macro-AUC 0.9183)</span>
+                <span class="zh">双赛道架构总览：上 · 明眸八疾（ResNeXt 孪生 + SE 跨眼融合 · 0.9183）；下 · RAICOM（5 折 ConvNeXt-Small + 单折 DINOv3 异构融合 · 0.969）</span>
+                <span class="en">Dual-track blueprint: Top · Mingmou Baji (ResNeXt twin + SE cross-eye fusion · 0.9183); Bottom · RAICOM (5-fold ConvNeXt-Small + 1-fold DINOv3 · 0.969)</span>
               </div>
             </figcaption>
           </figure>
 
           <div>
             <dl class="data">
-              <div><dt><span class="zh">眼底 Macro-AUC</span><span class="en">Retinal Macro-AUC</span></dt><dd>0.9183</dd></div>
-              <div><dt><span class="zh">决赛交通标识 F1</span><span class="en">Finals Sign F1</span></dt><dd>0.969</dd></div>
-              <div><dt><span class="zh">初赛天气分类 F1</span><span class="en">Prelim Weather F1</span></dt><dd>0.9450</dd></div>
-              <div><dt><span class="zh">防泄露去重分组</span><span class="en">aHash Leak Groups</span></dt><dd>778</dd></div>
-              <div><dt><span class="zh">眼底识别病种</span><span class="en">Retinal Classes</span></dt><dd><span class="zh">8 类</span><span class="en">8 Classes</span></dd></div>
-              <div><dt><span class="zh">软件著作权</span><span class="en">Software Copyright</span></dt><dd><span class="zh">已获批</span><span class="en">Granted</span></dd></div>
+              <div><dt><span class="p-dot cyan" aria-hidden="true"></span><span class="zh">眼底 Macro-AUC</span><span class="en">Retinal Macro-AUC</span></dt><dd>0.9183</dd></div>
+              <div><dt><span class="p-dot cyan" aria-hidden="true"></span><span class="zh">眼底识别病种</span><span class="en">Retinal Classes</span></dt><dd><span class="zh">8 类</span><span class="en">8 Classes</span></dd></div>
+              <div><dt><span class="p-dot cyan" aria-hidden="true"></span><span class="zh">软件著作权</span><span class="en">Software Copyright</span></dt><dd><span class="zh">已获批</span><span class="en">Granted</span></dd></div>
+              <div><dt><span class="p-dot amber" aria-hidden="true"></span><span class="zh">决赛交通标识 F1</span><span class="en">Finals Sign F1</span></dt><dd>0.969</dd></div>
+              <div><dt><span class="p-dot amber" aria-hidden="true"></span><span class="zh">初赛天气分类 F1</span><span class="en">Prelim Weather F1</span></dt><dd>0.9450</dd></div>
+              <div><dt><span class="p-dot amber" aria-hidden="true"></span><span class="zh">防泄露去重分组</span><span class="en">aHash Leak Groups</span></dt><dd>778</dd></div>
             </dl>
             <p class="asof">
-              <span class="zh">第十九届“挑战杯”全国一等奖 (2025) · 2026 RAICOM 算法与视觉赛道全国总决赛二等奖 (2026.08)</span>
-              <span class="en">19th Challenge Cup AI+ Track Nat'l 1st (2025) · 2026 RAICOM Algorithm &amp; Vision Finals Nat'l 2nd (2026.08)</span>
+              <span class="zh"><span class="p-dot cyan" aria-hidden="true"></span> 第十九届“挑战杯”全国一等奖 (2025) &nbsp;·&nbsp; <span class="p-dot amber" aria-hidden="true"></span> 2026 RAICOM 全国总决赛二等奖 (2026.08)</span>
+              <span class="en"><span class="p-dot cyan" aria-hidden="true"></span> 19th Challenge Cup Nat'l 1st (2025) &nbsp;·&nbsp; <span class="p-dot amber" aria-hidden="true"></span> 2026 RAICOM Finals Nat'l 2nd (2026.08)</span>
             </p>
 
             <div class="proof-bar">
@@ -574,26 +615,62 @@
 
         <div class="points">
           <div>
-            <h4><small><span class="zh">智能医疗视觉</span><span class="en">Medical Vision</span></small><span class="zh">“明眸八疾”双眼眼底辅助诊断（负责人）</span><span class="en">Mingmou Baji Retinal Screening (Lead)</span></h4>
-            <p class="zh">针对单侧早期青光眼/DR 漏诊与长尾不平衡，采用中心裁剪去除黑边与相机水印（防设备伪相关捷径）及局部对比度增强；以 ResNeXt 构建双眼权重共享孪生主干、跨眼特征融合与 SE 通道注意力，在常规增强/合成收益有限后改用精选外部公开样本与手动调优 8 类非均匀 Loss 权重，在 ODIR-5K+ 按患者划分测试集达 Macro-AUC 0.9183（Weighted-AUC 0.8822，少数类排序优于常见类）。</p>
-            <p class="en">To curb unilateral early glaucoma/DR misses under multi-label imbalance, applied center-cropping (removing black borders and camera watermarks against shortcut learning) with local contrast enhancement; built a weight-shared ResNeXt twin CNN with cross-eye fusion and SE channel attention, pairing curated external retinal data with tuned per-class loss weights to reach Macro-AUC 0.9183 (Weighted-AUC 0.8822) on a patient-level ODIR-5K+ split.</p>
+            <h4><small><span class="p-dot cyan" aria-hidden="true"></span><span class="zh">智能医疗视觉</span><span class="en">Medical Vision</span></small><span class="zh">“明眸八疾”双眼眼底辅助诊断（技术负责人）</span><span class="en">Mingmou Baji Retinal Screening (Tech Lead)</span></h4>
+            <ul class="point-list zh">
+              <li><strong>防水印捷径：</strong>中心裁剪去黑边与相机水印，叠加局部对比度增强。</li>
+              <li><strong>双目孪生架构：</strong>权重共享 <code>ResNeXt</code> 主干 + 跨眼特征融合 + <strong>SE 通道注意力</strong>。</li>
+              <li><strong>长尾攻坚实测：</strong>精选外部样本 + 手调 8 类非均匀 Loss 权重，患者级 <strong>Macro-AUC 0.9183</strong>（Weighted 0.8822）。</li>
+            </ul>
+            <ul class="point-list en">
+              <li><strong>Anti-shortcut prep:</strong> Center-cropped out borders and camera watermarks with local contrast enhancement.</li>
+              <li><strong>Bilateral architecture:</strong> Weight-shared <code>ResNeXt</code> twin CNN + cross-eye fusion + <strong>SE attention</strong>.</li>
+              <li><strong>Long-tail result:</strong> Curated external scans + tuned 8-class loss weights hit <strong>Macro-AUC 0.9183</strong> (Weighted 0.8822).</li>
+            </ul>
           </div>
           <div>
-            <h4><small><span class="zh">交通感知视觉</span><span class="en">Traffic &amp; Weather Vision</span></small><span class="zh">极端天气与交通标识识别（RAICOM 国二）</span><span class="en">Adverse-Weather &amp; Traffic Sign AI (RAICOM 2nd)</span></h4>
-            <p class="zh">初赛 4 类天气识别中，以「外部数据预训练 → 官方分布收尾」两阶段 ConvNeXt-Tiny-ECA 将线上 Macro-F1 从 ~0.920 提至 0.9425（82s），三模异构融合（ConvNeXt-EMA + MaxVit-T + Stable-ArcFace-EMA）达 0.9450；决赛 25 类恶劣天气交通标识中，针对低分辨率小目标与复杂光照退化，训练 ConvNeXt-Small 与 DINOv3 并按 0.45:0.55 概率融合，将线上 Macro-F1 提至 0.969。</p>
-            <p class="en">In RAICOM prelims (4-class weather), built two-stage external-pretrain → official-distribution fine-tuning (ConvNeXt-Tiny-ECA, ~0.920 → 0.9425 in 82s) and a 3-model ensemble (ConvNeXt-EMA + MaxVit-T + Stable-ArcFace-EMA) at 0.9450. In finals (25-class adverse-weather traffic signs), trained ConvNeXt-Small and DINOv3 for low-resolution degraded signs and fused them (0.45:0.55) to reach 0.969 online Macro-F1.</p>
+            <h4><small><span class="p-dot amber" aria-hidden="true"></span><span class="zh">交通感知视觉</span><span class="en">Traffic &amp; Weather Vision</span></small><span class="zh">极端天气与交通标识（RAICOM 国二）</span><span class="en">Adverse-Weather &amp; Traffic Sign AI (RAICOM)</span></h4>
+            <ul class="point-list zh">
+              <li><strong>初赛 4 类天气：</strong>针对未清洗外源直训的域噪声退化，自寻并清洗过滤外部天气数据，以「清洗外源域预训练 → 官方分布 + <code>sqrt</code> 权重收尾」两阶段 <code>ConvNeXt-Tiny-ECA</code> 达 <strong>0.9425</strong>（82s），三模融合达 <strong>0.9450</strong>。</li>
+              <li><strong>决赛 25 类标识：</strong>面向低分辨率小目标与算力预算，<code>5 折 ConvNeXt-Small + 单折 DINOv3</code> 按 <code>0.45:0.55</code> 概率融合达 <strong>0.969</strong>。</li>
+              <li><strong>异构互补机制：</strong>监督卷积抓取局部边缘纹理，自监督 ViT 强化恶劣光照域鲁棒性。</li>
+            </ul>
+            <ul class="point-list en">
+              <li><strong>Prelims (4-class weather):</strong> Independently sourced &amp; cleaned external weather data to remove raw-domain noise, running two-stage pretrain → official <code>sqrt</code>-weighted <code>ConvNeXt-Tiny-ECA</code> (<strong>0.9425</strong>, 82s); 3-model ensemble hit <strong>0.9450</strong>.</li>
+              <li><strong>Finals (25-class signs):</strong> Balanced variance and compute with <code>5-fold ConvNeXt-Small + 1-fold DINOv3</code> (<code>0.45:0.55</code>) probability fusion, reaching <strong>0.969</strong> Macro-F1.</li>
+              <li><strong>Heterogeneous gain:</strong> Supervised CNN local edge cues complemented self-supervised ViT weather robustness.</li>
+            </ul>
           </div>
           <div>
-            <h4><small><span class="zh">防泄露与交付</span><span class="en">Validation &amp; Delivery</span></small><span class="zh">分组防泄露、训推一致性与软著</span><span class="en">Leak-Free CV, Train-Serve Parity &amp; Copyright</span></h4>
-            <p class="zh">眼底项目按患者维度切分训练/测试集、完成模型轻量化并获批软件著作权；RAICOM 排查出 778 组 aHash 近重复跨折泄露并重建严格分组 5 折验证，定位并修复 OpenCV BGR/RGB 训推偏移（0.7735 → 0.93+），上传前逐包校验类别顺序、strict 权重加载与 SHA-256。</p>
-            <p class="en">Enforced patient-level splits, pruning/quantization, and a granted software copyright for retinal screening; in RAICOM, caught 778 aHash near-duplicate cross-fold leaks to rebuild strict grouped 5-fold CV, fixed an OpenCV BGR/RGB train-serve skew (0.7735 → 0.93+), and verified class order, strict loading, and SHA-256 before every upload.</p>
+            <h4><small><span class="p-dot green" aria-hidden="true"></span><span class="zh">防泄露与交付</span><span class="en">Validation &amp; Delivery</span></small><span class="zh">分组防泄露、训推一致性与软著</span><span class="en">Leak-Free CV, Train-Serve Parity &amp; Copyright</span></h4>
+            <ul class="point-list zh">
+              <li><strong>严格防泄露：</strong>眼底按患者 ID 划分；RAICOM 排查 <strong>778 组</strong> aHash 跨折泄露并重建严格分组 5 折。</li>
+              <li><strong>训推一致排障：</strong>定位修复 OpenCV BGR/RGB 通道偏移与权重错配，线上由 <strong>0.7735 → 0.93+</strong>。</li>
+              <li><strong>规范交付成果：</strong>眼底模型轻量化并获批<strong>软件著作权</strong>；提交前逐包校验类别序、<code>strict</code> 加载与 SHA-256。</li>
+            </ul>
+            <ul class="point-list en">
+              <li><strong>Leak-free splits:</strong> Patient-level retinal split; caught <strong>778</strong> aHash cross-fold leaks in RAICOM to rebuild grouped 5-fold CV.</li>
+              <li><strong>Train-serve fix:</strong> Resolved OpenCV BGR/RGB skew and sample-weight mismatch, jumping <strong>0.7735 → 0.93+</strong>.</li>
+              <li><strong>Verified delivery:</strong> Granted software copyright on retinal system; pre-upload checks for class order, <code>strict</code> load, and SHA-256.</li>
+            </ul>
           </div>
         </div>
 
-        <p class="work-note">
-          <span class="zh"><strong>复盘与后续优化方向（明眸八疾）：</strong>训练侧已拉高少数病种排序能力（Macro-AUC 0.9183），推理侧未系统做长尾决策边界校准，后续可按三步推进：① 验证集分病种阈值标定 / Logit Adjustment，将高 AUC 转化为高 F1 与 κ；② 分类头升级为 Label Attention（Query2Label）+ Asymmetric Loss（ASL），建模 8 类共病/互斥关系并压低简单负样本梯度；③ 具备算力时引入 RETFound 眼底基础模型预训练或 HRNet 高分辨率主干。</span>
-          <span class="en"><strong>Post-Mortem &amp; Next Steps (Retinal Screening):</strong> Training-side weighting lifted minority-class ranking (Macro-AUC 0.9183), while inference-time calibration remains open: (1) validation-set per-class threshold tuning or Logit Adjustment to translate high AUC into higher F1/κ; (2) Label Attention (Query2Label) + Asymmetric Loss (ASL) to model 8-disease comorbidity/mutual exclusion and suppress easy negatives; (3) medical foundation pretraining (RETFound) or high-resolution backbones (HRNet) when compute permits.</span>
-        </p>
+        <div class="work-note work-note--roadmap">
+          <div class="work-note-head">
+            <span class="zh"><strong>复盘与后续优化方向（明眸八疾）</strong> · 训练侧已拉高少数病种排序能力（Macro-AUC 0.9183），推理侧长尾决策边界校准留待三步演进：</span>
+            <span class="en"><strong>Post-Mortem &amp; Next Steps (Retinal Screening)</strong> · Training-side weighting lifted minority ranking (Macro-AUC 0.9183); inference-time calibration follows three steps:</span>
+          </div>
+          <ol class="work-note-grid zh">
+            <li><span class="step-tag">01</span><span><strong>决策边界校准：</strong>验证集分病种阈值标定 / Logit Adjustment，将高 AUC 转化为高 F1 与 κ。</span></li>
+            <li><span class="step-tag">02</span><span><strong>共病关系建模：</strong>分类头升级为 Label Attention（Query2Label）+ Asymmetric Loss（ASL），压低简单负样本梯度。</span></li>
+            <li><span class="step-tag">03</span><span><strong>基座尺度升级：</strong>具备算力时引入 RETFound 眼底基础模型预训练或 HRNet 高分辨率主干。</span></li>
+          </ol>
+          <ol class="work-note-grid en">
+            <li><span class="step-tag">01</span><span><strong>Boundary calibration:</strong> Validation-set per-class threshold tuning or Logit Adjustment to turn high AUC into higher F1/κ.</span></li>
+            <li><span class="step-tag">02</span><span><strong>Comorbidity head:</strong> Upgrade to Label Attention (Query2Label) + Asymmetric Loss (ASL) to model co-occurrence and tame easy negatives.</span></li>
+            <li><span class="step-tag">03</span><span><strong>Foundation backbone:</strong> Adopt RETFound retinal foundation pretraining or high-resolution HRNet when compute permits.</span></li>
+          </ol>
+        </div>
       </article>
 
       <!-- 作品 03: 算法竞赛 -->
@@ -604,8 +681,8 @@
         </p>
         <h3 class="ftitle"><span class="zh">大模型推理、低资源翻译与推荐竞赛</span><span class="en">LLM Reasoning, Low-Resource Translation &amp; RecSys Competitions</span></h3>
         <p class="dek">
-          <span class="zh">在 Kaggle 与 KDD Cup 算法竞赛中围绕大模型推理泛化、低资源古语料微调与大规模异构推荐检索展开实战，两次获 Kaggle 铜牌，并进入 TAAC × KDD Cup 2026 前 8.5%。</span>
-          <span class="en">Competed in Kaggle and KDD Cup machine-learning challenges spanning LLM reasoning, low-resource translation, and large-scale recommendation retrieval, earning two Kaggle Bronze medals and a Top 8.5% finish in TAAC × KDD Cup 2026.</span>
+          <span class="zh">在 Kaggle 与 KDD Cup 算法竞赛中围绕低资源古语机器翻译集成解码、30B 混合 MoE 大模型规则推理与大规模异构推荐检索展开实战，两次获 Kaggle 铜牌，并进入 TAAC × KDD Cup 2026 前 8.5%。</span>
+          <span class="en">Competed across Kaggle and KDD Cup challenges spanning low-resource ancient-language MBR decoding, 30B hybrid-MoE LLM rule reasoning, and large-scale recommendation retrieval, earning two Kaggle Bronze medals and a Top 8.5% finish in TAAC × KDD Cup 2026.</span>
         </p>
 
         <div class="fgrid showcase-grid">
@@ -658,21 +735,48 @@
 
         <div class="points">
           <div>
-            <h4><small><span class="zh">Kaggle 铜牌 · 2026.06</span><span class="en">Kaggle Bronze · 2026.06</span></small><span class="zh">NVIDIA Nemotron 推理赛（256 / 4,185）</span><span class="en">NVIDIA Nemotron Reasoning (Top 6.1%)</span></h4>
-            <p class="zh">排名 256 / 4,185（前 6.1%）。在推理阶段采用测试时提示搜索（Test-Time Search）与思维链剪枝，过滤冗余推理分支并稳定规则推理题的输出准确率。</p>
-            <p class="en">Ranked 256 / 4,185 (Top 6.1%). Applied test-time prompt search with chain-of-thought pruning to trim noisy reasoning branches and stabilize accuracy on rule-based reasoning tasks.</p>
+            <h4><small><span class="p-dot amber" aria-hidden="true"></span><span class="zh">Kaggle 铜牌 · 2026.03</span><span class="en">Kaggle Bronze · 2026.03</span></small><span class="zh">Deep Past 阿卡德语英译（141 / 2,674）</span><span class="en">Deep Past Akkadian (Top 5.3%)</span></h4>
+            <ul class="point-list zh">
+              <li><strong>竞赛对齐 MBR 集成：</strong>基于双 <code>ByT5</code> 检查点构建 28 候选池（<code>beam=4</code> + 5 档核采样），以几何均值 <code>√(BLEU×chrF++)</code> 替代线性 MBR 共识选优。</li>
+              <li><strong>T4 9h 算力排障：</strong>定位 <code>beam=5</code> 拉低 MBR −0.2 与 Diverse/Contrastive 超时瓶颈，借离线 Wheel、<code>BetterTransformer</code>、BF16 与分桶批推理压缩至 ~5.3h 稳跑。</li>
+              <li><strong>古亚述语 7 项后处理：</strong>修复度量衡分数换算（<code>5/12→⅓+15 grains</code>）、<code>&lt;gap&gt;</code> 哨兵保护、商品补全与 1–4-gram 幻觉去重。</li>
+            </ul>
+            <ul class="point-list en">
+              <li><strong>Metric-aligned MBR ensemble:</strong> Built a 28-candidate pool across two <code>ByT5</code> checkpoints (<code>beam=4</code> + 5-temp nucleus sampling) using geometric-mean <code>√(BLEU×chrF++)</code> consensus selection.</li>
+              <li><strong>T4 9h budget engineering:</strong> Diagnosed <code>beam=5</code> MBR drop (−0.2) and Diverse/Contrastive timeouts; trimmed runtime to ~5.3h via offline wheels, <code>BetterTransformer</code>, BF16, and bucketed batching.</li>
+              <li><strong>7 Old Assyrian fixes:</strong> Engineered metrology fraction correction (<code>5/12→⅓+15 grains</code>), <code>&lt;gap&gt;</code> sentinel guards, commodity completion, and 1–4-gram repetition collapse.</li>
+            </ul>
           </div>
           <div>
-            <h4><small><span class="zh">Kaggle 铜牌 · 2026.03</span><span class="en">Kaggle Bronze · 2026.03</span></small><span class="zh">Deep Past 阿卡德语英译（141 / 2,674）</span><span class="en">Deep Past Akkadian Translation (Top 5.3%)</span></h4>
-            <p class="zh">排名 141 / 2,674（前 5.3%）。针对极稀缺的楔形文字转写平行语料，结合语料增强与参数高效微调（PEFT / LoRA）控制小样本过拟合，改善译文语义连贯性。</p>
-            <p class="en">Ranked 141 / 2,674 (Top 5.3%). Combined data augmentation and PEFT/LoRA fine-tuning on a tiny transliterated Akkadian corpus to curb small-sample overfitting and improve translation coherence.</p>
+            <h4><small><span class="p-dot cyan" aria-hidden="true"></span><span class="zh">Kaggle 铜牌 · 2026.06</span><span class="en">Kaggle Bronze · 2026.06</span></small><span class="zh">NVIDIA Nemotron 推理赛（256 / 4,185）</span><span class="en">NVIDIA Nemotron Reasoning (Top 6.1%)</span></h4>
+            <ul class="point-list zh">
+              <li><strong>30B 混合 MoE 基线调优：</strong>面向 <code>Nemotron-3-Nano-30B-A3B</code>（Mamba-2 + Transformer MoE）7 类归纳规则推理，基于官方基线（<code>0.53</code>）在 <code>r≤32</code> LoRA 与固定贪心 vLLM 约束下开展 SFT 调优与评测。</li>
+              <li><strong>LoRA 目标层与 CoT 优化：</strong>强制 <code>packing=False</code> 隔断跨题串扰，将 LoRA 扩至全线性 + Mamba/MoE 专家投影层（<code>in/out_proj</code>、<code>up/down_proj</code>），结合校验 CoT 轨迹与长上下文（<code>4096/8192</code>）提升泛化。</li>
+              <li><strong>Rank-32 适配与复盘：</strong>对比验证经 QR+SVD 降秩压缩至 <code>r≤32</code> 的混合架构 LoRA 适配表现（最终前 <strong>6.1%</strong>），并吸收金牌「确定性求解器合成 CoT + 记忆/计算分工」范式。</li>
+            </ul>
+            <ul class="point-list en">
+              <li><strong>30B Hybrid-MoE baseline tuning:</strong> Tackled 7 inductive rule-reasoning families on <code>Nemotron-3-Nano-30B-A3B</code> (Mamba-2 + Transformer MoE), iterating from the <code>0.53</code> starter under <code>r≤32</code> LoRA and fixed greedy vLLM eval.</li>
+              <li><strong>LoRA targets &amp; CoT scaling:</strong> Enforced <code>packing=False</code> to prevent cross-puzzle leakage, expanded LoRA across full-linear + Mamba/MoE expert projections (<code>in/out_proj</code>, <code>up/down_proj</code>), and paired verified CoTs with <code>4096/8192</code> context.</li>
+              <li><strong>Rank-32 SVD &amp; post-mortem:</strong> Benchmarked QR+SVD rank-32 converted hybrid LoRA adapters (Top <strong>6.1%</strong> Bronze), and distilled Gold-medal deterministic solver CoT &amp; HEX-compression takeaways.</li>
+            </ul>
           </div>
           <div>
-            <h4><small><span class="zh">前 8.5% · 2026.05</span><span class="en">Top 8.5% · 2026.05</span></small><span class="zh">TAAC × KDD Cup 2026 腾讯推荐赛</span><span class="en">TAAC × KDD Cup 2026 RecSys</span></h4>
-            <p class="zh">排名 160 / 1,873（前 8.5%）。在腾讯大规模异构离线推荐基准上搭建多任务特征交叉与表征模型，联合优化召回与排序效果。</p>
-            <p class="en">Ranked 160 / 1,873 (Top 8.5%). Built multi-task feature-crossing and representation models on Tencent's large-scale heterogeneous recommendation benchmark for retrieval and ranking.</p>
+            <h4><small><span class="p-dot green" aria-hidden="true"></span><span class="zh">前 8.5% · 2026.05</span><span class="en">Top 8.5% · 2026.05</span></small><span class="zh">TAAC × KDD Cup 2026 腾讯推荐赛</span><span class="en">TAAC × KDD Cup 2026 RecSys</span></h4>
+            <ul class="point-list zh">
+              <li><strong>大规模异构特征建模：</strong>面向腾讯大规模异构离线推荐基准，搭建多任务特征交叉与用户/物品表征网络。</li>
+              <li><strong>召回排序联合优化：</strong>协同打通候选召回与精排目标，在 1,873 支参赛队伍中进入全球前 <strong>8.5%</strong>（Rank 160）。</li>
+            </ul>
+            <ul class="point-list en">
+              <li><strong>Multi-task representation:</strong> Built multi-task feature-crossing and user/item representation models on Tencent's large-scale heterogeneous offline recommendation benchmark.</li>
+              <li><strong>Joint retrieval &amp; ranking:</strong> Co-optimized candidate recall and ranking objectives to place <strong>160 / 1,873 (Top 8.5%)</strong> globally.</li>
+            </ul>
           </div>
         </div>
+
+        <p class="work-note">
+          <span class="zh"><strong>复盘与上限剖析（Deep Past 阿卡德语翻译）：</strong>推理侧双 ByT5 几何均值 MBR 与 7 项古亚述语后处理已将既有权重推至 Top 5.3% 铜牌上限；赛后对照金牌方案复盘发现，真正决定分数跃升的瓶颈在<strong>上游数据层</strong>——官方平行训练语料仅 ~1.56k 对且存在长短文分布偏移，突破天花板的关键在于引入多模态/LLM 对辅助亚述学出版物（<code>publications.csv</code>）做 OCR 清洗提取、词典锚定句子对齐与双向回译扩增，并配合更大尺度 ByT5-Large/XL 联合微调。</span>
+          <span class="en"><strong>Post-Mortem &amp; Data Bottleneck (Deep Past Akkadian):</strong> Inference-side dual-ByT5 geometric MBR and 7 Old Assyrian post-processing rules pushed existing checkpoints to a Top 5.3% Bronze ceiling; post-competition review against Gold solutions revealed the decisive bottleneck lies in <strong>upstream data</strong>—official parallel training data is tiny (~1.56k pairs) with document-length shift, so breaking higher requires VLM/LLM extraction on auxiliary Assyriology publications (<code>publications.csv</code>), lexicon-anchored alignment, and ByT5-Large/XL scaling.</span>
+        </p>
       </article>
     </section>
 
@@ -935,7 +1039,7 @@
           </p>
           <div class="contact-emails">
             <div class="mail">
-              <a class="addr" href="mailto:lyubingrong@foxmail.com" title="点击直接发送邮件" data-title-zh="点击直接发送邮件" data-title-en="Click to send email">lyubingrong@foxmail.com</a>
+              <span class="addr">lyubingrong@foxmail.com</span>
               <button class="mail-copy-btn" type="button" id="copy-mail" data-copy="lyubingrong@foxmail.com" aria-label="复制主邮箱 / Copy primary email">
                 <span class="note"><span class="zh">点击复制</span><span class="en">click to copy</span></span>
               </button>
@@ -943,7 +1047,7 @@
             <div class="mail-alt-row">
               <span class="mail-alt-label"><span class="zh">备用邮箱</span><span class="en">Backup Email</span></span>
               <div class="mail-alt">
-                <a class="addr" href="mailto:lvbingrong0129@gmail.com" title="点击直接发送邮件至备用邮箱" data-title-zh="点击直接发送邮件至备用邮箱" data-title-en="Click to send email to backup inbox">lvbingrong0129@gmail.com</a>
+                <span class="addr">lvbingrong0129@gmail.com</span>
                 <button class="mail-copy-btn" type="button" id="copy-mail-alt" data-copy="lvbingrong0129@gmail.com" aria-label="复制备用邮箱 / Copy backup email">
                   <span class="note"><span class="zh">复制</span><span class="en">copy</span></span>
                 </button>

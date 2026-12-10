@@ -238,13 +238,17 @@ import '@fontsource-variable/geist-mono/wght.css';
   /* ---------- 6. 吸顶刊头状态回退（Firefox/Safari 等未支持 scroll-state 浏览器） ---------- */
   const mastWrap = document.querySelector('.mast-wrap');
   if (mastWrap && !(window.CSS && CSS.supports && CSS.supports('container-type', 'scroll-state'))) {
-    const stuckObserver = new IntersectionObserver(
-      ([entry]) => {
-        mastWrap.classList.toggle('is-stuck', entry.intersectionRatio < 1);
-      },
-      { threshold: [1], rootMargin: '-1px 0px 0px 0px' }
-    );
-    stuckObserver.observe(mastWrap);
+    let stuckQueued = false;
+    function syncStuck() {
+      stuckQueued = false;
+      mastWrap.classList.toggle('is-stuck', window.scrollY > 4);
+    }
+    syncStuck();
+    window.addEventListener('scroll', () => {
+      if (stuckQueued) return;
+      stuckQueued = true;
+      requestAnimationFrame(syncStuck);
+    }, { passive: true });
   }
 
   /* ---------- 7. 悬浮回到顶部按钮与焦点保护 ---------- */
