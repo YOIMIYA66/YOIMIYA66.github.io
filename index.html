@@ -580,8 +580,8 @@
           </div>
           <div>
             <h4><small><span class="zh">交通感知视觉</span><span class="en">Traffic &amp; Weather Vision</span></small><span class="zh">极端天气与交通标识识别（RAICOM 国二）</span><span class="en">Adverse-Weather &amp; Traffic Sign AI (RAICOM 2nd)</span></h4>
-            <p class="zh">初赛 4 类天气识别中，以「外部数据预训练 → 官方分布收尾」两阶段 ConvNeXt-Tiny-ECA 将线上 Macro-F1 从 ~0.920 提至 0.9425（82s），三模异构融合（ConvNeXt-EMA + MaxVit-T + Stable-ArcFace-EMA）达 0.9450；决赛 25 类恶劣天气交通标识中，经 17 组受控消融（排查 GTSRB 全量混入与 CURE 退化），先锁定 ConvNeXt-Small 224 单模锚点（0.9421 → 0.9594），再与 DINOv3 按 0.45:0.55 概率融合将线上 Macro-F1 提至 0.969。</p>
-            <p class="en">In RAICOM prelims (4-class weather), built two-stage external-pretrain → official-distribution fine-tuning (ConvNeXt-Tiny-ECA, ~0.920 → 0.9425 in 82s) and a 3-model ensemble (ConvNeXt-EMA + MaxVit-T + Stable-ArcFace-EMA) at 0.9450. In finals (25-class adverse-weather signs), ran 17 controlled ablations (ruling out full GTSRB mixing and CURE degradation), lifting the ConvNeXt-Small 224 anchor from 0.9421 to 0.9594 before fusing it with DINOv3 (0.45:0.55) to reach 0.969 online Macro-F1.</p>
+            <p class="zh">初赛 4 类天气识别中，以「外部数据预训练 → 官方分布收尾」两阶段 ConvNeXt-Tiny-ECA 将线上 Macro-F1 从 ~0.920 提至 0.9425（82s），三模异构融合（ConvNeXt-EMA + MaxVit-T + Stable-ArcFace-EMA）达 0.9450；决赛 25 类恶劣天气交通标识中，针对低分辨率小目标与复杂光照退化，训练 ConvNeXt-Small 与 DINOv3 并按 0.45:0.55 概率融合，将线上 Macro-F1 提至 0.969。</p>
+            <p class="en">In RAICOM prelims (4-class weather), built two-stage external-pretrain → official-distribution fine-tuning (ConvNeXt-Tiny-ECA, ~0.920 → 0.9425 in 82s) and a 3-model ensemble (ConvNeXt-EMA + MaxVit-T + Stable-ArcFace-EMA) at 0.9450. In finals (25-class adverse-weather traffic signs), trained ConvNeXt-Small and DINOv3 for low-resolution degraded signs and fused them (0.45:0.55) to reach 0.969 online Macro-F1.</p>
           </div>
           <div>
             <h4><small><span class="zh">防泄露与交付</span><span class="en">Validation &amp; Delivery</span></small><span class="zh">分组防泄露、训推一致性与软著</span><span class="en">Leak-Free CV, Train-Serve Parity &amp; Copyright</span></h4>

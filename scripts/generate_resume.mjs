@@ -449,7 +449,7 @@ ${buildBaseCss()}
         <span class="item-date">2026</span>
       </div>
       <ul class="bullets">
-        <li>初赛 4 类天气三模融合达 <span class="metric">0.9450</span>；决赛 25 类标识经 17 组消融锁定 ConvNeXt-Small 单模（0.9594），与 DINOv3 按 0.45:0.55 融合达 <span class="metric">0.969</span>，修复 778 组 aHash 泄露与 BGR/RGB 偏移。</li>
+        <li>初赛 4 类天气三模融合达 <span class="metric">0.9450</span>；决赛 25 类恶劣天气交通标识采用 ConvNeXt-Small + DINOv3 按 0.45:0.55 概率融合达 <span class="metric">0.969</span>，排查修复 778 组 aHash 跨折泄露与 OpenCV BGR/RGB 偏移。</li>
       </ul>
     </div>
 
@@ -708,7 +708,7 @@ ${buildBaseCss()}
         <span class="item-date">2026</span>
       </div>
       <ul class="bullets">
-        <li>Prelims (4-class weather): 3-model ensemble (<span class="metric">0.9450</span>). Finals (25-class signs): 17 ablations lifted ConvNeXt-Small to 0.9594, then 0.45:0.55 fusion with DINOv3 reached <span class="metric">0.969</span>; fixed 778 aHash leaks &amp; BGR/RGB skew.</li>
+        <li>Prelims (4-class weather): 3-model ensemble (<span class="metric">0.9450</span>). Finals (25-class adverse-weather signs): ConvNeXt-Small + DINOv3 (0.45:0.55) probability ensemble reached <span class="metric">0.969</span>; fixed 778 aHash leaks &amp; BGR/RGB skew.</li>
       </ul>
     </div>
 
