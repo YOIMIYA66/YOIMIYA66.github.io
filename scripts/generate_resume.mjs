@@ -449,7 +449,7 @@ ${buildBaseCss()}
         <span class="item-date">2026</span>
       </div>
       <ul class="bullets">
-        <li>初赛 4 类天气三模融合（ConvNeXt-EMA / MaxVit-T / ArcFace）达 <span class="metric">0.9450</span>；决赛 25 类标识经 17 组消融主导 ConvNeXt-Small 单模至 <span class="metric">0.9594</span>（团队 5 折 ConvNeXt+Swin-T 融至 <span class="metric">0.969</span>），修复 778 组 aHash 泄露与 BGR/RGB 偏移。</li>
+        <li>初赛 4 类天气三模融合（ConvNeXt-EMA / MaxVit-T / ArcFace）达 <span class="metric">0.9450</span>；决赛 25 类标识经 17 组消融（对比 DINOv3 / GTSRB），以 ConvNeXt-Small 单模将 Macro-F1 提至 <span class="metric">0.9594</span>，并修复 778 组 aHash 泄露与 BGR/RGB 偏移。</li>
       </ul>
     </div>
 
@@ -708,7 +708,7 @@ ${buildBaseCss()}
         <span class="item-date">2026</span>
       </div>
       <ul class="bullets">
-        <li>Prelims (4-class weather): two-stage ConvNeXt-Tiny (<span class="metric">0.9425</span>) &amp; 3-model ensemble (<span class="metric">0.9450</span>). Finals (25-class signs): 17 ablations lifting ConvNeXt-Small anchor 0.9421 → <span class="metric">0.9594</span> (team 5-fold ConvNeXt + Swin-T <span class="metric">0.969</span>), fixing 778 aHash leaks &amp; BGR/RGB skew.</li>
+        <li>Prelims (4-class weather): two-stage ConvNeXt-Tiny (<span class="metric">0.9425</span>) &amp; 3-model ensemble (<span class="metric">0.9450</span>). Finals (25-class signs): 17 ablations (vs. DINOv3 0.9516 &amp; GTSRB), lifting ConvNeXt-Small 0.9421 → <span class="metric">0.9594</span>, fixing 778 aHash leaks &amp; BGR/RGB skew.</li>
       </ul>
     </div>
 
