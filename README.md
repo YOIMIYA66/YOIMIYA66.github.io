@@ -2,9 +2,9 @@
 
 **Personal portal and career landing page for Lyu Bingrong (`YOIMIYA66`).**
 
-[![Live Site](https://img.shields.io/badge/Live-yoimiya66.github.io-059669?style=flat-square)](https://yoimiya66.github.io/)
-[![Build: Vite 8](https://img.shields.io/badge/Build-Vite%208-3b82f6?style=flat-square)](package.json)
-[![Deploy: GitHub Pages](https://img.shields.io/github/actions/workflow/status/YOIMIYA66/YOIMIYA66.github.io/deploy.yml?branch=main&style=flat-square&label=Pages&color=2ea043)](https://github.com/YOIMIYA66/YOIMIYA66.github.io/actions/workflows/deploy.yml)
+[![Live Site](docs/badges/live-yoimiya66-github-io.svg)](https://yoimiya66.github.io/)
+[![Build: Vite 8](docs/badges/build-vite-8.svg)](package.json)
+[![Deploy: GitHub Pages](https://github.com/YOIMIYA66/YOIMIYA66.github.io/actions/workflows/deploy.yml/badge.svg?branch=main)](https://github.com/YOIMIYA66/YOIMIYA66.github.io/actions/workflows/deploy.yml)
 
 ---
 
