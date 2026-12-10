@@ -289,9 +289,41 @@ async function main() {
     if (printHero) await printHero.screenshot({ path: path.join(ARTIFACT_DIR, 'print_preview.png') });
     await page.emulateMedia({ media: 'screen' });
 
-    // 7b. Wide desktop (1920x1080) Back-to-Top clearance check & bottom viewport screenshot
+    // 7b. Wide desktop (1920x1080) Back-to-Top clearance, full-bleed sticky header & Work 02 viewport screenshot
     await page.setViewportSize({ width: 1920, height: 1080 });
     await page.mouse.move(0, 0);
+    await page.evaluate(() => {
+      const work02 = document.getElementById('cv-projects');
+      if (work02) work02.scrollIntoView({ behavior: 'instant', block: 'start' });
+    });
+    await page.waitForTimeout(250);
+    const stickyHeaderCheck = await page.evaluate(() => {
+      const shell = document.querySelector('.mast-shell');
+      const mast = document.querySelector('.mast');
+      const pageEl = document.querySelector('.page');
+      const sr = shell.getBoundingClientRect();
+      const mr = mast.getBoundingClientRect();
+      const pr = pageEl.getBoundingClientRect();
+      const st = getComputedStyle(shell);
+      return {
+        shellLeft: Math.round(sr.left),
+        shellWidth: Math.round(sr.width),
+        viewportWidth: window.innerWidth,
+        mastLeft: Math.round(mr.left),
+        pageLeft: Math.round(pr.left),
+        mastWidth: Math.round(mr.width),
+        pageWidth: Math.round(pr.width),
+        bgColor: st.backgroundColor,
+        borderBottom: st.borderBottomColor
+      };
+    });
+    assert.strictEqual(stickyHeaderCheck.shellLeft, 0, `Sticky .mast-shell should span full left edge: ${JSON.stringify(stickyHeaderCheck)}`);
+    assert.strictEqual(stickyHeaderCheck.shellWidth, stickyHeaderCheck.viewportWidth, `Sticky .mast-shell should span full viewport width without truncation: ${JSON.stringify(stickyHeaderCheck)}`);
+    assert(Math.abs(stickyHeaderCheck.mastLeft - stickyHeaderCheck.pageLeft) <= 1, `.mast should align horizontally with .page: ${JSON.stringify(stickyHeaderCheck)}`);
+    assert(Math.abs(stickyHeaderCheck.mastWidth - stickyHeaderCheck.pageWidth) <= 1, `.mast width should match .page width: ${JSON.stringify(stickyHeaderCheck)}`);
+    assert.notStrictEqual(stickyHeaderCheck.bgColor, 'rgba(0, 0, 0, 0)', `Scrolled sticky .mast-shell should render translucent backdrop: ${JSON.stringify(stickyHeaderCheck)}`);
+    await page.screenshot({ path: path.join(ARTIFACT_DIR, 'desktop_1920_work02_sticky.png') });
+
     await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
     await page.waitForTimeout(300);
     const wideBackTop = await page.evaluate(() => {

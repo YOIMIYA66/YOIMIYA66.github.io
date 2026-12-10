@@ -64,17 +64,18 @@
 </script>
 <link rel="stylesheet" href="./src/style.css">
 </head>
-<body>
+<body id="top">
 <!-- 台灯：鼠标处更亮、远处稍暗 -->
 <div class="lamp" aria-hidden="true"></div>
 
-<div class="page" id="top">
-  <a class="skip-link" href="#main-content">
-    <span class="zh">跳至正文</span>
-    <span class="en">Skip to main content</span>
-  </a>
-  <!-- ===== 刊头（吸顶状态感知容器） ===== -->
-  <div class="mast-wrap">
+<a class="skip-link" href="#main-content">
+  <span class="zh">跳至正文</span>
+  <span class="en">Skip to main content</span>
+</a>
+
+<!-- ===== 刊头（全幅边到边状态感知吸顶栏） ===== -->
+<div class="mast-wrap">
+  <div class="mast-shell">
     <header class="mast">
       <div class="brand-group">
         <a class="logo" href="#top"><span class="px-spark" aria-hidden="true"></span>Lyu Bingrong</a>
@@ -97,7 +98,9 @@
       </div>
     </header>
   </div>
+</div>
 
+<div class="page">
   <main id="main-content" tabindex="-1">
     <!-- ===== 封面故事 ===== -->
     <section class="cover">
@@ -524,36 +527,36 @@
           <span class="en">Led two applied computer-vision competition systems: bilateral retinal screening across 8 eye conditions (patient-level ODIR-5K+ split, Macro-AUC 0.9183, software copyright granted), and RAICOM 4-class weather (0.9450 Macro-F1) plus 25-class adverse-weather traffic sign classification (ConvNeXt-Small + DINOv3 fusion at 0.969), earning National 1st and 2nd prizes respectively.</span>
         </p>
 
-        <div class="fgrid showcase-grid">
+        <div class="fgrid showcase-grid showcase-grid--cv">
           <figure class="fig">
             <div class="frame lit showcase-card">
               <div class="showcase-screen">
                 <picture>
                   <source srcset="./assets/work02-vision-showcase.webp" data-srcset-zh="./assets/work02-vision-showcase.webp" data-srcset-en="./assets/work02-vision-showcase-en.webp" type="image/webp">
-                  <img class="showcase-img" src="./assets/work02-vision-showcase.png" data-src-zh="./assets/work02-vision-showcase.png" data-src-en="./assets/work02-vision-showcase-en.png" width="1100" height="640" alt="“明眸八疾”双眼孪生权重共享卷积主干网络与特征交叉融合架构原理示意图" data-alt-zh="“明眸八疾”双眼孪生权重共享卷积主干网络与特征交叉融合架构原理示意图" data-alt-en="Mingmou Baji bilateral weight-shared twin CNN and cross-eye feature fusion architecture diagram" loading="lazy" decoding="async">
+                  <img class="showcase-img" src="./assets/work02-vision-showcase.png" data-src-zh="./assets/work02-vision-showcase.png" data-src-en="./assets/work02-vision-showcase-en.png" width="1100" height="660" alt="视觉双赛道架构蓝图：明眸八疾双眼孪生 ResNeXt + SE 跨眼融合与 RAICOM ConvNeXt-Small + DINOv3 异构融合" data-alt-zh="视觉双赛道架构蓝图：明眸八疾双眼孪生 ResNeXt + SE 跨眼融合与 RAICOM ConvNeXt-Small + DINOv3 异构融合" data-alt-en="Dual-track computer vision blueprint: Mingmou Baji bilateral weight-shared ResNeXt + SE fusion and RAICOM ConvNeXt-Small + DINOv3 ensemble" loading="lazy" decoding="async">
                 </picture>
               </div>
             </div>
             <figcaption class="caption">
               <div class="caption-desc">
-                <span class="zh">双眼孪生权重共享主干（ResNeXt）与跨眼特征融合结构示意图（ODIR-5K+ · 8 类眼底病种 · Macro-AUC 0.9183）</span>
-                <span class="en">Bilateral weight-shared ResNeXt twin CNN &amp; cross-eye feature fusion architecture (ODIR-5K+ · 8 retinal conditions · Macro-AUC 0.9183)</span>
+                <span class="zh">双赛道架构总览：上 · 明眸八疾（ResNeXt 孪生 + SE 跨眼融合 · 0.9183）；下 · RAICOM（ConvNeXt-Small + DINOv3 异构融合 · 0.969）</span>
+                <span class="en">Dual-track blueprint: Top · Mingmou Baji (ResNeXt twin + SE cross-eye fusion · 0.9183); Bottom · RAICOM (ConvNeXt-Small + DINOv3 · 0.969)</span>
               </div>
             </figcaption>
           </figure>
 
           <div>
             <dl class="data">
-              <div><dt><span class="zh">眼底 Macro-AUC</span><span class="en">Retinal Macro-AUC</span></dt><dd>0.9183</dd></div>
-              <div><dt><span class="zh">决赛交通标识 F1</span><span class="en">Finals Sign F1</span></dt><dd>0.969</dd></div>
-              <div><dt><span class="zh">初赛天气分类 F1</span><span class="en">Prelim Weather F1</span></dt><dd>0.9450</dd></div>
-              <div><dt><span class="zh">防泄露去重分组</span><span class="en">aHash Leak Groups</span></dt><dd>778</dd></div>
-              <div><dt><span class="zh">眼底识别病种</span><span class="en">Retinal Classes</span></dt><dd><span class="zh">8 类</span><span class="en">8 Classes</span></dd></div>
-              <div><dt><span class="zh">软件著作权</span><span class="en">Software Copyright</span></dt><dd><span class="zh">已获批</span><span class="en">Granted</span></dd></div>
+              <div><dt><span class="p-dot cyan" aria-hidden="true"></span><span class="zh">眼底 Macro-AUC</span><span class="en">Retinal Macro-AUC</span></dt><dd>0.9183</dd></div>
+              <div><dt><span class="p-dot cyan" aria-hidden="true"></span><span class="zh">眼底识别病种</span><span class="en">Retinal Classes</span></dt><dd><span class="zh">8 类</span><span class="en">8 Classes</span></dd></div>
+              <div><dt><span class="p-dot cyan" aria-hidden="true"></span><span class="zh">软件著作权</span><span class="en">Software Copyright</span></dt><dd><span class="zh">已获批</span><span class="en">Granted</span></dd></div>
+              <div><dt><span class="p-dot amber" aria-hidden="true"></span><span class="zh">决赛交通标识 F1</span><span class="en">Finals Sign F1</span></dt><dd>0.969</dd></div>
+              <div><dt><span class="p-dot amber" aria-hidden="true"></span><span class="zh">初赛天气分类 F1</span><span class="en">Prelim Weather F1</span></dt><dd>0.9450</dd></div>
+              <div><dt><span class="p-dot amber" aria-hidden="true"></span><span class="zh">防泄露去重分组</span><span class="en">aHash Leak Groups</span></dt><dd>778</dd></div>
             </dl>
             <p class="asof">
-              <span class="zh">第十九届“挑战杯”全国一等奖 (2025) · 2026 RAICOM 算法与视觉赛道全国总决赛二等奖 (2026.08)</span>
-              <span class="en">19th Challenge Cup AI+ Track Nat'l 1st (2025) · 2026 RAICOM Algorithm &amp; Vision Finals Nat'l 2nd (2026.08)</span>
+              <span class="zh"><span class="p-dot cyan" aria-hidden="true"></span> 第十九届“挑战杯”全国一等奖 (2025) &nbsp;·&nbsp; <span class="p-dot amber" aria-hidden="true"></span> 2026 RAICOM 全国总决赛二等奖 (2026.08)</span>
+              <span class="en"><span class="p-dot cyan" aria-hidden="true"></span> 19th Challenge Cup Nat'l 1st (2025) &nbsp;·&nbsp; <span class="p-dot amber" aria-hidden="true"></span> 2026 RAICOM Finals Nat'l 2nd (2026.08)</span>
             </p>
 
             <div class="proof-bar">
@@ -574,26 +577,62 @@
 
         <div class="points">
           <div>
-            <h4><small><span class="zh">智能医疗视觉</span><span class="en">Medical Vision</span></small><span class="zh">“明眸八疾”双眼眼底辅助诊断（负责人）</span><span class="en">Mingmou Baji Retinal Screening (Lead)</span></h4>
-            <p class="zh">针对单侧早期青光眼/DR 漏诊与长尾不平衡，采用中心裁剪去除黑边与相机水印（防设备伪相关捷径）及局部对比度增强；以 ResNeXt 构建双眼权重共享孪生主干、跨眼特征融合与 SE 通道注意力，在常规增强/合成收益有限后改用精选外部公开样本与手动调优 8 类非均匀 Loss 权重，在 ODIR-5K+ 按患者划分测试集达 Macro-AUC 0.9183（Weighted-AUC 0.8822，少数类排序优于常见类）。</p>
-            <p class="en">To curb unilateral early glaucoma/DR misses under multi-label imbalance, applied center-cropping (removing black borders and camera watermarks against shortcut learning) with local contrast enhancement; built a weight-shared ResNeXt twin CNN with cross-eye fusion and SE channel attention, pairing curated external retinal data with tuned per-class loss weights to reach Macro-AUC 0.9183 (Weighted-AUC 0.8822) on a patient-level ODIR-5K+ split.</p>
+            <h4><small><span class="p-dot cyan" aria-hidden="true"></span><span class="zh">智能医疗视觉</span><span class="en">Medical Vision</span></small><span class="zh">“明眸八疾”双眼眼底辅助诊断</span><span class="en">Mingmou Baji Retinal Screening</span></h4>
+            <ul class="point-list zh">
+              <li><strong>防水印捷径：</strong>中心裁剪去黑边与相机水印，叠加局部对比度增强。</li>
+              <li><strong>双目孪生架构：</strong>权重共享 <code>ResNeXt</code> 主干 + 跨眼特征融合 + <strong>SE 通道注意力</strong>。</li>
+              <li><strong>长尾攻坚实测：</strong>精选外部样本 + 手调 8 类非均匀 Loss 权重，患者级 <strong>Macro-AUC 0.9183</strong>（Weighted 0.8822）。</li>
+            </ul>
+            <ul class="point-list en">
+              <li><strong>Anti-shortcut prep:</strong> Center-cropped out borders and camera watermarks with local contrast enhancement.</li>
+              <li><strong>Bilateral architecture:</strong> Weight-shared <code>ResNeXt</code> twin CNN + cross-eye fusion + <strong>SE attention</strong>.</li>
+              <li><strong>Long-tail result:</strong> Curated external scans + tuned 8-class loss weights hit <strong>Macro-AUC 0.9183</strong> (Weighted 0.8822).</li>
+            </ul>
           </div>
           <div>
-            <h4><small><span class="zh">交通感知视觉</span><span class="en">Traffic &amp; Weather Vision</span></small><span class="zh">极端天气与交通标识识别（RAICOM 国二）</span><span class="en">Adverse-Weather &amp; Traffic Sign AI (RAICOM 2nd)</span></h4>
-            <p class="zh">初赛 4 类天气识别中，以「外部数据预训练 → 官方分布收尾」两阶段 ConvNeXt-Tiny-ECA 将线上 Macro-F1 从 ~0.920 提至 0.9425（82s），三模异构融合（ConvNeXt-EMA + MaxVit-T + Stable-ArcFace-EMA）达 0.9450；决赛 25 类恶劣天气交通标识中，针对低分辨率小目标与复杂光照退化，训练 ConvNeXt-Small 与 DINOv3 并按 0.45:0.55 概率融合，将线上 Macro-F1 提至 0.969。</p>
-            <p class="en">In RAICOM prelims (4-class weather), built two-stage external-pretrain → official-distribution fine-tuning (ConvNeXt-Tiny-ECA, ~0.920 → 0.9425 in 82s) and a 3-model ensemble (ConvNeXt-EMA + MaxVit-T + Stable-ArcFace-EMA) at 0.9450. In finals (25-class adverse-weather traffic signs), trained ConvNeXt-Small and DINOv3 for low-resolution degraded signs and fused them (0.45:0.55) to reach 0.969 online Macro-F1.</p>
+            <h4><small><span class="p-dot amber" aria-hidden="true"></span><span class="zh">交通感知视觉</span><span class="en">Traffic &amp; Weather Vision</span></small><span class="zh">极端天气与交通标识（RAICOM 国二）</span><span class="en">Adverse-Weather &amp; Traffic Sign AI (RAICOM)</span></h4>
+            <ul class="point-list zh">
+              <li><strong>初赛 4 类天气：</strong>两阶段 <code>ConvNeXt-Tiny-ECA</code>（外部预训练 → 官方收尾）提至 <strong>0.9425</strong>（82s），三模融合达 <strong>0.9450</strong>。</li>
+              <li><strong>决赛 25 类标识：</strong>面向低分辨率小目标退化，<code>ConvNeXt-Small + DINOv3</code> 按 <code>0.45:0.55</code> 概率融合达 <strong>0.969</strong>。</li>
+              <li><strong>异构互补机制：</strong>监督卷积抓取局部边缘纹理，自监督 ViT 强化恶劣光照域鲁棒性。</li>
+            </ul>
+            <ul class="point-list en">
+              <li><strong>Prelims (4-class weather):</strong> Two-stage <code>ConvNeXt-Tiny-ECA</code> reached <strong>0.9425</strong> (82s); 3-model ensemble hit <strong>0.9450</strong>.</li>
+              <li><strong>Finals (25-class signs):</strong> <code>ConvNeXt-Small + DINOv3</code> (<code>0.45:0.55</code>) probability fusion reached <strong>0.969</strong> online Macro-F1.</li>
+              <li><strong>Heterogeneous gain:</strong> Supervised CNN local edge cues complemented self-supervised ViT weather robustness.</li>
+            </ul>
           </div>
           <div>
-            <h4><small><span class="zh">防泄露与交付</span><span class="en">Validation &amp; Delivery</span></small><span class="zh">分组防泄露、训推一致性与软著</span><span class="en">Leak-Free CV, Train-Serve Parity &amp; Copyright</span></h4>
-            <p class="zh">眼底项目按患者维度切分训练/测试集、完成模型轻量化并获批软件著作权；RAICOM 排查出 778 组 aHash 近重复跨折泄露并重建严格分组 5 折验证，定位并修复 OpenCV BGR/RGB 训推偏移（0.7735 → 0.93+），上传前逐包校验类别顺序、strict 权重加载与 SHA-256。</p>
-            <p class="en">Enforced patient-level splits, pruning/quantization, and a granted software copyright for retinal screening; in RAICOM, caught 778 aHash near-duplicate cross-fold leaks to rebuild strict grouped 5-fold CV, fixed an OpenCV BGR/RGB train-serve skew (0.7735 → 0.93+), and verified class order, strict loading, and SHA-256 before every upload.</p>
+            <h4><small><span class="p-dot green" aria-hidden="true"></span><span class="zh">防泄露与交付</span><span class="en">Validation &amp; Delivery</span></small><span class="zh">分组防泄露、训推一致性与软著</span><span class="en">Leak-Free CV, Train-Serve Parity &amp; Copyright</span></h4>
+            <ul class="point-list zh">
+              <li><strong>严格防泄露：</strong>眼底按患者 ID 划分；RAICOM 排查 <strong>778 组</strong> aHash 跨折泄露并重建严格分组 5 折。</li>
+              <li><strong>训推一致排障：</strong>定位修复 OpenCV BGR/RGB 通道偏移与权重错配，线上由 <strong>0.7735 → 0.93+</strong>。</li>
+              <li><strong>规范交付成果：</strong>眼底模型轻量化并获批<strong>软件著作权</strong>；提交前逐包校验类别序、<code>strict</code> 加载与 SHA-256。</li>
+            </ul>
+            <ul class="point-list en">
+              <li><strong>Leak-free splits:</strong> Patient-level retinal split; caught <strong>778</strong> aHash cross-fold leaks in RAICOM to rebuild grouped 5-fold CV.</li>
+              <li><strong>Train-serve fix:</strong> Resolved OpenCV BGR/RGB skew and sample-weight mismatch, jumping <strong>0.7735 → 0.93+</strong>.</li>
+              <li><strong>Verified delivery:</strong> Granted software copyright on retinal system; pre-upload checks for class order, <code>strict</code> load, and SHA-256.</li>
+            </ul>
           </div>
         </div>
 
-        <p class="work-note">
-          <span class="zh"><strong>复盘与后续优化方向（明眸八疾）：</strong>训练侧已拉高少数病种排序能力（Macro-AUC 0.9183），推理侧未系统做长尾决策边界校准，后续可按三步推进：① 验证集分病种阈值标定 / Logit Adjustment，将高 AUC 转化为高 F1 与 κ；② 分类头升级为 Label Attention（Query2Label）+ Asymmetric Loss（ASL），建模 8 类共病/互斥关系并压低简单负样本梯度；③ 具备算力时引入 RETFound 眼底基础模型预训练或 HRNet 高分辨率主干。</span>
-          <span class="en"><strong>Post-Mortem &amp; Next Steps (Retinal Screening):</strong> Training-side weighting lifted minority-class ranking (Macro-AUC 0.9183), while inference-time calibration remains open: (1) validation-set per-class threshold tuning or Logit Adjustment to translate high AUC into higher F1/κ; (2) Label Attention (Query2Label) + Asymmetric Loss (ASL) to model 8-disease comorbidity/mutual exclusion and suppress easy negatives; (3) medical foundation pretraining (RETFound) or high-resolution backbones (HRNet) when compute permits.</span>
-        </p>
+        <div class="work-note work-note--roadmap">
+          <div class="work-note-head">
+            <span class="zh"><strong>复盘与后续优化方向（明眸八疾）</strong> · 训练侧已拉高少数病种排序能力（Macro-AUC 0.9183），推理侧长尾决策边界校准留待三步演进：</span>
+            <span class="en"><strong>Post-Mortem &amp; Next Steps (Retinal Screening)</strong> · Training-side weighting lifted minority ranking (Macro-AUC 0.9183); inference-time calibration follows three steps:</span>
+          </div>
+          <ol class="work-note-grid zh">
+            <li><span class="step-tag">01</span><span><strong>决策边界校准：</strong>验证集分病种阈值标定 / Logit Adjustment，将高 AUC 转化为高 F1 与 κ。</span></li>
+            <li><span class="step-tag">02</span><span><strong>共病关系建模：</strong>分类头升级为 Label Attention（Query2Label）+ Asymmetric Loss（ASL），压低简单负样本梯度。</span></li>
+            <li><span class="step-tag">03</span><span><strong>基座尺度升级：</strong>具备算力时引入 RETFound 眼底基础模型预训练或 HRNet 高分辨率主干。</span></li>
+          </ol>
+          <ol class="work-note-grid en">
+            <li><span class="step-tag">01</span><span><strong>Boundary calibration:</strong> Validation-set per-class threshold tuning or Logit Adjustment to turn high AUC into higher F1/κ.</span></li>
+            <li><span class="step-tag">02</span><span><strong>Comorbidity head:</strong> Upgrade to Label Attention (Query2Label) + Asymmetric Loss (ASL) to model co-occurrence and tame easy negatives.</span></li>
+            <li><span class="step-tag">03</span><span><strong>Foundation backbone:</strong> Adopt RETFound retinal foundation pretraining or high-resolution HRNet when compute permits.</span></li>
+          </ol>
+        </div>
       </article>
 
       <!-- 作品 03: 算法竞赛 -->
