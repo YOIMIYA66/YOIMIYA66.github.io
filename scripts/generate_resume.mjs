@@ -435,7 +435,7 @@ ${buildBaseCss()}
         <span class="item-date">2024 – 2025</span>
       </div>
       <ul class="bullets">
-        <li>针对单眼筛查丢失双眼对称先验的问题，基于 <span class="metric">ODIR-5K+</span>（按患者划分测试集防左右眼数据泄露）设计双眼孪生权重共享卷积主干网络与跨眼特征融合模块，实现 8 类眼底病种辅助筛查并获批软件著作权。</li>
+        <li>基于 <span class="metric">ODIR-5K+</span>（按患者划分防泄露）设计双眼孪生权重共享网络、跨眼融合与 <span class="kw">SE 通道注意力</span>，结合精选外部眼底样本缓解长尾不平衡，达 <span class="metric">Macro-AUC 0.9183</span>（加权 0.8822）并获批软著。</li>
       </ul>
     </div>
 
@@ -449,7 +449,7 @@ ${buildBaseCss()}
         <span class="item-date">2026</span>
       </div>
       <ul class="bullets">
-        <li>初赛 4 类天气三模融合（ConvNeXt-EMA / MaxVit-T / ArcFace）达 <span class="metric">0.9450</span>；决赛 25 类标识经 17 组消融（对比 DINOv3 / GTSRB），以 ConvNeXt-Small 单模将 Macro-F1 提至 <span class="metric">0.9594</span>，并修复 778 组 aHash 泄露与 BGR/RGB 偏移。</li>
+        <li>初赛 4 类天气三模融合达 <span class="metric">0.9450</span>；决赛 25 类标识经 17 组消融锁定 ConvNeXt-Small 单模（0.9594），与 DINOv3 按 0.45:0.55 融合达 <span class="metric">0.969</span>，修复 778 组 aHash 泄露与 BGR/RGB 偏移。</li>
       </ul>
     </div>
 
@@ -694,7 +694,7 @@ ${buildBaseCss()}
         <span class="item-date">2024 – 2025</span>
       </div>
       <ul class="bullets">
-        <li>Addressed monocular models losing bilateral symmetry priors by designing a weight-shared twin CNN backbone with cross-eye feature fusion on <span class="metric">ODIR-5K+</span> (patient-level test split to prevent bilateral leakage) for 8-disease retinal screening, earning a granted software copyright.</li>
+        <li>Designed a weight-shared bilateral twin CNN with cross-eye fusion and <span class="kw">SE channel attention</span> on <span class="metric">ODIR-5K+</span> (patient-level split + curated external retinal data), reaching <span class="metric">Macro-AUC 0.9183</span> (Weighted 0.8822) with a granted copyright.</li>
       </ul>
     </div>
 
@@ -708,7 +708,7 @@ ${buildBaseCss()}
         <span class="item-date">2026</span>
       </div>
       <ul class="bullets">
-        <li>Prelims (4-class weather): two-stage ConvNeXt-Tiny (<span class="metric">0.9425</span>) &amp; 3-model ensemble (<span class="metric">0.9450</span>). Finals (25-class signs): 17 ablations (vs. DINOv3 0.9516 &amp; GTSRB), lifting ConvNeXt-Small 0.9421 → <span class="metric">0.9594</span>, fixing 778 aHash leaks &amp; BGR/RGB skew.</li>
+        <li>Prelims (4-class weather): 3-model ensemble (<span class="metric">0.9450</span>). Finals (25-class signs): 17 ablations lifted ConvNeXt-Small to 0.9594, then 0.45:0.55 fusion with DINOv3 reached <span class="metric">0.969</span>; fixed 778 aHash leaks &amp; BGR/RGB skew.</li>
       </ul>
     </div>
 

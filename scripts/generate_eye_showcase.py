@@ -98,7 +98,7 @@ def create_work02_eye_showcase(lang='zh'):
     col_w = inner_w // 4
     if lang == 'en':
         specs = [
-            ("EVALUATION SPLIT", "Patient-Level (ODIR-5K+)", (56, 189, 248, 255)),
+            ("PATIENT-LEVEL MACRO AUC", "0.9183 (Weighted 0.8822)", (56, 189, 248, 255)),
             ("DIAGNOSIS HEADS", "8 Decoupled Softmax", (251, 191, 36, 255)),
             ("BILATERAL SYMMETRY", "Cross-Eye Feature Fusion", (52, 211, 153, 255)),
             ("NATIONAL RECOGNITION", "19th Challenge Cup Nat'l 1st", (248, 113, 113, 255))
@@ -107,7 +107,7 @@ def create_work02_eye_showcase(lang='zh'):
         val_font = f['md']
     else:
         specs = [
-            ("防泄露评测协议", "按患者划分 (ODIR-5K+)", (56, 189, 248, 255)),
+            ("患者级宏平均 AUC (ODIR-5K+)", "0.9183 (加权 0.8822)", (56, 189, 248, 255)),
             ("多任务解耦诊断头", "8 类眼疾独立 Softmax", (251, 191, 36, 255)),
             ("双眼对称特征融合", "Cross-Eye Feature Fusion", (52, 211, 153, 255)),
             ("国家级权威认证", "第十九届“挑战杯”国赛一等奖", (248, 113, 113, 255))

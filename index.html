@@ -520,8 +520,8 @@
         </p>
         <h3 class="ftitle"><span class="zh">双眼眼底多病种辅助筛查 · 极端天气与交通标识视觉识别</span><span class="en">Bilateral Retinal Screening · Adverse-Weather &amp; Traffic Sign Vision</span></h3>
         <p class="dek">
-          <span class="zh">围绕医学影像辅助筛查与复杂交通天气感知主导完成两项计算机视觉竞赛系统：利用双眼对称先验联合筛查 8 类眼疾（按患者划分防泄露，获批软著），以及 RAICOM 初赛 4 类天气分类（线上 Macro-F1 0.9450）与决赛 25 类恶劣天气交通标识识别（线上 Macro-F1 0.9594），分别获国家级竞赛一、二等奖。</span>
-          <span class="en">Led two applied computer-vision competition systems: bilateral retinal screening across 8 eye conditions (patient-level split, software copyright granted), and RAICOM 4-class weather (0.9450 online Macro-F1) plus 25-class adverse-weather traffic sign classification (0.9594 online Macro-F1), earning National 1st and 2nd prizes respectively.</span>
+          <span class="zh">围绕医学影像辅助筛查与复杂交通天气感知主导完成两项计算机视觉竞赛系统：利用双眼对称先验联合筛查 8 类眼疾（ODIR-5K+ 按患者划分防泄露，Macro-AUC 0.9183，获批软著），以及 RAICOM 初赛 4 类天气分类（Macro-F1 0.9450）与决赛 25 类恶劣天气交通标识识别（ConvNeXt-Small + DINOv3 异构融合达 0.969），分别获国家级竞赛一、二等奖。</span>
+          <span class="en">Led two applied computer-vision competition systems: bilateral retinal screening across 8 eye conditions (patient-level ODIR-5K+ split, Macro-AUC 0.9183, software copyright granted), and RAICOM 4-class weather (0.9450 Macro-F1) plus 25-class adverse-weather traffic sign classification (ConvNeXt-Small + DINOv3 fusion at 0.969), earning National 1st and 2nd prizes respectively.</span>
         </p>
 
         <div class="fgrid showcase-grid">
@@ -544,8 +544,8 @@
 
           <div>
             <dl class="data">
-              <div><dt><span class="zh">国家级奖项</span><span class="en">National Awards</span></dt><dd><span class="zh">国一 + 国二</span><span class="en">1st + 2nd</span></dd></div>
-              <div><dt><span class="zh">决赛交通标识 F1</span><span class="en">Finals Sign F1</span></dt><dd>0.9594</dd></div>
+              <div><dt><span class="zh">眼底 Macro-AUC</span><span class="en">Retinal Macro-AUC</span></dt><dd>0.9183</dd></div>
+              <div><dt><span class="zh">决赛交通标识 F1</span><span class="en">Finals Sign F1</span></dt><dd>0.969</dd></div>
               <div><dt><span class="zh">初赛天气分类 F1</span><span class="en">Prelim Weather F1</span></dt><dd>0.9450</dd></div>
               <div><dt><span class="zh">防泄露去重分组</span><span class="en">aHash Leak Groups</span></dt><dd>778</dd></div>
               <div><dt><span class="zh">眼底识别病种</span><span class="en">Retinal Classes</span></dt><dd><span class="zh">8 类</span><span class="en">8 Classes</span></dd></div>
@@ -575,13 +575,13 @@
         <div class="points">
           <div>
             <h4><small><span class="zh">智能医疗视觉</span><span class="en">Medical Vision</span></small><span class="zh">“明眸八疾”双眼眼底辅助诊断（负责人）</span><span class="en">Mingmou Baji Retinal Screening (Lead)</span></h4>
-            <p class="zh">青光眼、糖尿病视网膜病变（DR）早期常仅在单眼显现，单眼模型容易漏诊。我们以权重共享的双眼孪生主干网络配合跨眼特征融合，对比左右眼差异联合判别 8 类眼底疾病，并在 ODIR-5K（补充公开样本）上严格按患者划分测试集，避免同一患者左右眼跨集泄露，获第十九届“挑战杯”全国一等奖。</p>
-            <p class="en">Early glaucoma and diabetic retinopathy often appear in one eye first, causing monocular models to miss subtle unilateral lesions. We paired a weight-shared twin backbone with cross-eye feature fusion to jointly classify 8 retinal conditions on ODIR-5K (plus public samples) using patient-level test splits to prevent bilateral leakage, winning the 19th Challenge Cup National 1st Prize.</p>
+            <p class="zh">针对青光眼、DR 等单侧早期病变及多标签长尾不平衡，搭建权重共享的双眼孪生主干网络与跨眼特征融合结构，并引入 SE（Squeeze-and-Excitation）通道注意力强化病灶通道权重；在常规增强与数据合成收益有限后，定向引入精选外部公开眼底样本，并在 ODIR-5K+ 按患者划分测试集防左右眼泄露，最终达到 Macro-AUC 0.9183（Weighted-AUC 0.8822，少数类排序区分度优于常见类）。受算力所限未做大规模基座预训练，后续可通过 RETFound 等领域预训练与分病种阈值标定进一步优化 F1 决策边界。</p>
+            <p class="en">To detect unilateral early glaucoma/DR under severe multi-label imbalance, paired a weight-shared bilateral twin CNN and cross-eye feature fusion with SE (Squeeze-and-Excitation) channel attention to amplify lesion-relevant channels. After naive augmentation and synthesis yielded limited gains, curated external public retinal samples under a patient-level ODIR-5K+ split (zero bilateral leakage), reaching Macro-AUC 0.9183 (Weighted-AUC 0.8822, stronger minority-class ranking). Future work given compute: medical foundation pretraining (e.g., RETFound) and per-class threshold calibration to sharpen F1 boundaries.</p>
           </div>
           <div>
             <h4><small><span class="zh">交通感知视觉</span><span class="en">Traffic &amp; Weather Vision</span></small><span class="zh">极端天气与交通标识识别（RAICOM 国二）</span><span class="en">Adverse-Weather &amp; Traffic Sign AI (RAICOM 2nd)</span></h4>
-            <p class="zh">初赛 4 类天气识别中，以「外部数据预训练 → 官方分布收尾」两阶段 ConvNeXt-Tiny-ECA 将线上 Macro-F1 从 ~0.920 提至 0.9425（82s），三模异构融合（ConvNeXt-EMA + MaxVit-T + Stable-ArcFace-EMA）达 0.9450；决赛 25 类恶劣天气交通标识中，完成 17 组受控消融（对比 DINOv3 五折 0.9516 / 单折 0.941、Small 五折 ~0.945、GTSRB 外部混合与 CURE 退化），锁定 ConvNeXt-Small 224 + 方向安全轻量增强将单模线上 Macro-F1 从 0.9421 提至 0.9594。</p>
-            <p class="en">In RAICOM prelims (4-class weather), built two-stage external-pretrain → official-distribution fine-tuning (ConvNeXt-Tiny-ECA, online Macro-F1 ~0.920 → 0.9425 in 82s) and a 3-model ensemble (ConvNeXt-EMA + MaxVit-T + Stable-ArcFace-EMA) at 0.9450. In finals (25-class adverse-weather traffic signs), ran 17 controlled ablations (vs. DINOv3 5-fold 0.9516 / single-fold 0.941, Small 5-fold ~0.945, GTSRB mixing, and CURE), lifting the ConvNeXt-Small 224 single-model anchor from 0.9421 to 0.9594.</p>
+            <p class="zh">初赛 4 类天气识别中，以「外部数据预训练 → 官方分布收尾」两阶段 ConvNeXt-Tiny-ECA 将线上 Macro-F1 从 ~0.920 提至 0.9425（82s），三模异构融合（ConvNeXt-EMA + MaxVit-T + Stable-ArcFace-EMA）达 0.9450；决赛 25 类恶劣天气交通标识中，经 17 组受控消融（排查 GTSRB 全量混入与 CURE 退化），先锁定 ConvNeXt-Small 224 单模锚点（0.9421 → 0.9594），再与 DINOv3 按 0.45:0.55 概率融合将线上 Macro-F1 提至 0.969。</p>
+            <p class="en">In RAICOM prelims (4-class weather), built two-stage external-pretrain → official-distribution fine-tuning (ConvNeXt-Tiny-ECA, ~0.920 → 0.9425 in 82s) and a 3-model ensemble (ConvNeXt-EMA + MaxVit-T + Stable-ArcFace-EMA) at 0.9450. In finals (25-class adverse-weather signs), ran 17 controlled ablations (ruling out full GTSRB mixing and CURE degradation), lifting the ConvNeXt-Small 224 anchor from 0.9421 to 0.9594 before fusing it with DINOv3 (0.45:0.55) to reach 0.969 online Macro-F1.</p>
           </div>
           <div>
             <h4><small><span class="zh">防泄露与交付</span><span class="en">Validation &amp; Delivery</span></small><span class="zh">分组防泄露、训推一致性与软著</span><span class="en">Leak-Free CV, Train-Serve Parity &amp; Copyright</span></h4>
@@ -776,8 +776,8 @@
             <span class="en">19th "Challenge Cup" AI Track National Finals</span>
           </h3>
           <p class="top-honor-detail">
-            <span class="zh">“人工智能+”专项赛全国一等奖 · “明眸八疾”双眼眼底多病种辅助诊断系统（已获批软件著作权）</span>
-            <span class="en">National 1st Prize · "Mingmou Baji" Bilateral Retinal 8-Disease Screening (Software Copyright Granted)</span>
+            <span class="zh">“人工智能+”专项赛全国一等奖 · “明眸八疾”双眼眼底多病种辅助诊断（Macro-AUC 0.9183，获批软著）</span>
+            <span class="en">National 1st Prize · "Mingmou Baji" Bilateral Retinal Screening (Macro-AUC 0.9183, Software Copyright)</span>
           </p>
           <a class="top-honor-link" href="https://ss.nuc.edu.cn/info/1012/11280.htm" target="_blank" rel="noopener">
             <span class="zh">软件学院官方专访报道 ↗</span>
@@ -795,8 +795,8 @@
             <span class="en">2026 RAICOM Robotics Developer Competition Finals</span>
           </h3>
           <p class="top-honor-detail">
-            <span class="zh">算法与视觉赛道国家二等奖 · 初赛天气识别 Macro-F1 0.9450 · 决赛交通标识识别 Macro-F1 0.9594</span>
-            <span class="en">National 2nd Prize · Prelim Weather Macro-F1 0.9450 · Finals Traffic Sign Macro-F1 0.9594</span>
+            <span class="zh">算法与视觉赛道国家二等奖 · 初赛天气识别 Macro-F1 0.9450 · 决赛交通标识融合 Macro-F1 0.969</span>
+            <span class="en">National 2nd Prize · Prelim Weather Macro-F1 0.9450 · Finals Traffic Sign Fusion Macro-F1 0.969</span>
           </p>
           <span class="top-honor-meta">
             <span class="zh">算法与视觉赛道 · 全国总决赛</span>
@@ -845,8 +845,8 @@
           <tr>
             <td class="award-rank"><span class="pixel-chip">🥈 NATL_2ND</span> <b><span class="zh">国家二等奖</span><span class="en">Nat'l 2nd</span></b></td>
             <td class="award-name">
-              <span class="zh">2026 年机器人开发者大赛（RAICOM）算法与视觉赛道全国总决赛（极端天气与交通标识识别，线上 Macro-F1 0.9594）</span>
-              <span class="en">2026 RAICOM Robotics Developer Competition Finals — Algorithm &amp; Vision (Adverse-Weather &amp; Traffic Sign AI, Macro-F1 0.9594)</span>
+              <span class="zh">2026 年机器人开发者大赛（RAICOM）算法与视觉赛道全国总决赛（极端天气与交通标识识别，线上 Macro-F1 0.969）</span>
+              <span class="en">2026 RAICOM Robotics Developer Competition Finals — Algorithm &amp; Vision (Adverse-Weather &amp; Traffic Sign AI, Macro-F1 0.969)</span>
             </td>
             <td class="award-date">2026.08</td>
           </tr>
