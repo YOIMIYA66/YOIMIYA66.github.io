@@ -1336,6 +1336,14 @@ img, video, picture { max-width: 100%; }
 .contact-card-sub { font-size: 12px; color: var(--soft); }
 .contact-role { font: 600 13.5px/1.4 var(--mono); color: var(--brand-deep); margin: 0 0 14px; letter-spacing: .04em; }
 
+.contact-emails {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
 .mail {
   display: inline-flex;
   flex-wrap: wrap;
@@ -1353,12 +1361,11 @@ img, video, picture { max-width: 100%; }
   transition: transform .12s steps(2), box-shadow .12s steps(2), background .12s;
   color: var(--ink);
   text-align: left;
-  margin-bottom: 20px;
 }
 .mail:hover { transform: translate(-2px, -2px); box-shadow: var(--px3d-lg); background: #FFFFFF; }
 .mail:hover .addr { color: var(--brand); }
 .mail:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 var(--block); }
-.mail .addr { text-decoration: none; }
+.mail .addr { text-decoration: none; overflow-wrap: anywhere; }
 .mail .note {
   padding: 4px 8px;
   font: 600 12px/1 var(--mono);
@@ -1369,6 +1376,53 @@ img, video, picture { max-width: 100%; }
   letter-spacing: .04em;
 }
 .mail.copied .note { background: var(--ok); color: #FFFFFF; }
+
+.mail-alt-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 10px;
+  max-width: 100%;
+}
+.mail-alt-label {
+  font: 600 12px/1 var(--mono);
+  letter-spacing: .06em;
+  color: var(--muted);
+  text-transform: uppercase;
+}
+.mail-alt {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 10px;
+  max-width: 100%;
+  appearance: none;
+  padding: 7px 12px;
+  background: var(--paper-bg);
+  color: var(--ink);
+  border: 1px solid var(--ink);
+  box-shadow: var(--px3d-sm);
+  font: 600 13.5px/1.2 var(--mono);
+  cursor: pointer;
+  text-align: left;
+  transition: transform .12s steps(2), box-shadow .12s steps(2), background .12s;
+}
+.mail-alt:hover { transform: translate(-1.5px, -1.5px); box-shadow: var(--px3d); background: #FFFFFF; }
+.mail-alt:hover .addr { color: var(--brand); }
+.mail-alt:active { transform: translate(1.5px, 1.5px); box-shadow: none; }
+.mail-alt .addr { overflow-wrap: anywhere; }
+.mail-alt .note {
+  display: inline-block;
+  padding: 3px 7px;
+  background: var(--brand-tint);
+  color: var(--brand-deep);
+  border: 1px solid var(--ink);
+  box-shadow: 1px 1px 0 var(--ink);
+  font: 600 11.5px/1 var(--mono);
+  letter-spacing: .04em;
+  white-space: nowrap;
+}
+.mail-alt.copied .note { background: var(--ok-ring); color: var(--ok); }
 
 .contact-note {
   font: 400 16px/1.85 var(--serif);
@@ -1648,7 +1702,7 @@ img, video, picture { max-width: 100%; }
 
 /* ---------- 打印样式 ---------- */
 @media print {
-  .lamp, .back-top, .egg, .lang, .stage-mode, .copy-btn-hero .note, #copy-winget, .contact-card-sub {
+  .lamp, .back-top, .egg, .lang, .stage-mode, .copy-btn-hero .note, .mail .note, .mail-alt .note, #copy-winget, .contact-card-sub {
     display: none !important;
   }
   .mast-wrap { position: static; }
