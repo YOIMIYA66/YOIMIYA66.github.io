@@ -57,15 +57,32 @@ async function main() {
       if (plate) await plate.screenshot({ path: path.join(ARTIFACT_DIR, 'bubble_preview.png') });
     }
 
-    // 2. Verify double-click on copy button does not permanently overwrite its label
+    // 2. Verify double-click on copy button restores label and causes zero width jitter on email cards
     const copyBtn = await page.$('#copy-mail-cover');
     assert(copyBtn, '#copy-mail-cover should exist');
+    const heroPillWidthBefore = await page.$eval('.email-pill', (el) => el.getBoundingClientRect().width);
     await copyBtn.click();
     await page.waitForTimeout(150);
+    const heroPillWidthCopied = await page.$eval('.email-pill', (el) => el.getBoundingClientRect().width);
+    assert(
+      Math.abs(heroPillWidthBefore - heroPillWidthCopied) <= 1,
+      `Hero .email-pill width should not jitter when clicked: before=${heroPillWidthBefore}, copied=${heroPillWidthCopied}`
+    );
     await copyBtn.click();
     await page.waitForTimeout(2200);
     const restoredCopyText = (await copyBtn.$eval('.note .zh', (el) => el.textContent.trim()));
-    assert.strictEqual(restoredCopyText, '复制', `Copy button label should restore after rapid double-click, got "${restoredCopyText}"`);
+    assert.strictEqual(restoredCopyText, '一键复制', `Copy button label should restore after rapid double-click, got "${restoredCopyText}"`);
+
+    for (const [cardSel, btnSel] of [['#contact .mail', '#copy-mail'], ['#contact .mail-alt', '#copy-mail-alt']]) {
+      const wBefore = await page.$eval(cardSel, (el) => el.getBoundingClientRect().width);
+      await page.click(btnSel);
+      await page.waitForTimeout(120);
+      const wCopied = await page.$eval(cardSel, (el) => el.getBoundingClientRect().width);
+      assert(
+        Math.abs(wBefore - wCopied) <= 1,
+        `${cardSel} width should not jitter when clicked: before=${wBefore}, copied=${wCopied}`
+      );
+    }
 
     const altBtn = await page.$('#copy-mail-alt');
     assert(altBtn, '#copy-mail-alt should exist in #contact');

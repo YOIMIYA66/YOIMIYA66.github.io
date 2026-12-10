@@ -603,6 +603,9 @@ html[data-lang="en"] .email-pill { padding: 6px 8px 6px 11px; }
 }
 .email-copy .note {
   display: inline-block;
+  min-width: 72px;
+  box-sizing: border-box;
+  text-align: center;
   padding: 4px 8px;
   background: var(--brand-tint);
   color: var(--brand-on-tint);
@@ -1057,6 +1060,7 @@ html[data-lang="zh"] .pull {
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  min-width: 76px;
   min-height: 36px;
   appearance: none;
   border: 1px solid var(--stage-dim);
@@ -1680,6 +1684,9 @@ html[data-lang="zh"] .pull {
 }
 .mail .note {
   display: inline-block;
+  min-width: 76px;
+  box-sizing: border-box;
+  text-align: center;
   padding: 5px 10px;
   font: 600 12px/1 var(--mono);
   background: var(--brand-deep);
@@ -1687,6 +1694,7 @@ html[data-lang="zh"] .pull {
   border: 1px solid var(--ink);
   box-shadow: 1px 1px 0 var(--ink);
   letter-spacing: .04em;
+  white-space: nowrap;
   transition: background .12s, color .12s;
 }
 .mail .mail-copy-btn:hover .note { background: #8E4225; }
@@ -1725,6 +1733,9 @@ html[data-lang="zh"] .pull {
 .mail-alt .addr { overflow-wrap: anywhere; color: var(--ink); cursor: text; user-select: all; }
 .mail-alt .note {
   display: inline-block;
+  min-width: 76px;
+  box-sizing: border-box;
+  text-align: center;
   padding: 5px 10px;
   background: var(--brand-tint);
   color: var(--brand-on-tint);
