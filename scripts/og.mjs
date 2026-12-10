@@ -1,11 +1,30 @@
 import { chromium } from 'playwright';
+import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
+const STATS_PATH = path.resolve(__dirname, '../public/clawd-stats.json');
+
+function loadStats() {
+  const fallback = {
+    clawd: { stars: 6900 },
+    xerj: { stars: 26739 }
+  };
+  try {
+    return JSON.parse(fs.readFileSync(STATS_PATH, 'utf8'));
+  } catch {
+    return fallback;
+  }
+}
 
 async function generateOG() {
+  const stats = loadStats();
+  const clawdStars = stats.clawd.stars.toLocaleString('en-US');
+  const clawdShort = (Math.floor(stats.clawd.stars / 100) / 10).toFixed(1) + 'k';
+  const xerjShort = (Math.floor(stats.xerj.stars / 100) / 10).toFixed(1) + 'K';
+
   const browser = await chromium.launch({ channel: 'msedge' });
   const page = await browser.newPage({
     viewport: { width: 1200, height: 630 },
@@ -154,16 +173,16 @@ async function generateOG() {
   <h1>吕炳荣<span class="en">Lyu Bingrong</span></h1>
   <div class="roles">
     <div>✦ 大模型安全与评测 · 北京智源研究院（BAAI）实习</div>
-    <div>✦ AI Agent 系统 · Clawd on Desk (6.5k★) &amp; XERJ ★16.8K 语料</div>
+    <div>✦ AI Agent 系统 · Clawd on Desk (${clawdShort}★) &amp; XERJ ★${xerjShort} 语料</div>
     <div>✦ 计算机视觉 · 挑战杯国赛一等奖 · RAICOM 国二 · 2× Kaggle 铜牌</div>
   </div>
   <div class="metrics">
     <div class="metric-item">
-      <span class="metric-num">6,500+</span>
+      <span class="metric-num">${clawdStars}+</span>
       <span class="metric-lbl">Stars Maintained</span>
     </div>
     <div class="metric-item">
-      <span class="metric-num">★16.8K</span>
+      <span class="metric-num">★${xerjShort}</span>
       <span class="metric-lbl">XERJ Corpus</span>
     </div>
     <div class="metric-item">
