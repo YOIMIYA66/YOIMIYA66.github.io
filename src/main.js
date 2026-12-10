@@ -1,6 +1,10 @@
 // Lyu Bingrong (YOIMIYA66) Career Portal Scripts
 // Literary Paper Magazine Layout & Dynamic Desk-Lamp Shadow Interaction
 
+import '@fontsource-variable/newsreader/opsz.css';
+import '@fontsource-variable/newsreader/opsz-italic.css';
+import '@fontsource-variable/geist-mono/wght.css';
+
 (function () {
   const root = document.documentElement;
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -284,4 +288,113 @@
       });
     }, { passive: true });
   }
+
+  /* ---------- 9. GitHub 社区指标实时同步（同源快照优先 + 浏览器低优先级刷新） ---------- */
+  function setStat(key, value) {
+    if (value == null || value === '') return;
+    document.querySelectorAll(`[data-stat="${key}"]`).forEach((el) => {
+      el.textContent = value;
+    });
+  }
+
+  function applyGitHubStats(data, isLive) {
+    if (!data || !data.clawd) return;
+    const { stars, mergedPrs, releases, releaseDownloads } = data.clawd;
+    if (Number.isFinite(stars) && stars > 0) {
+      setStat('clawd-stars-exact', stars.toLocaleString('en-US'));
+      setStat('clawd-stars-short', `${(Math.floor(stars / 100) / 10).toFixed(1)}k`);
+    }
+    if (Number.isFinite(mergedPrs) && mergedPrs > 0) {
+      setStat('clawd-prs', String(mergedPrs));
+    }
+    if (Number.isFinite(releases) && releases > 0) {
+      setStat('clawd-releases', String(releases));
+    }
+    if (Number.isFinite(releaseDownloads) && releaseDownloads > 0) {
+      setStat('clawd-downloads-zh', `${(Math.floor(releaseDownloads / 1000) / 10).toFixed(1)}万+`);
+      setStat('clawd-downloads-en', `${Math.floor(releaseDownloads / 1000)}k+`);
+    }
+    const xerjStars = data.xerj && data.xerj.stars;
+    if (Number.isFinite(xerjStars) && xerjStars > 0) {
+      setStat('xerj-stars-short', `${(Math.floor(xerjStars / 100) / 10).toFixed(1)}K`);
+      setStat('xerj-stars-zh-wan', `${(Math.floor(xerjStars / 100) / 100).toFixed(2)} 万`);
+    }
+    if (data.updatedAt) {
+      setStat('stats-updated', data.updatedAt);
+    }
+    if (isLive) {
+      setStat('stats-source-zh', 'GitHub 实时同步');
+      setStat('stats-source-en', 'Live via GitHub API');
+    }
+  }
+
+  function fetchJsonLow(url, timeoutMs = 4500) {
+    const ctrl = typeof AbortController !== 'undefined' ? new AbortController() : null;
+    const timer = ctrl ? setTimeout(() => ctrl.abort(), timeoutMs) : null;
+    return fetch(url, {
+      priority: 'low',
+      signal: ctrl ? ctrl.signal : undefined,
+      headers: { Accept: 'application/vnd.github+json' }
+    })
+      .then((res) => (res.ok ? res.json() : null))
+      .catch(() => null)
+      .finally(() => { if (timer) clearTimeout(timer); });
+  }
+
+  (async function syncLiveStats() {
+    const CACHE_KEY = 'yoimiya_gh_live_v1';
+    const CACHE_TTL = 30 * 60 * 1000;
+
+    let base = await fetchJsonLow('./clawd-stats.json', 3000);
+    if (base) applyGitHubStats(base, false);
+
+    try {
+      const cachedRaw = sessionStorage.getItem(CACHE_KEY);
+      if (cachedRaw) {
+        const cached = JSON.parse(cachedRaw);
+        if (cached && cached.ts && Date.now() - cached.ts < CACHE_TTL && cached.data) {
+          applyGitHubStats(cached.data, true);
+          return;
+        }
+      }
+    } catch (e) {}
+
+    const [clawdMeta, xerjMeta, releasesList] = await Promise.all([
+      fetchJsonLow('https://api.github.com/repos/rullerzhou-afk/clawd-on-desk'),
+      fetchJsonLow('https://api.github.com/repos/xerj-org/xerj'),
+      fetchJsonLow('https://api.github.com/repos/rullerzhou-afk/clawd-on-desk/releases?per_page=100')
+    ]);
+
+    const liveStars = clawdMeta && Number(clawdMeta.stargazers_count);
+    const liveXerjStars = xerjMeta && Number(xerjMeta.stargazers_count);
+    let liveReleases = null;
+    let liveDownloads = null;
+    if (Array.isArray(releasesList) && releasesList.length > 0 && releasesList.length < 100) {
+      liveReleases = releasesList.length;
+      liveDownloads = releasesList.reduce((sum, rel) => {
+        if (!Array.isArray(rel.assets)) return sum;
+        return sum + rel.assets.reduce((acc, a) => acc + Number(a.download_count || 0), 0);
+      }, 0);
+    }
+
+    if (!Number.isFinite(liveStars) && !Number.isFinite(liveXerjStars) && !liveReleases) return;
+
+    const merged = {
+      updatedAt: new Date().toISOString().slice(0, 10),
+      clawd: {
+        stars: Number.isFinite(liveStars) ? liveStars : (base?.clawd?.stars ?? 0),
+        mergedPrs: base?.clawd?.mergedPrs ?? 0,
+        releases: liveReleases || (base?.clawd?.releases ?? 0),
+        releaseDownloads: liveDownloads || (base?.clawd?.releaseDownloads ?? 0)
+      },
+      xerj: {
+        stars: Number.isFinite(liveXerjStars) ? liveXerjStars : (base?.xerj?.stars ?? 0)
+      }
+    };
+
+    applyGitHubStats(merged, true);
+    try {
+      sessionStorage.setItem(CACHE_KEY, JSON.stringify({ ts: Date.now(), data: merged }));
+    } catch (e) {}
+  })();
 })();
