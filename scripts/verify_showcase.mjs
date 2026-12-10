@@ -59,6 +59,13 @@ async function main() {
     const restoredCopyText = (await copyBtn.$eval('.note .zh', (el) => el.textContent.trim()));
     assert.strictEqual(restoredCopyText, '复制', `Copy button label should restore after rapid double-click, got "${restoredCopyText}"`);
 
+    for (const id of ['#copy-mail-cover-alt', '#copy-mail-alt']) {
+      const btn = await page.$(id);
+      assert(btn, `${id} should exist`);
+      const val = await btn.getAttribute('data-copy');
+      assert.strictEqual(val, 'lvbingrong0129@gmail.com', `Unexpected backup email data-copy on ${id}: ${val}`);
+    }
+
     // 3. Verify previously undefined CSS vars now resolve cleanly
     const xerjBg = await page.$eval('.xerj-commit-box', (el) => getComputedStyle(el).backgroundColor);
     assert.notStrictEqual(xerjBg, 'rgba(0, 0, 0, 0)', '.xerj-commit-box should have a non-transparent background');
@@ -161,7 +168,8 @@ async function main() {
       ['.cover', 'mobile_hero.png'],
       ['.skills-block', 'mobile_skills.png'],
       ['#clawd-on-desk', 'mobile_work01.png'],
-      ['#experience', 'mobile_experience.png']
+      ['#experience', 'mobile_experience.png'],
+      ['#contact', 'mobile_contact.png']
     ]) {
       const el = await page.$(sel);
       if (el) await el.screenshot({ path: path.join(ARTIFACT_DIR, file) });
