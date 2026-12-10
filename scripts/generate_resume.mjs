@@ -37,27 +37,47 @@ async function generateResume() {
 <style>
   @page {
     size: A4;
-    margin: 11mm 13mm;
+    margin: 11mm 12.5mm;
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --navy: #1B365D;
+    --navy-soft: #2B4C7E;
+    --accent-bg: #EFF6FF;
+    --accent-border: #BFDBFE;
+    --accent-text: #1E40AF;
+    --ink: #0F172A;
+    --body: #1E293B;
+    --muted: #475569;
+    --subtle: #64748B;
+    --rule: #CBD5E1;
+    --panel: #F8FAFC;
+  }
   body {
-    font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans SC", -apple-system, BlinkMacSystemFont, sans-serif;
-    color: #1F1E1D;
+    font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans SC", -apple-system, BlinkMacSystemFont, sans-serif;
+    color: var(--body);
     background: #FFFFFF;
-    font-size: 9.4pt;
-    line-height: 1.48;
+    font-size: 9.15pt;
+    line-height: 1.46;
+    line-break: strict;
     -webkit-print-color-adjust: exact;
     print-color-adjust: exact;
   }
+
+  /* ===== Header ===== */
   .header {
+    padding-bottom: 8px;
+    margin-bottom: 9px;
+    border-top: 3px solid var(--navy);
+    padding-top: 8px;
+  }
+  .header-top {
     display: flex;
     justify-content: space-between;
-    align-items: flex-end;
-    padding-bottom: 8px;
-    border-bottom: 2px solid #1F1E1D;
-    margin-bottom: 10px;
+    align-items: center;
+    gap: 12px;
   }
-  .name-row {
+  .identity {
     display: flex;
     align-items: baseline;
     gap: 10px;
@@ -65,62 +85,112 @@ async function generateResume() {
   h1 {
     font-size: 20pt;
     font-weight: 700;
-    letter-spacing: 0.04em;
-    color: #1F1E1D;
+    letter-spacing: 0.06em;
+    color: var(--ink);
     line-height: 1.1;
   }
   .name-en {
-    font-size: 10.5pt;
+    font-size: 10pt;
     font-weight: 600;
-    color: #A8502F;
+    color: var(--navy-soft);
+    letter-spacing: 0.02em;
   }
-  .target {
-    margin-top: 4px;
-    font-size: 9.4pt;
-    color: #3F3C37;
+  .status-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 2.5px 9px;
+    font-size: 8.3pt;
     font-weight: 600;
-  }
-  .contact {
-    text-align: right;
-    font-size: 8.5pt;
-    color: #4D4A44;
-    line-height: 1.55;
-    flex-shrink: 0;
+    color: var(--navy);
+    background: var(--accent-bg);
+    border: 1px solid var(--accent-border);
+    border-radius: 3px;
     white-space: nowrap;
-    font-family: ui-monospace, "Cascadia Mono", Consolas, "Microsoft YaHei", monospace;
   }
-  .contact a {
-    color: #1F1E1D;
-    text-decoration: none;
+  .status-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #16A34A;
+    display: inline-block;
   }
-  .contact .accent {
-    color: #A8502F;
+  .target-row {
+    margin-top: 5px;
+    font-size: 9.3pt;
+    color: var(--ink);
     font-weight: 600;
+    white-space: nowrap;
   }
-  section {
-    margin-bottom: 9px;
-  }
-  h2 {
-    font-size: 10.6pt;
+  .target-label {
+    color: var(--navy);
     font-weight: 700;
-    color: #A8502F;
-    letter-spacing: 0.04em;
-    border-bottom: 1px solid #D8D3C8;
-    padding-bottom: 2px;
-    margin-bottom: 5px;
+  }
+  .summary-line {
+    margin-top: 3px;
+    font-size: 8.9pt;
+    color: var(--body);
+  }
+  .contact-bar {
+    margin-top: 6px;
+    padding: 5px 12px;
+    background: var(--panel);
+    border: 1px solid #E2E8F0;
+    border-radius: 3px;
     display: flex;
+    justify-content: space-between;
     align-items: center;
     gap: 6px;
+    font-size: 7.2pt;
+    color: var(--muted);
+    font-family: ui-monospace, "Cascadia Mono", Consolas, "Microsoft YaHei", monospace;
+    white-space: nowrap;
   }
-  h2::before {
-    content: "";
-    display: inline-block;
-    width: 4px;
-    height: 11px;
-    background: #A8502F;
+  .contact-bar a {
+    color: var(--ink);
+    text-decoration: none;
+    font-weight: 600;
   }
+  .contact-bar .primary-link {
+    color: var(--navy);
+    font-weight: 700;
+  }
+  .sep {
+    color: #CBD5E1;
+    user-select: none;
+  }
+
+  /* ===== Sections ===== */
+  section {
+    margin-bottom: 11.5px;
+  }
+  section:last-child {
+    margin-bottom: 0;
+  }
+  h2 {
+    font-size: 10.4pt;
+    font-weight: 700;
+    color: var(--navy);
+    letter-spacing: 0.05em;
+    border-bottom: 1.2px solid var(--navy);
+    padding-bottom: 2.5px;
+    margin-bottom: 5.5px;
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+  }
+  .sec-en {
+    font-size: 7.8pt;
+    font-weight: 600;
+    color: var(--subtle);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    font-family: ui-monospace, Consolas, monospace;
+  }
+
+  /* ===== Entries ===== */
   .item {
-    margin-bottom: 6px;
+    margin-bottom: 7.5px;
   }
   .item:last-child {
     margin-bottom: 0;
@@ -129,197 +199,306 @@ async function generateResume() {
     display: flex;
     justify-content: space-between;
     align-items: baseline;
-    gap: 12px;
+    gap: 10px;
     margin-bottom: 2px;
+  }
+  .item-left {
+    display: flex;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 5px;
   }
   .item-title {
     font-weight: 700;
-    font-size: 9.6pt;
-    color: #1F1E1D;
+    font-size: 9.55pt;
+    color: var(--ink);
   }
-  .item-sub {
+  .item-role {
     font-weight: 600;
-    color: #4D4A44;
-    font-size: 9pt;
-    margin-left: 6px;
+    color: var(--muted);
+    font-size: 8.85pt;
   }
   .item-date {
-    font-size: 8.6pt;
-    color: #5C574E;
+    font-size: 8.3pt;
+    color: var(--subtle);
     white-space: nowrap;
     font-family: ui-monospace, Consolas, monospace;
-  }
-  .meta-line {
-    font-size: 8.9pt;
-    color: #3F3C37;
-    margin-top: 1px;
-  }
-  ul {
-    padding-left: 14px;
-    margin-top: 2px;
-  }
-  li {
-    margin-bottom: 2px;
-    color: #2C2A27;
-  }
-  li:last-child {
-    margin-bottom: 0;
-  }
-  .kw {
-    font-weight: 700;
-    color: #1F1E1D;
-  }
-  .skills-list {
-    list-style: none;
-    padding-left: 0;
-  }
-  .skills-list li {
-    margin-bottom: 2.5px;
-  }
-  .honors-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 2.5px 16px;
-    list-style: none;
-    padding-left: 0;
-    font-size: 8.9pt;
-  }
-  .honors-grid li {
-    display: flex;
-    justify-content: space-between;
-    gap: 8px;
-    margin-bottom: 0;
-  }
-  .honor-yr {
-    color: #5C574E;
-    font-family: ui-monospace, Consolas, monospace;
-    font-size: 8.4pt;
+    font-variant-numeric: tabular-nums;
     flex-shrink: 0;
   }
   .badge {
     display: inline-block;
-    padding: 0 5px;
-    font-size: 8pt;
+    padding: 0.5px 5.5px;
+    font-size: 7.7pt;
     font-weight: 700;
-    color: #A8502F;
-    background: #FBF1EB;
-    border: 1px solid #E5BFA9;
-    margin-left: 4px;
-    vertical-align: 0.5px;
+    color: var(--accent-text);
+    background: var(--accent-bg);
+    border: 1px solid var(--accent-border);
+    border-radius: 2px;
+    line-height: 1.35;
+    white-space: nowrap;
+  }
+  .badge--slate {
+    color: var(--navy);
+    background: #F1F5F9;
+    border-color: #CBD5E1;
+  }
+
+  .meta-line {
+    font-size: 8.85pt;
+    color: var(--body);
+    margin-top: 1.5px;
+  }
+
+  /* ===== Bullet Lists ===== */
+  ul.bullets {
+    margin-top: 2.5px;
+  }
+  ul.bullets li {
+    list-style: none;
+    padding-left: 12px;
+    text-indent: -12px;
+    margin-bottom: 2.5px;
+    color: var(--body);
+  }
+  ul.bullets li::before {
+    content: "";
+    display: inline-block;
+    width: 4.5px;
+    height: 4.5px;
+    margin-right: 7.5px;
+    border-radius: 50%;
+    background: var(--navy);
+    vertical-align: 0.18em;
+  }
+  ul.bullets li:last-child {
+    margin-bottom: 0;
+  }
+  a.ref {
+    color: inherit;
+    text-decoration: none;
+    border-bottom: 0.5px solid var(--rule);
+  }
+  .kw {
+    font-weight: 700;
+    color: var(--ink);
+  }
+  .metric {
+    font-weight: 700;
+    color: var(--navy);
+  }
+  code {
+    font-family: ui-monospace, Consolas, monospace;
+    font-size: 8.4pt;
+    background: #F1F5F9;
+    color: var(--navy);
+    padding: 0 3px;
+    border-radius: 2px;
+  }
+
+  /* ===== Skills ===== */
+  .skills-table {
+    display: grid;
+    gap: 3px;
+  }
+  .skill-row {
+    display: grid;
+    grid-template-columns: 102px 1fr;
+    gap: 8px;
+    align-items: baseline;
+    font-size: 8.95pt;
+  }
+  .skill-cat {
+    font-weight: 700;
+    color: var(--navy);
+    white-space: nowrap;
+  }
+
+  /* ===== Honors Grid ===== */
+  .honors-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 3px 18px;
+    list-style: none;
+    padding-left: 0;
+    font-size: 8.75pt;
+  }
+  .honors-grid li {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 8px;
+    padding-bottom: 1.5px;
+    border-bottom: 1px dotted #E2E8F0;
+  }
+  .honors-grid li:nth-last-child(-n+2) {
+    border-bottom: 0;
+  }
+  .honor-award {
+    color: var(--body);
+  }
+  .honor-award b {
+    color: var(--navy);
+    font-weight: 700;
+  }
+  .honor-yr {
+    color: var(--subtle);
+    font-family: ui-monospace, Consolas, monospace;
+    font-variant-numeric: tabular-nums;
+    font-size: 8.2pt;
+    flex-shrink: 0;
   }
 </style>
 </head>
 <body>
   <header class="header">
-    <div>
-      <div class="name-row">
+    <div class="header-top">
+      <div class="identity">
         <h1>吕炳荣</h1>
         <span class="name-en">Lyu Bingrong · YOIMIYA66</span>
       </div>
-      <div class="target">求职意向：大模型评测与安全 / AI Agent 系统 / 计算机视觉 · 全职随时到岗</div>
+      <span class="status-pill"><span class="status-dot"></span>2026 届本科毕业 · 全职随时到岗</span>
     </div>
-    <div class="contact">
-      <div>主邮箱：<span class="accent">lyubingrong@foxmail.com</span></div>
-      <div>备用邮箱：lvbingrong0129@gmail.com</div>
-      <div><a href="https://yoimiya66.github.io/">yoimiya66.github.io</a> · <a href="https://github.com/YOIMIYA66">github.com/YOIMIYA66</a></div>
+    <div class="target-row">
+      <span class="target-label">求职意向：</span>大模型评测与安全 / AI Agent 系统研发 / 计算机视觉
+    </div>
+    <div class="summary-line">${clawdStars}+★ 开源维护者（提交入选 XERJ 官方参考示例）· “挑战杯”全国一等奖 · 2× Kaggle 铜牌 · 智源 BAAI 大模型红队/评测实习</div>
+    <div class="contact-bar">
+      <span>邮箱：<a class="primary-link" href="mailto:lyubingrong@foxmail.com">lyubingrong@foxmail.com</a></span>
+      <span class="sep">|</span>
+      <span>备用：<a href="mailto:lvbingrong0129@gmail.com">lvbingrong0129@gmail.com</a></span>
+      <span class="sep">|</span>
+      <span>主页：<a href="https://yoimiya66.github.io/">yoimiya66.github.io</a></span>
+      <span class="sep">|</span>
+      <span>GitHub：<a href="https://github.com/YOIMIYA66">github.com/YOIMIYA66</a></span>
     </div>
   </header>
 
   <section>
-    <h2>教育背景</h2>
+    <h2><span>教育背景</span><span class="sec-en">Education</span></h2>
     <div class="item">
       <div class="item-head">
-        <div><span class="item-title">中北大学</span><span class="item-sub">软件工程 · 全日制本科（工学学士）</span></div>
+        <div class="item-left">
+          <span class="item-title">中北大学</span>
+          <span class="item-role">软件工程 · 全日制工学学士</span>
+          <span class="badge badge--slate">GPA 3.3/5.0（专业前 10%）</span>
+          <span class="badge badge--slate">校级三等奖学金</span>
+        </div>
         <span class="item-date">2022.09 – 2026.06</span>
       </div>
-      <div class="meta-line"><span class="kw">学业表现：</span>GPA 3.1/5.0（专业前 15%），获综合素质三等奖学金、勤工俭学优秀个人；主修人工智能基础(99)、机器学习(90)、深度学习与图像处理(80)、Python 编程与数据分析(80)、操作系统、数据结构与算法。</div>
+      <div class="meta-line"><span class="kw">核心课程：</span>人工智能基础(99)、机器学习(90)、深度学习与图像处理(80)、Python 编程与数据分析(80)、操作系统、数据结构与算法。</div>
     </div>
   </section>
 
   <section>
-    <h2>实习经历</h2>
+    <h2><span>实习经历</span><span class="sec-en">Internship</span></h2>
     <div class="item">
       <div class="item-head">
-        <div><span class="item-title">北京智源人工智能研究院（BAAI）</span><span class="item-sub">智能评测组 · 实习生</span></div>
+        <div class="item-left">
+          <span class="item-title">北京智源人工智能研究院（BAAI）</span>
+          <span class="item-role">智能评测组 · 实习生</span>
+          <span class="badge">大模型安全与评测</span>
+        </div>
         <span class="item-date">2024.11 – 2025.03</span>
       </div>
-      <ul>
-        <li><span class="kw">大模型安全红队评测：</span>系统梳理主流模型内外审查机制与越狱攻击范式（JailbreakBench、SORRY-Bench），围绕指令注入（角色扮演、系统提示词提取、指令优先级）、混淆技术（Base64、Best-of-N）与链式提示（多轮审问、STCA、SATA、ActorAttack、过去时态改写）构建攻击模板，实测主流模型防御边界。</li>
-        <li><span class="kw">Arena 语料场景画像：</span>面向 5.7 万条 LMSYS Chatbot Arena 公开对话池，设计 15 维细粒度场景分类体系并完成 2.8 万+ 代表性样本用户意图画像与长短文本（&gt;1万字符）分布分析，对照官方榜单维度沉淀数据清洗规则与评测集配比建议。</li>
-        <li><span class="kw">双语评测集构建与多样性评估：</span>参与构建覆盖常识、检索、文案、数学、编程、逻辑、学科问答与数据整理等 8 大类的 900+ 条中英双语评测集，采用 Embedding 矩阵相似度量化评估指令多样性。</li>
+      <ul class="bullets">
+        <li><span class="kw">大模型安全红队评测：</span>梳理主流模型内外审查机制与越狱范式（JailbreakBench、SORRY-Bench），围绕指令注入（角色扮演、提示词提取、指令优先级）、混淆技术（Base64、Best-of-N）与链式提示（多轮审问、STCA、SATA、ActorAttack、过去时态改写）构建攻击模板，实测定位主流大模型防御边界。</li>
+        <li><span class="kw">Arena 语料画像与清洗：</span>面向 5.7 万条 LMSYS Chatbot Arena 公开对话池，设计 15 维场景分类体系并完成 <span class="metric">2.8 万+</span> 样本用户意图画像；揭示长文本（&gt;1万字符）与常规请求的结构性分化，对照榜单维度沉淀清洗规则与评测集配比建议。</li>
+        <li><span class="kw">双语评测集构建与多样性评估：</span>参与构建覆盖常识、检索、文案、数学、编程、逻辑、学科问答与数据整理 8 大维度的 <span class="metric">900+</span> 条中英双语评测集，采用 Embedding 矩阵相似度算法量化评估指令语义多样性。</li>
       </ul>
     </div>
   </section>
 
   <section>
-    <h2>核心开源与项目经历</h2>
+    <h2><span>核心开源与项目经历</span><span class="sec-en">Open Source &amp; Projects</span></h2>
     <div class="item">
       <div class="item-head">
-        <div><span class="item-title">Clawd on Desk</span><span class="badge">GitHub ${clawdStars}+ ★</span><span class="badge">XERJ ★${xerjShort}K 参考示例</span><span class="item-sub">核心维护者（Maintainer）</span></div>
+        <div class="item-left">
+          <span class="item-title"><a class="ref" href="https://github.com/rullerzhou-afk/clawd-on-desk">Clawd on Desk</a></span>
+          <span class="badge">GitHub ${clawdStars}+ ★</span>
+          <span class="item-role">核心维护者（Maintainer）</span>
+        </div>
         <span class="item-date">2025 – 2026</span>
       </div>
-      <ul>
-        <li><span class="kw">开源核心维护：</span>跨平台 AI 编程工具桌面伴侣（AGPL-3.0），累计合并 <span class="kw">${clawdPrs} 个 PR</span>，项目发布 ${clawdReleases} 个版本、GitHub Releases 累计下载 <span class="kw">${clawdDownloadsWan}万+</span>，支持 Claude Code、Codex、Cursor、Gemini 等 26 款工具并上架官方 winget。</li>
-        <li><span class="kw">架构重构与系统工程：</span>独立主导设置系统与状态机重构，核心提交（<code>a86f96e</code>）被 XERJ（★${xerjShort}K）收录为官方参考示例（Worked-Example）；参与多 Agent 异步 Hook 体系、Windows 托盘/多屏 DPI 修复及自动化发版 CI。</li>
+      <ul class="bullets">
+        <li><span class="kw">开源核心维护与分发：</span>跨平台 AI 编程工具桌面伴侣（AGPL-3.0），接入 Claude Code、Codex、Cursor、Gemini 等 26 款主流工具并上架官方 winget；个人累计合并 <span class="metric">${clawdPrs} 个 PR</span>，项目发布 ${clawdReleases} 个版本，项目 GitHub Releases 累计下载 <span class="metric">${clawdDownloadsWan} 万+</span>。</li>
+        <li><span class="kw">架构解耦与工程稳定性：</span>主导全局设置系统与状态机重构，核心提交 <a class="ref" href="https://github.com/rullerzhou-afk/clawd-on-desk/commit/a86f96e6f4c44beb3c47b219aaee1c1b2ac6cd0c"><code>a86f96e</code></a>（477 行 / 6 文件）入选 <a class="ref" href="https://hub.xerj.org/contributors/YOIMIYA66">XERJ</a>（★${xerjShort}K）官方参考示例；扩展多 Agent 异步 Hook 接入（轮询 + 状态节流），多会话并发挂机保持低 CPU/内存占用；修复 Windows 托盘与多屏 DPI 漂移并维护自动化发版 CI。</li>
       </ul>
     </div>
 
     <div class="item">
       <div class="item-head">
-        <div><span class="item-title">“明眸八疾”双眼眼底多病种智能辅助诊断系统</span><span class="badge">“挑战杯”国赛一等奖</span><span class="item-sub">项目负责人</span></div>
+        <div class="item-left">
+          <span class="item-title">明眸八疾 · 双眼眼底多病种智能辅助诊断系统</span>
+          <span class="badge">“挑战杯”全国一等奖</span>
+          <span class="item-role">项目负责人</span>
+        </div>
         <span class="item-date">2024 – 2025</span>
       </div>
-      <ul>
-        <li>基于 ODIR-5K+ 眼底数据集设计双眼孪生权重共享卷积主干网络与跨眼特征交叉融合模块，解决传统单眼模型丢失双眼对称先验的问题，实现 8 类眼底病种端到端辅助筛查（综合多病种 AUC 98.4%），相关软件著作权已获批。</li>
+      <ul class="bullets">
+        <li>针对单眼筛查丢失双眼对称先验的问题，基于 <span class="metric">ODIR-5K+</span> 眼底数据集设计双眼孪生权重共享卷积主干网络与跨眼特征交叉融合模块，实现 8 类眼底病种端到端辅助筛查（综合多病种 <span class="metric">AUC 98.4%</span>），并获批软件著作权。</li>
       </ul>
     </div>
 
     <div class="item">
       <div class="item-head">
-        <div><span class="item-title">恶劣天气交通标识自适应增强识别系统</span><span class="badge">RAICOM 国家二等奖</span><span class="item-sub">项目负责人</span></div>
+        <div class="item-left">
+          <span class="item-title">恶劣天气交通标识自适应增强识别系统</span>
+          <span class="badge">RAICOM 国家二等奖</span>
+          <span class="item-role">项目负责人</span>
+        </div>
         <span class="item-date">2025 – 2026</span>
       </div>
-      <ul>
-        <li>面向雾霾、暴雨与夜间低照度路况，结合自适应去雨去雾图像增强与目标检测网络，针对复杂气象遮挡与退化图像做数据增强与推理优化，提升复杂路况下的交通标识识别稳定性。</li>
+      <ul class="bullets">
+        <li>面向雾霾、暴雨与夜间低照度退化路况，构建「自适应去雨去雾增强 → 目标检测」两阶段识别链路，针对雨雾遮挡与夜间低照度场景优化数据增强与推理策略。</li>
       </ul>
     </div>
 
     <div class="item">
       <div class="item-head">
-        <div><span class="item-title">Kaggle 国际算法竞赛与飞桨开源生态共建</span><span class="badge">2× Kaggle 铜牌</span><span class="item-sub">主力选手 / 飞桨领航团团长</span></div>
+        <div class="item-left">
+          <span class="item-title">国际算法竞赛与百度飞桨开源生态共建</span>
+          <span class="badge">2× Kaggle 铜牌</span>
+          <span class="badge badge--slate">飞桨领航团团长</span>
+        </div>
         <span class="item-date">2023 – 2026</span>
       </div>
-      <ul>
-        <li><span class="kw">Kaggle 国际铜牌 ×2：</span>NVIDIA Nemotron 推理赛铜牌（Rank 256 / 4,185，前 6.1%，测试时推理搜索与思维链剪枝）；Deep Past 阿卡德语英译铜牌（Rank 141 / 2,674，前 5.3%，低资源古语料 PEFT/LoRA 微调）；另获 TAAC × KDD Cup 2026 全球前 8.5%（160 / 1,873）。</li>
-        <li><span class="kw">社区与工具贡献：</span>任中北大学百度飞桨领航团团长，组织校内视觉/大模型技术分享；参与飞桨 AI Studio 无代码微调 Skill <code>cli-trainer</code> 开发（13 次提交），完善任务调度规范、数据校验、日志流式导出与凭据脱敏。</li>
+      <ul class="bullets">
+        <li><span class="kw">Kaggle 国际铜牌 ×2：</span>NVIDIA Nemotron 推理赛（<span class="metric">Rank 256 / 4,185，前 6.1%</span>，推理搜索与思维链剪枝）；Deep Past 阿卡德语翻译（<span class="metric">Rank 141 / 2,674，前 5.3%</span>，低资源 PEFT/LoRA 微调）。</li>
+        <li><span class="kw">推荐算法竞赛：</span>TAAC × KDD Cup 2026 推荐赛道排名 160 / 1,873（前 8.5%）。</li>
+        <li><span class="kw">飞桨工具链共建与社区：</span>担任中北大学百度飞桨领航团团长，组织校内视觉与大模型实战分享；核心参与百度 AI Studio 无代码微调 Skill <a class="ref" href="https://github.com/liuyunlin/cli-trainer"><code>cli-trainer</code></a> 开发（<span class="metric">13 次提交</span>），完善任务调度规范、数据校验、日志流式导出与凭据脱敏。</li>
       </ul>
     </div>
   </section>
 
   <section>
-    <h2>专业技能</h2>
-    <ul class="skills-list">
-      <li><span class="kw">大模型安全与评测：</span>Red Teaming 越狱评测、Prompt 分类与清洗规则设计、双语评测集构建、Embedding 语义多样性量化评估。</li>
-      <li><span class="kw">AI Agent 与桌面工程：</span>Electron / Node.js、JavaScript、多 Agent Hook、状态机解耦、GitHub Actions CI/CD、winget 发版。</li>
-      <li><span class="kw">深度学习与计算机视觉：</span>Python、PyTorch、OpenCV、Hugging Face、PEFT / LoRA 微调、目标检测与图像增强、Docker、Git。</li>
-    </ul>
+    <h2><span>专业技能</span><span class="sec-en">Technical Skills</span></h2>
+    <div class="skills-table">
+      <div class="skill-row"><span class="skill-cat">大模型评测安全</span><span>Red Teaming 越狱红队、攻防模板构建、Prompt 分类与清洗、双语评测集设计、Embedding 多样性评估。</span></div>
+      <div class="skill-row"><span class="skill-cat">AI Agent 与系统</span><span>Electron / Node.js、JavaScript、多 Agent Hook、状态机解耦、GitHub Actions CI/CD、winget 发版。</span></div>
+      <div class="skill-row"><span class="skill-cat">深度学习与工具</span><span>Python、PyTorch、OpenCV、Hugging Face、PEFT / LoRA 微调、目标检测与图像增强、Docker、Git。</span></div>
+    </div>
   </section>
 
   <section>
-    <h2>主要竞赛荣誉（8 项）</h2>
+    <h2><span>竞赛荣誉（8 项）</span><span class="sec-en">Honors &amp; Awards</span></h2>
     <ul class="honors-grid">
-      <li><span>第十九届“挑战杯”人工智能+专项赛 全国一等奖</span><span class="honor-yr">2025</span></li>
-      <li><span>机器人开发者大赛（RAICOM）全国总决赛 国家二等奖</span><span class="honor-yr">2026</span></li>
-      <li><span>Kaggle NVIDIA Nemotron 推理挑战赛 国际铜牌</span><span class="honor-yr">2026</span></li>
-      <li><span>Kaggle Deep Past 阿卡德语翻译赛 国际铜牌</span><span class="honor-yr">2026</span></li>
-      <li><span>第十六届中国大学生服务外包大赛 国家级三等奖</span><span class="honor-yr">2025</span></li>
-      <li><span>中国国际大学生创新大赛全国总决赛 国家级铜奖</span><span class="honor-yr">2024</span></li>
-      <li><span>第六届中关村人才创客大赛全球总决赛 季军</span><span class="honor-yr">2024</span></li>
-      <li><span>中国高校计算机大赛（C4）天梯赛 省级二等奖</span><span class="honor-yr">2024</span></li>
+      <li><span class="honor-award">第十九届“挑战杯”人工智能+专项赛 <b>全国一等奖</b></span><span class="honor-yr">2025</span></li>
+      <li><span class="honor-award">机器人开发者大赛（RAICOM）全国决赛 <b>国家二等奖</b></span><span class="honor-yr">2026</span></li>
+      <li><span class="honor-award">Kaggle NVIDIA Nemotron 推理挑战赛 <b>国际铜牌</b></span><span class="honor-yr">2026</span></li>
+      <li><span class="honor-award">Kaggle Deep Past 阿卡德语翻译赛 <b>国际铜牌</b></span><span class="honor-yr">2026</span></li>
+      <li><span class="honor-award">第十六届中国大学生服务外包大赛 <b>国家三等奖</b></span><span class="honor-yr">2025</span></li>
+      <li><span class="honor-award">中国国际大学生创新大赛全国总决赛 <b>国家级铜奖</b></span><span class="honor-yr">2024</span></li>
+      <li><span class="honor-award">第六届中关村人才创客大赛全球总决赛 <b>季军</b></span><span class="honor-yr">2024</span></li>
+      <li><span class="honor-award">中国高校计算机大赛（C4）天梯赛 <b>省级二等奖</b></span><span class="honor-yr">2024</span></li>
     </ul>
   </section>
 </body>
 </html>`;
+
+  if (fs.existsSync(OUT_PDF)) {
+    try { fs.chmodSync(OUT_PDF, 0o666); } catch {}
+  }
 
   const browser = await chromium.launch({ channel: 'msedge' });
   try {
@@ -331,10 +510,6 @@ async function generateResume() {
       printBackground: true,
       preferCSSPageSize: true
     });
-    const previewPath = process.env.RESUME_PREVIEW_PNG;
-    if (previewPath) {
-      await page.screenshot({ path: previewPath, fullPage: true });
-    }
     console.log('Generated resume PDF ->', OUT_PDF);
   } finally {
     await browser.close();
