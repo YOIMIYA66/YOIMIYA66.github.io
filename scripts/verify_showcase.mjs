@@ -163,7 +163,7 @@ async function main() {
     // Expand collapsible post-mortems temporarily to verify zero split inline code pills inside them too
     await page.$$eval('details.work-note--collapsible', (els) => els.forEach((e) => { e.open = true; }));
     const splitCodePills = await page.evaluate(() => {
-      return Array.from(document.querySelectorAll('.points code, .work-note code'))
+      return Array.from(document.querySelectorAll('.points code, .work-note code, .facts code'))
         .filter((el) => {
           const style = getComputedStyle(el);
           if (style.display === 'none' || style.visibility === 'hidden') return false;
