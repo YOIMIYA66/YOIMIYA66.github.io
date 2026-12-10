@@ -63,7 +63,7 @@ body {
 
 ::selection { background: var(--brand-tint); color: var(--ink); }
 html[data-lang="en"] .zh, html:not([data-lang="en"]) .en { display: none !important; }
-a { color: inherit; }
+a { color: inherit; text-underline-offset: 3px; text-decoration-thickness: 1px; }
 :focus-visible { outline: 2.5px solid var(--brand); outline-offset: 3px; }
 img, video, picture { max-width: 100%; }
 .nb { white-space: nowrap; }
@@ -568,11 +568,9 @@ html[data-lang="zh"] .role {
   box-shadow: var(--px3d);
   font: 600 13px/1 var(--mono);
   max-width: 100%;
-  transition: transform .12s steps(2), box-shadow .12s steps(2), background .12s;
+  transition: background .12s;
 }
 .email-pill:hover {
-  transform: translate(-2px, -2px);
-  box-shadow: var(--px3d-lg);
   background: #FFFFFF;
 }
 .email-send {
@@ -1446,6 +1444,10 @@ html[data-lang="zh"] .pull {
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 14px 20px;
 }
+.work-note-grid--two {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px 24px;
+}
 .work-note-grid li {
   display: flex;
   align-items: flex-start;
@@ -1461,6 +1463,16 @@ html[data-lang="zh"] .pull {
   color: var(--brand-on-tint);
   background: var(--brand-tint);
   border: 1px solid var(--brand);
+}
+.work-note-grid .step-tag--amber {
+  color: #92400E;
+  background: #FEF3C7;
+  border-color: #D97706;
+}
+.work-note-grid .step-tag--cyan {
+  color: #075985;
+  background: #E0F2FE;
+  border-color: #0284C7;
 }
 .xerj-footnote a {
   color: var(--brand-deep);
@@ -1557,7 +1569,25 @@ html[data-lang="zh"] .pull {
   color: var(--muted);
   margin-top: 4px;
 }
-.honor-inline-link { font-size: 12px; color: var(--brand-deep); margin-left: 4px; }
+.honor-inline-link {
+  display: inline-flex;
+  align-items: center;
+  margin-left: 6px;
+  padding: 1px 7px;
+  font: 600 12px/1.4 var(--mono);
+  color: var(--brand-deep);
+  background: var(--brand-tint);
+  border: 1px solid rgba(217, 119, 87, .48);
+  text-decoration: none;
+  white-space: nowrap;
+  vertical-align: 1px;
+  transition: background .12s, border-color .12s, color .12s;
+}
+.honor-inline-link:hover {
+  background: var(--brand-deep);
+  border-color: var(--brand-deep);
+  color: #FFFFFF;
+}
 
 .honors-table-header {
   display: flex;
@@ -1891,7 +1921,8 @@ html[data-lang="zh"] .pull {
   .fgrid.showcase-grid--cv,
   .clawd-showcase-stage { grid-template-columns: minmax(0, 1fr); }
   .points, .wins { grid-template-columns: minmax(0, 1fr); }
-  .work-note-grid { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+  .work-note-grid,
+  .work-note-grid--two { grid-template-columns: minmax(0, 1fr); gap: 10px; }
   .points div, .wins div { padding: 18px 0; border-left: 0; border-top: 1px solid var(--rule); }
   .points div:first-child, .wins div:first-child { border-top: 0; }
   .skills-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }

@@ -748,12 +748,12 @@
             <ul class="point-list zh">
               <li><strong>30B 混合 MoE 基线调优：</strong>面向 <code>Nemotron-3-Nano-30B-A3B</code>（Mamba-2 + Transformer MoE）7 类归纳规则推理，基于官方基线（<code>0.53</code>）在 <code>r≤32</code> LoRA 与固定贪心 vLLM 约束下开展 SFT 调优与评测。</li>
               <li><strong>LoRA 目标层与 CoT 优化：</strong>强制 <code>packing=False</code> 隔断跨题串扰，将 LoRA 扩至全线性 + Mamba/MoE 专家投影层（<code>in/out_proj</code>、<code>up/down_proj</code>），结合校验 CoT 轨迹与长上下文（<code>4096/8192</code>）提升泛化。</li>
-              <li><strong>Rank-32 适配与复盘：</strong>对比验证经 QR+SVD 降秩压缩至 <code>r≤32</code> 的混合架构 LoRA 适配表现（最终前 <strong>6.1%</strong>），并吸收金牌「确定性求解器合成 CoT + 记忆/计算分工」范式。</li>
+              <li><strong>Rank-32 SVD 适配落地：</strong>处理混合 Mamba-2 算子兼容回退与单卡显存优化，验证经 QR+SVD 降秩压缩至 <code>r≤32</code> 的混合 LoRA 适配评测（最终前 <strong>6.1%</strong> 铜牌）。</li>
             </ul>
             <ul class="point-list en">
               <li><strong>30B Hybrid-MoE baseline tuning:</strong> Tackled 7 inductive rule-reasoning families on <code>Nemotron-3-Nano-30B-A3B</code> (Mamba-2 + Transformer MoE), iterating from the <code>0.53</code> starter under <code>r≤32</code> LoRA and fixed greedy vLLM eval.</li>
               <li><strong>LoRA targets &amp; CoT scaling:</strong> Enforced <code>packing=False</code> to prevent cross-puzzle leakage, expanded LoRA across full-linear + Mamba/MoE expert projections (<code>in/out_proj</code>, <code>up/down_proj</code>), and paired verified CoTs with <code>4096/8192</code> context.</li>
-              <li><strong>Rank-32 SVD &amp; post-mortem:</strong> Benchmarked QR+SVD rank-32 converted hybrid LoRA adapters (Top <strong>6.1%</strong> Bronze), and distilled Gold-medal deterministic solver CoT &amp; HEX-compression takeaways.</li>
+              <li><strong>Rank-32 SVD &amp; runtime fixes:</strong> Handled hybrid Mamba-2 kernel fallback and VRAM budgeting, validating QR+SVD rank-32 converted LoRA adapters to earn Top <strong>6.1%</strong> Bronze.</li>
             </ul>
           </div>
           <div>
@@ -769,10 +769,32 @@
           </div>
         </div>
 
-        <p class="work-note">
-          <span class="zh"><strong>复盘与上限剖析（Deep Past 阿卡德语翻译）：</strong>推理侧双 ByT5 几何均值 MBR 与 7 项古亚述语后处理已将既有权重推至 Top 5.3% 铜牌上限；赛后对照金牌方案复盘发现，真正决定分数跃升的瓶颈在<strong>上游数据层</strong>——官方平行训练语料仅 ~1.56k 对且存在长短文分布偏移，突破天花板的关键在于引入多模态/LLM 对辅助亚述学出版物（<code>publications.csv</code>）做 OCR 清洗提取、词典锚定句子对齐与双向回译扩增，并配合更大尺度 ByT5-Large/XL 联合微调。</span>
-          <span class="en"><strong>Post-Mortem &amp; Data Bottleneck (Deep Past Akkadian):</strong> Inference-side dual-ByT5 geometric MBR and 7 Old Assyrian post-processing rules pushed existing checkpoints to a Top 5.3% Bronze ceiling; post-competition review against Gold solutions revealed the decisive bottleneck lies in <strong>upstream data</strong>—official parallel training data is tiny (~1.56k pairs) with document-length shift, so breaking higher requires VLM/LLM extraction on auxiliary Assyriology publications (<code>publications.csv</code>), lexicon-anchored alignment, and ByT5-Large/XL scaling.</span>
-        </p>
+        <div class="work-note work-note--roadmap">
+          <div class="work-note-head">
+            <span class="zh"><strong>双铜牌赛后复盘与上限剖析（Kaggle）</strong> · 从铜牌跨越到金牌，两场赛题的决定性瓶颈均落在<strong>上游数据与表征工程</strong>：</span>
+            <span class="en"><strong>Dual-Bronze Post-Mortem &amp; Ceiling Analysis (Kaggle)</strong> · Bridging Bronze to Gold in both tracks comes down to <strong>upstream data &amp; representation engineering</strong>:</span>
+          </div>
+          <ol class="work-note-grid work-note-grid--two zh">
+            <li>
+              <span class="step-tag step-tag--amber">01</span>
+              <span><strong>Deep Past · 突破上游数据瓶颈：</strong>推理侧双 <code>ByT5</code> 几何均值 MBR 与 7 项后处理已逼近既有权重上限；官方平行语料仅 ~1.56k 对且存在长短文分布偏移，冲金关键在于用多模态/LLM 对 <code>publications.csv</code> 做 OCR 清洗提取、词典锚定句子对齐与双向回译，并配合 <code>ByT5-Large/XL</code> 微调。</span>
+            </li>
+            <li>
+              <span class="step-tag step-tag--cyan">02</span>
+              <span><strong>NVIDIA Nemotron · 跳出 LLM 蒸馏上限：</strong>3B 激活容量下，大模型蒸馏 CoT 易混入「过程编错但蒙对答案」的脏轨迹且长链易截断；金牌方案（~0.92）以<strong>确定性 Python 符号求解器</strong>合成零幻觉 CoT，结合「查表记忆 + 顺序 DFS 计算」分工、<strong>HEX 位串压缩</strong>省 Token 与 Prompt-Masked SFT。</span>
+            </li>
+          </ol>
+          <ol class="work-note-grid work-note-grid--two en">
+            <li>
+              <span class="step-tag step-tag--amber">01</span>
+              <span><strong>Deep Past · Upstream data bottleneck:</strong> Dual-<code>ByT5</code> geometric MBR and 7 domain fixes saturated existing checkpoints; with only ~1.56k parallel pairs and length shift, Gold requires VLM/LLM extraction on <code>publications.csv</code>, lexicon-anchored alignment, and <code>ByT5-Large/XL</code> scaling.</span>
+            </li>
+            <li>
+              <span class="step-tag step-tag--cyan">02</span>
+              <span><strong>NVIDIA Nemotron · Beyond LLM distillation:</strong> Under 3B active parameters, distilled CoTs introduce flawed reasoning and suffer length truncation; Gold (~0.92) synthesizes zero-hallucination CoTs via <strong>deterministic Python solvers</strong>, splitting catalog memorization from sequential DFS, plus <strong>HEX compression</strong> and Prompt-Masked SFT.</span>
+            </li>
+          </ol>
+        </div>
       </article>
     </section>
 
@@ -974,8 +996,8 @@
           <tr>
             <td class="award-rank"><span class="pixel-chip">🥇 NATL_1ST</span> <b><span class="zh">国家一等奖</span><span class="en">Nat'l 1st</span></b></td>
             <td class="award-name">
-              <span class="zh">第十九届“挑战杯”全国大学生课外学术科技作品竞赛“人工智能+”专项赛（“明眸八疾”双眼眼底多病种智能诊断系统） <a class="honor-inline-link" href="https://ss.nuc.edu.cn/info/1012/11280.htm" target="_blank" rel="noopener">[学院报道 ↗]</a></span>
-              <span class="en">19th "Challenge Cup" AI Special Track (Bilateral Retinal 8-Disease Screening AI) <a class="honor-inline-link" href="https://ss.nuc.edu.cn/info/1012/11280.htm" target="_blank" rel="noopener">[Official Report ↗]</a></span>
+              <span class="zh">第十九届“挑战杯”全国大学生课外学术科技作品竞赛“人工智能+”专项赛（“明眸八疾”双眼眼底多病种智能诊断系统） <a class="honor-inline-link" href="https://ss.nuc.edu.cn/info/1012/11280.htm" target="_blank" rel="noopener">学院报道 ↗</a></span>
+              <span class="en">19th "Challenge Cup" AI Special Track (Bilateral Retinal 8-Disease Screening AI) <a class="honor-inline-link" href="https://ss.nuc.edu.cn/info/1012/11280.htm" target="_blank" rel="noopener">Official Report ↗</a></span>
             </td>
             <td class="award-date">2025</td>
           </tr>

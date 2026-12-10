@@ -174,6 +174,26 @@ async function main() {
     const xerjNoteBg = await page.$eval('.xerj-footnote', (el) => getComputedStyle(el).backgroundColor);
     assert.notStrictEqual(xerjNoteBg, 'rgba(0, 0, 0, 0)', '.xerj-footnote should have a non-transparent background');
 
+    // Move cursor away from Hero CTA so hover styles don't distort desktop screenshots or alignment checks
+    await page.mouse.move(0, 0);
+    await page.waitForTimeout(100);
+    const heroCtaAlign = await page.evaluate(() => {
+      const go = document.querySelector('.links a.go').getBoundingClientRect();
+      const pdf = document.querySelector('.links .print-btn').getBoundingClientRect();
+      const email = document.querySelector('.links .email-pill').getBoundingClientRect();
+      return {
+        goTop: Math.round(go.top), goBottom: Math.round(go.bottom),
+        pdfTop: Math.round(pdf.top), pdfBottom: Math.round(pdf.bottom),
+        emailTop: Math.round(email.top), emailBottom: Math.round(email.bottom)
+      };
+    });
+    assert(
+      Math.abs(heroCtaAlign.goTop - heroCtaAlign.pdfTop) <= 1 &&
+      Math.abs(heroCtaAlign.goTop - heroCtaAlign.emailTop) <= 1 &&
+      Math.abs(heroCtaAlign.goBottom - heroCtaAlign.emailBottom) <= 1,
+      `Desktop 1200px ZH Hero CTA buttons & email pill should align on one equal-height row: ${JSON.stringify(heroCtaAlign)}`
+    );
+
     // 4. Desktop section screenshots
     const sections = [
       ['.cover', 'desktop_hero.png'],
