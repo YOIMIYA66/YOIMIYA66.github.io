@@ -105,6 +105,15 @@ async function main() {
 
     const honorsRows = await page.$$eval('.honors-table tbody tr', (rows) => rows.length);
     assert.strictEqual(honorsRows, 8, `Expected 8 pure awards in honors table, got ${honorsRows}`);
+    assert.strictEqual(await page.$('.top-honors-grid'), null, 'Duplicate .top-honors-grid cards should be removed');
+    assert.strictEqual(await page.$('#experience .wins'), null, 'Duplicate #experience .wins cards should be removed');
+
+    const collapsibleCheck = await page.evaluate(() => {
+      const notes = Array.from(document.querySelectorAll('details.work-note--collapsible'));
+      return { count: notes.length, anyOpen: notes.some((n) => n.open) };
+    });
+    assert.strictEqual(collapsibleCheck.count, 2, `Expected 2 collapsible post-mortem <details> panels (Work 02 + Work 03), got ${collapsibleCheck.count}`);
+    assert.strictEqual(collapsibleCheck.anyOpen, false, 'Collapsible post-mortem panels should default to closed');
 
     // 2c. Verify fake like counter is removed and ZH resume links point to ./resume.pdf
     const likeCountEl = await page.$('#like-count');
@@ -141,6 +150,8 @@ async function main() {
     });
     assert.strictEqual(zhTruncatedSkills.length, 0, `Truncated ZH skill items at 1200px: ${zhTruncatedSkills.join(', ')}`);
 
+    // Expand collapsible post-mortems temporarily to verify zero split inline code pills inside them too
+    await page.$$eval('details.work-note--collapsible', (els) => els.forEach((e) => { e.open = true; }));
     const splitCodePills = await page.evaluate(() => {
       return Array.from(document.querySelectorAll('.points code, .work-note code'))
         .filter((el) => {
@@ -153,6 +164,7 @@ async function main() {
         .map((el) => el.textContent.trim());
     });
     assert.strictEqual(splitCodePills.length, 0, `Inline code pills should not split across lines at 1200px: ${splitCodePills.join(', ')}`);
+    await page.$$eval('details.work-note--collapsible', (els) => els.forEach((e) => { e.open = false; }));
 
     for (const pdfPath of ['/resume.pdf', '/resume-en.pdf']) {
       const pdfRes = await page.request.get(`http://localhost:4173${pdfPath}`);

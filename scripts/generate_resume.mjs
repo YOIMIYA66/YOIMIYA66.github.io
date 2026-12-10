@@ -450,7 +450,7 @@ ${buildBaseCss()}
         <span class="item-date">2026</span>
       </div>
       <ul class="bullets">
-        <li>初赛自建外部天气数据清洗管线，「清洗外源预训练→官方 + sqrt 权重」两阶段单模 <span class="metric">0.9425</span>（82s）、三模 <span class="metric">0.9450</span>；决赛 5 折 ConvNeXt-Small + 单折 DINOv3（0.45:0.55）达 <span class="metric">0.969</span>，修复 778 组 aHash 泄露与 BGR/RGB 偏移。</li>
+        <li>初赛自建外部天气数据清洗管线，「清洗外源预训练→官方 + sqrt 权重」单模 <span class="metric">0.9425</span>（推理 82s）、三模 <span class="metric">0.9450</span>；决赛 5 折 ConvNeXt-Small + 单折 DINOv3（0.45:0.55）达 <span class="metric">0.969</span>，修复 778 组 aHash 泄露与 BGR/RGB 偏移。</li>
       </ul>
     </div>
 
@@ -709,7 +709,7 @@ ${buildBaseCss()}
         <span class="item-date">2026</span>
       </div>
       <ul class="bullets">
-        <li>Prelims (4-class weather): cleaned external data for 2-stage pretrain → official sqrt-weighted model (<span class="metric">0.9425</span>, 82s) &amp; 3-model ensemble (<span class="metric">0.9450</span>). Finals (25-class signs): 5-fold ConvNeXt-Small + 1-fold DINOv3 (0.45:0.55) hit <span class="metric">0.969</span>; fixed 778 aHash leaks &amp; BGR/RGB skew.</li>
+        <li>Prelims (4-class weather): cleaned external data for 2-stage pretrain → official sqrt-weighted (<span class="metric">0.9425</span>, 82s inf.) &amp; 3-model (<span class="metric">0.9450</span>). Finals (25-class signs): 5-fold ConvNeXt-Small + 1-fold DINOv3 (0.45:0.55) hit <span class="metric">0.969</span>; fixed 778 aHash leaks &amp; BGR/RGB skew.</li>
       </ul>
     </div>
 

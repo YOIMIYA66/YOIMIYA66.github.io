@@ -220,7 +220,7 @@
             <p class="zh">在<strong>北京智源研究院（BAAI）</strong>智能评测组实习时，我习惯从原始语料分布与攻防边界出发，用可复现的数据清洗规则和量化指标拆解模型短板；在长期维护 <strong>Clawd on Desk</strong>（核心维护者，合并 <span data-stat="clawd-prs">74</span> 个 PR）及共建飞桨 <strong>cli-trainer</strong> 的过程中，也沉淀了设置系统解耦、多端稳定性治理与自动化发版实践。</p>
             <p class="zh">相比停留在演示阶段的一次性 Demo，我更看重边界是否清晰、评测口径是否扎实可复核、交到用户手里的软件能否每天稳定运行。</p>
 
-            <p class="drop en">My name is Lyu Bingrong (YOIMIYA66), a Software Engineering graduate from North University of China. My hands-on work centers on three tracks: LLM safety evaluation and prompt analytics, desktop runtime engineering for AI coding agents, and applied computer vision in ophthalmic imaging and adverse-weather perception.</p>
+            <p class="drop en">I'm Lyu Bingrong (YOIMIYA66), a Software Engineering graduate from North University of China. My hands-on work centers on three tracks: LLM safety evaluation and prompt analytics, desktop runtime engineering for AI coding agents, and applied computer vision in ophthalmic imaging and adverse-weather perception.</p>
             <p class="en">During my internship in the Intelligent Evaluation Group at <strong>BAAI</strong>, I focused on mapping model failure modes through empirical prompt distributions and reproducible red-teaming suites rather than black-box assumptions. Serving as a core maintainer of <strong>Clawd on Desk</strong> (<span data-stat="clawd-prs">74</span> merged PRs) and contributing to PaddlePaddle's <strong>cli-trainer</strong> further sharpened my focus on settings UI decoupling, cross-platform resilience, and automated release pipelines.</p>
             <p class="en">Rather than fragile one-off demos, I care about clear engineering boundaries, verifiable evaluation metrics, and software that runs reliably every day.</p>
           </div>
@@ -613,7 +613,7 @@
           <div>
             <h4><small><span class="p-dot cyan" aria-hidden="true"></span><span class="zh">智能医疗视觉</span><span class="en">Medical Vision</span></small><span class="zh">“明眸八疾”双眼眼底辅助诊断（技术负责人）</span><span class="en">Mingmou Baji Retinal Screening (Tech Lead)</span></h4>
             <ul class="point-list zh">
-              <li><strong>防水印捷径：</strong>中心裁剪去黑边与相机水印，叠加局部对比度增强。</li>
+              <li><strong>去除水印等捷径特征：</strong>中心裁剪去黑边与相机水印，叠加局部对比度增强。</li>
               <li><strong>双目孪生架构：</strong>权重共享 <code>ResNeXt</code> 主干 + 跨眼特征融合 + <strong>SE 通道注意力</strong>。</li>
               <li><strong>长尾攻坚实测：</strong>精选外部样本 + 手调 8 类非均匀 Loss 权重，患者级 <strong>Macro-AUC 0.9183</strong>（Weighted 0.8822）。</li>
             </ul>
@@ -626,12 +626,12 @@
           <div>
             <h4><small><span class="p-dot amber" aria-hidden="true"></span><span class="zh">交通感知视觉</span><span class="en">Traffic &amp; Weather Vision</span></small><span class="zh">极端天气与交通标识（RAICOM 国二）</span><span class="en">Adverse-Weather &amp; Traffic Sign AI (RAICOM)</span></h4>
             <ul class="point-list zh">
-              <li><strong>初赛 4 类天气：</strong>针对未清洗外源直训的域噪声退化，自寻并清洗过滤外部天气数据，以「清洗外源域预训练 → 官方分布 + <code>sqrt</code> 权重收尾」两阶段 <code>ConvNeXt-Tiny-ECA</code> 达 <strong>0.9425</strong>（82s），三模融合达 <strong>0.9450</strong>。</li>
+              <li><strong>初赛 4 类天气：</strong>针对未清洗外源直训的域噪声退化，自寻并清洗外部天气数据，以「清洗外源预训练 → 官方分布 + <code>sqrt</code> 权重收尾」两阶段 <code>ConvNeXt-Tiny-ECA</code> 达 <strong>0.9425</strong>（单模推理 82s），三模融合达 <strong>0.9450</strong>。</li>
               <li><strong>决赛 25 类标识：</strong>面向低分辨率小目标与算力预算，5&nbsp;折 <code>ConvNeXt-Small</code> + 单折 <code>DINOv3</code> 按 <code>0.45:0.55</code> 概率融合达 <strong>0.969</strong>。</li>
               <li><strong>异构互补机制：</strong>监督卷积抓取局部边缘纹理，自监督 ViT 强化恶劣光照域鲁棒性。</li>
             </ul>
             <ul class="point-list en">
-              <li><strong>Prelims (4-class weather):</strong> Independently sourced &amp; cleaned external weather data to remove raw-domain noise, running two-stage pretrain → official <code>sqrt</code>-weighted <code>ConvNeXt-Tiny-ECA</code> (<strong>0.9425</strong>, 82s); 3-model ensemble hit <strong>0.9450</strong>.</li>
+              <li><strong>Prelims (4-class weather):</strong> Sourced &amp; cleaned external weather data to remove domain noise, running two-stage pretrain → official <code>sqrt</code>-weighted <code>ConvNeXt-Tiny-ECA</code> (<strong>0.9425</strong>, 82s inference); 3-model ensemble hit <strong>0.9450</strong>.</li>
               <li><strong>Finals (25-class signs):</strong> Balanced variance and compute with 5-fold <code>ConvNeXt-Small</code> + 1-fold <code>DINOv3</code> (<code>0.45:0.55</code>) probability fusion, reaching <strong>0.969</strong> Macro-F1.</li>
               <li><strong>Heterogeneous gain:</strong> Supervised CNN local edge cues complemented self-supervised ViT weather robustness.</li>
             </ul>
@@ -640,22 +640,29 @@
             <h4><small><span class="p-dot green" aria-hidden="true"></span><span class="zh">防泄露与交付</span><span class="en">Validation &amp; Delivery</span></small><span class="zh">分组防泄露、训推一致性与软著</span><span class="en">Leak-Free CV, Train-Serve Parity &amp; Copyright</span></h4>
             <ul class="point-list zh">
               <li><strong>严格防泄露：</strong>眼底按患者 ID 划分；RAICOM 排查 <strong>778 组</strong> aHash 跨折泄露并重建严格分组 5 折。</li>
-              <li><strong>训推一致排障：</strong>定位修复 OpenCV BGR/RGB 通道偏移与权重错配，线上由 <strong>0.7735 → 0.93+</strong>。</li>
+              <li><strong>训推一致排障：</strong>定位修复 OpenCV BGR/RGB 通道偏移与权重错配，初赛线上 F1 由 <strong>0.7735 → 0.93+</strong>。</li>
               <li><strong>规范交付成果：</strong>眼底模型轻量化并获批<strong>软件著作权</strong>；提交前逐包校验类别序、<code>strict</code> 加载与 SHA-256。</li>
             </ul>
             <ul class="point-list en">
               <li><strong>Leak-free splits:</strong> Patient-level retinal split; caught <strong>778</strong> aHash cross-fold leaks in RAICOM to rebuild grouped 5-fold CV.</li>
-              <li><strong>Train-serve fix:</strong> Resolved OpenCV BGR/RGB skew and sample-weight mismatch, jumping <strong>0.7735 → 0.93+</strong>.</li>
+              <li><strong>Train-serve fix:</strong> Resolved OpenCV BGR/RGB skew and sample-weight mismatch, jumping prelims online F1 <strong>0.7735 → 0.93+</strong>.</li>
               <li><strong>Verified delivery:</strong> Granted software copyright on retinal system; pre-upload checks for class order, <code>strict</code> load, and SHA-256.</li>
             </ul>
           </div>
         </div>
 
-        <div class="work-note work-note--roadmap">
-          <div class="work-note-head">
-            <span class="zh"><strong>复盘与后续优化方向（明眸八疾）</strong> · 训练侧已拉高少数病种排序能力（Macro-AUC 0.9183），推理侧长尾决策边界校准留待三步演进：</span>
-            <span class="en"><strong>Post-Mortem &amp; Next Steps (Retinal Screening)</strong> · Training-side weighting lifted minority ranking (Macro-AUC 0.9183); inference-time calibration follows three steps:</span>
-          </div>
+        <details class="work-note work-note--roadmap work-note--collapsible">
+          <summary class="work-note-summary">
+            <span class="work-note-summary-main">
+              <span class="work-note-chevron" aria-hidden="true">▸</span>
+              <span class="zh"><strong>复盘与后续优化方向（明眸八疾）</strong> · 推理侧长尾决策边界校准三步演进</span>
+              <span class="en"><strong>Post-Mortem &amp; Next Steps (Retinal Screening)</strong> · 3-step long-tail inference roadmap</span>
+            </span>
+            <span class="work-note-toggle">
+              <span class="toggle-closed"><span class="zh">展开复盘</span><span class="en">Expand</span></span>
+              <span class="toggle-open"><span class="zh">收起</span><span class="en">Collapse</span></span>
+            </span>
+          </summary>
           <ol class="work-note-grid zh">
             <li><span class="step-tag">01</span><span><strong>决策边界校准：</strong>验证集分病种阈值标定 / Logit Adjustment，将高 AUC 转化为高 F1 与 κ。</span></li>
             <li><span class="step-tag">02</span><span><strong>共病关系建模：</strong>分类头升级为 Label Attention（Query2Label）+ Asymmetric Loss（ASL），压低简单负样本梯度。</span></li>
@@ -666,7 +673,7 @@
             <li><span class="step-tag">02</span><span><strong>Comorbidity head:</strong> Upgrade to Label Attention (Query2Label) + Asymmetric Loss (ASL) to model co-occurrence and tame easy negatives.</span></li>
             <li><span class="step-tag">03</span><span><strong>Foundation backbone:</strong> Adopt RETFound retinal foundation pretraining or high-resolution HRNet when compute permits.</span></li>
           </ol>
-        </div>
+        </details>
       </article>
 
       <!-- 作品 03: 算法竞赛 -->
@@ -733,27 +740,27 @@
           <div>
             <h4><small><span class="p-dot amber" aria-hidden="true"></span><span class="zh">Kaggle 铜牌 · 2026.03</span><span class="en">Kaggle Bronze · 2026.03</span></small><span class="zh">Deep Past 阿卡德语英译（141 / 2,674）</span><span class="en">Deep Past Akkadian (Top 5.3%)</span></h4>
             <ul class="point-list zh">
-              <li><strong>竞赛对齐 MBR 集成：</strong>基于双 <code>ByT5</code> 检查点构建 28 候选池（<code>beam=4</code> + 5 档核采样），以几何均值 <code>√(BLEU×chrF++)</code> 替代线性 MBR 共识选优。</li>
-              <li><strong>T4 9h 算力排障：</strong>定位 <code>beam=5</code> 拉低 MBR −0.2 与 Diverse/Contrastive 超时瓶颈，借离线 Wheel、<code>BetterTransformer</code>、BF16 与分桶批推理压缩至 ~5.3h 稳跑。</li>
-              <li><strong>古亚述语 7 项后处理：</strong>修复度量衡分数换算（<code>5/12→⅓+15 grains</code>）、<code>&lt;gap&gt;</code> 哨兵保护、商品补全与 1–4-gram 幻觉去重。</li>
+              <li><strong>多候选集成选优：</strong>双 <code>ByT5</code> 生成 28 组候选译文（<code>beam=4</code> + 5 档核采样），改用贴合赛评的几何均值 MBR（<code>√(BLEU×chrF++)</code>）共识选优。</li>
+              <li><strong>T4 9h 算力排障：</strong>定位 <code>beam=5</code> 掉点与超时瓶颈，借离线 Wheel、<code>BetterTransformer</code>、BF16 与分桶批推理压至 ~5.3h 稳跑。</li>
+              <li><strong>7 项古语后处理：</strong>修复古亚述度量衡换算（<code>5/12→⅓+15 grains</code>）、<code>&lt;gap&gt;</code> 哨兵保护与 1–4-gram 幻觉去重。</li>
             </ul>
             <ul class="point-list en">
-              <li><strong>Metric-aligned MBR ensemble:</strong> Built a 28-candidate pool across two <code>ByT5</code> checkpoints (<code>beam=4</code> + 5-temp nucleus sampling) using geometric-mean <code>√(BLEU×chrF++)</code> consensus selection.</li>
-              <li><strong>T4 9h budget engineering:</strong> Diagnosed <code>beam=5</code> MBR drop (−0.2) and Diverse/Contrastive timeouts; trimmed runtime to ~5.3h via offline wheels, <code>BetterTransformer</code>, BF16, and bucketed batching.</li>
-              <li><strong>7 Old Assyrian fixes:</strong> Engineered metrology fraction correction (<code>5/12→⅓+15 grains</code>), <code>&lt;gap&gt;</code> sentinel guards, commodity completion, and 1–4-gram repetition collapse.</li>
+              <li><strong>Metric-aligned MBR ensemble:</strong> Generated 28 candidates across two <code>ByT5</code> checkpoints (<code>beam=4</code> + 5-temp sampling) with geometric-mean <code>√(BLEU×chrF++)</code> selection.</li>
+              <li><strong>T4 9h compute budgeting:</strong> Diagnosed <code>beam=5</code> drop and timeout bottlenecks; cut runtime to ~5.3h via offline wheels, <code>BetterTransformer</code>, BF16, and bucketed batching.</li>
+              <li><strong>7 Old Assyrian fixes:</strong> Corrected metrology fractions (<code>5/12→⅓+15 grains</code>), added <code>&lt;gap&gt;</code> sentinel guards, and collapsed 1–4-gram repetitions.</li>
             </ul>
           </div>
           <div>
             <h4><small><span class="p-dot cyan" aria-hidden="true"></span><span class="zh">Kaggle 铜牌 · 2026.06</span><span class="en">Kaggle Bronze · 2026.06</span></small><span class="zh">NVIDIA Nemotron 推理赛（256 / 4,185）</span><span class="en">NVIDIA Nemotron Reasoning (Top 6.1%)</span></h4>
             <ul class="point-list zh">
-              <li><strong>30B 混合 MoE 基线调优：</strong>面向 <code>Nemotron-3-Nano-30B-A3B</code>（Mamba-2 + Transformer MoE）7 类归纳规则推理，基于官方基线（<code>0.53</code>）在 <code>r≤32</code> LoRA 与固定贪心 vLLM 约束下开展 SFT 调优与评测。</li>
-              <li><strong>LoRA 目标层与 CoT 优化：</strong>强制 <code>packing=False</code> 隔断跨题串扰，将 LoRA 扩至全线性 + Mamba/MoE 专家投影层（<code>in/out_proj</code>、<code>up/down_proj</code>），结合校验 CoT 轨迹与长上下文（<code>4096/8192</code>）提升泛化。</li>
-              <li><strong>Rank-32 SVD 适配落地：</strong>处理混合 Mamba-2 算子兼容回退与单卡显存优化，验证经 QR+SVD 降秩压缩至 <code>r≤32</code> 的混合 LoRA 适配评测（最终前 <strong>6.1%</strong> 铜牌）。</li>
+              <li><strong>混合架构基线调优：</strong>面向 30B 混合 MoE（<code>Nemotron-3-Nano-30B-A3B</code>）7 类归纳规则题，从 <code>0.53</code> 官方基线起在 <code>r≤32</code> LoRA 与贪心 vLLM 约束下迭代优化。</li>
+              <li><strong>防串扰与长链 CoT：</strong>强制 <code>packing=False</code> 隔断跨题状态串扰，将 LoRA 扩至 Mamba/MoE 专家层（<code>in/out_proj</code>、<code>up/down_proj</code>），结合校验 CoT 与 <code>4096/8192</code> 上下文。</li>
+              <li><strong>Rank-32 降秩落地：</strong>解决 Mamba-2 算子回退与单卡显存瓶颈，完成 QR+SVD 压缩至 <code>r≤32</code> 的混合适配器评测（前 <strong>6.1%</strong> 铜牌）。</li>
             </ul>
             <ul class="point-list en">
-              <li><strong>30B Hybrid-MoE baseline tuning:</strong> Tackled 7 inductive rule-reasoning families on <code>Nemotron-3-Nano-30B-A3B</code> (Mamba-2 + Transformer MoE), iterating from the <code>0.53</code> starter under <code>r≤32</code> LoRA and fixed greedy vLLM eval.</li>
-              <li><strong>LoRA targets &amp; CoT scaling:</strong> Enforced <code>packing=False</code> to prevent cross-puzzle leakage, expanded LoRA across full-linear + Mamba/MoE expert projections (<code>in/out_proj</code>, <code>up/down_proj</code>), and paired verified CoTs with <code>4096/8192</code> context.</li>
-              <li><strong>Rank-32 SVD &amp; runtime fixes:</strong> Handled hybrid Mamba-2 kernel fallback and VRAM budgeting, validating QR+SVD rank-32 converted LoRA adapters to earn Top <strong>6.1%</strong> Bronze.</li>
+              <li><strong>30B Hybrid-MoE tuning:</strong> Iterated from the <code>0.53</code> starter on <code>Nemotron-3-Nano-30B-A3B</code> across 7 rule-reasoning families under <code>r≤32</code> LoRA and greedy vLLM eval.</li>
+              <li><strong>Anti-leakage &amp; long CoT:</strong> Enforced <code>packing=False</code> against cross-puzzle bleed, expanded LoRA to Mamba/MoE projections (<code>in/out_proj</code>, <code>up/down_proj</code>), and scaled verified CoTs to <code>4096/8192</code>.</li>
+              <li><strong>Rank-32 SVD delivery:</strong> Handled Mamba-2 kernel fallback and VRAM limits, validating QR+SVD rank-32 LoRA adapters for Top <strong>6.1%</strong> Bronze.</li>
             </ul>
           </div>
           <div>
@@ -769,32 +776,39 @@
           </div>
         </div>
 
-        <div class="work-note work-note--roadmap">
-          <div class="work-note-head">
-            <span class="zh"><strong>双铜牌赛后复盘与上限剖析（Kaggle）</strong> · 从铜牌跨越到金牌，两场赛题的决定性瓶颈均落在<strong>上游数据与表征工程</strong>：</span>
-            <span class="en"><strong>Dual-Bronze Post-Mortem &amp; Ceiling Analysis (Kaggle)</strong> · Bridging Bronze to Gold in both tracks comes down to <strong>upstream data &amp; representation engineering</strong>:</span>
-          </div>
+        <details class="work-note work-note--roadmap work-note--collapsible">
+          <summary class="work-note-summary">
+            <span class="work-note-summary-main">
+              <span class="work-note-chevron" aria-hidden="true">▸</span>
+              <span class="zh"><strong>赛后复盘与上限剖析（对照金牌方案）</strong> · 两场赛题从铜牌跨越到金牌均指向「上游数据与表征工程」</span>
+              <span class="en"><strong>Post-Mortem vs. Gold Solutions</strong> · Bridging Bronze to Gold in both tracks hinges on upstream data &amp; representation</span>
+            </span>
+            <span class="work-note-toggle">
+              <span class="toggle-closed"><span class="zh">展开复盘</span><span class="en">Expand</span></span>
+              <span class="toggle-open"><span class="zh">收起</span><span class="en">Collapse</span></span>
+            </span>
+          </summary>
           <ol class="work-note-grid work-note-grid--two zh">
             <li>
               <span class="step-tag step-tag--amber">01</span>
-              <span><strong>Deep Past · 突破上游数据瓶颈：</strong>推理侧双 <code>ByT5</code> 几何均值 MBR 与 7 项后处理已逼近既有权重上限；官方平行语料仅 ~1.56k 对且存在长短文分布偏移，冲金关键在于用多模态/LLM 对 <code>publications.csv</code> 做 OCR 清洗提取、词典锚定句子对齐与双向回译，并配合 <code>ByT5-Large/XL</code> 微调。</span>
+              <span><strong>Deep Past · 上游数据瓶颈：</strong>推理侧双 <code>ByT5</code> 几何 MBR 与 7 项后处理已触及既有权重上限；官方平行语料仅 ~1.56k 对且存在长短文偏移，金牌思路是通过多模态/LLM 对 <code>publications.csv</code> 做 OCR 清洗提取、词典锚定句子对齐与双向回译，再配合 <code>ByT5-Large/XL</code> 微调。</span>
             </li>
             <li>
               <span class="step-tag step-tag--cyan">02</span>
-              <span><strong>NVIDIA Nemotron · 跳出 LLM 蒸馏上限：</strong>3B 激活容量下，大模型蒸馏 CoT 易混入「过程编错但蒙对答案」的脏轨迹且长链易截断；金牌方案（~0.92）以<strong>确定性 Python 符号求解器</strong>合成零幻觉 CoT，结合「查表记忆 + 顺序 DFS 计算」分工、<strong>HEX 位串压缩</strong>省 Token 与 Prompt-Masked SFT。</span>
+              <span><strong>NVIDIA Nemotron · 跳出 LLM 蒸馏上限：</strong>3B 激活容量下，大模型蒸馏 CoT 易混入「过程出错但蒙对答案」的脏轨迹且长链易截断；金牌方案（~0.92）改用<strong>确定性 Python 符号求解器</strong>合成零幻觉 CoT，配合「查表记忆 + 顺序 DFS 计算」分工、<strong>HEX 位串压缩</strong>省 Token 与 Prompt-Masked SFT。</span>
             </li>
           </ol>
           <ol class="work-note-grid work-note-grid--two en">
             <li>
               <span class="step-tag step-tag--amber">01</span>
-              <span><strong>Deep Past · Upstream data bottleneck:</strong> Dual-<code>ByT5</code> geometric MBR and 7 domain fixes saturated existing checkpoints; with only ~1.56k parallel pairs and length shift, Gold requires VLM/LLM extraction on <code>publications.csv</code>, lexicon-anchored alignment, and <code>ByT5-Large/XL</code> scaling.</span>
+              <span><strong>Deep Past · Upstream data bottleneck:</strong> Dual-<code>ByT5</code> geometric MBR and 7 fixes saturated existing checkpoints; with only ~1.56k parallel pairs and length shift, Gold solutions use VLM/LLM extraction on <code>publications.csv</code>, lexicon-anchored alignment, and <code>ByT5-Large/XL</code> scaling.</span>
             </li>
             <li>
               <span class="step-tag step-tag--cyan">02</span>
-              <span><strong>NVIDIA Nemotron · Beyond LLM distillation:</strong> Under 3B active parameters, distilled CoTs introduce flawed reasoning and suffer length truncation; Gold (~0.92) synthesizes zero-hallucination CoTs via <strong>deterministic Python solvers</strong>, splitting catalog memorization from sequential DFS, plus <strong>HEX compression</strong> and Prompt-Masked SFT.</span>
+              <span><strong>NVIDIA Nemotron · Beyond LLM distillation:</strong> Under 3B active parameters, distilled CoTs carry flawed reasoning and length truncation; Gold solutions (~0.92) synthesize zero-hallucination traces with <strong>deterministic Python solvers</strong>, splitting catalog memorization from sequential DFS, plus <strong>HEX compression</strong> and Prompt-Masked SFT.</span>
             </li>
           </ol>
-        </div>
+        </details>
       </article>
     </section>
 
@@ -805,24 +819,6 @@
         <h2><span class="zh">经历与教育</span><span class="en">Experience &amp; Education</span></h2>
         <small><span class="zh">研究院实习 / 学历背景</span><span class="en">Internship &amp; Education</span></small>
       </header>
-
-      <div class="wins">
-        <div>
-          <small><span class="zh">实习单位</span><span class="en">Organization</span></small>
-          <b><span class="zh">BAAI 智源</span><span class="en">BAAI</span></b>
-          <p><span class="zh">北京智源人工智能研究院 · 智能评测组</span><span class="en">Beijing Academy of Artificial Intelligence</span></p>
-        </div>
-        <div>
-          <small><span class="zh">语料场景画像</span><span class="en">Arena Profiling</span></small>
-          <b><span class="zh">2.8万+</span><span class="en">28k+</span></b>
-          <p><span class="zh">LMSYS Arena 15 维意图画像与长短分布分析</span><span class="en">15-dim intent profiling &amp; distribution analysis on LMSYS Arena</span></p>
-        </div>
-        <div>
-          <small><span class="zh">评测集构建</span><span class="en">Eval Prompts</span></small>
-          <b>900+</b>
-          <p><span class="zh">8 大能力双语评测集构建与指令多样性量化</span><span class="en">Bilingual prompts across 8 capabilities + diversity scoring</span></p>
-        </div>
-      </div>
 
       <ol class="cv">
         <li>
@@ -891,69 +887,13 @@
         <small><span class="zh">国家级奖项 / Kaggle 奖牌</span><span class="en">National Awards / Kaggle Medals</span></small>
       </header>
 
-      <!-- 竞赛三大核心桂冠置顶高光卡片 -->
-      <div class="top-honors-grid">
-        <div class="top-honor-card lit">
-          <div class="top-honor-badge">
-            <span class="pixel-chip pixel-chip--red"><span class="zh">🥇 全国一等奖</span><span class="en">🥇 Nat'l 1st Prize</span></span>
-            <span class="top-honor-year">2025</span>
-          </div>
-          <h3 class="top-honor-title">
-            <span class="zh">第十九届“挑战杯”全国大学生课外学术科技作品竞赛</span>
-            <span class="en">19th "Challenge Cup" AI Track National Finals</span>
-          </h3>
-          <p class="top-honor-detail">
-            <span class="zh">“人工智能+”专项赛全国一等奖 · “明眸八疾”双眼眼底多病种辅助诊断（Macro-AUC 0.9183，获批软著）</span>
-            <span class="en">National 1st Prize · "Mingmou Baji" Bilateral Retinal Screening (Macro-AUC 0.9183, Software Copyright)</span>
-          </p>
-          <a class="top-honor-link" href="https://ss.nuc.edu.cn/info/1012/11280.htm" target="_blank" rel="noopener">
-            <span class="zh">软件学院官方专访报道 ↗</span>
-            <span class="en">Official Report ↗</span>
-          </a>
-        </div>
-
-        <div class="top-honor-card lit">
-          <div class="top-honor-badge">
-            <span class="pixel-chip pixel-chip--amber"><span class="zh">🥈 国家二等奖</span><span class="en">🥈 Nat'l 2nd Prize</span></span>
-            <span class="top-honor-year">2026.08</span>
-          </div>
-          <h3 class="top-honor-title">
-            <span class="zh">机器人开发者大赛（RAICOM）全国总决赛</span>
-            <span class="en">2026 RAICOM Robotics Developer Competition Finals</span>
-          </h3>
-          <p class="top-honor-detail">
-            <span class="zh">算法与视觉赛道国家二等奖 · 初赛天气识别 Macro-F1 0.9450 · 决赛交通标识融合 Macro-F1 0.969</span>
-            <span class="en">National 2nd Prize · Prelim Weather Macro-F1 0.9450 · Finals Traffic Sign Fusion Macro-F1 0.969</span>
-          </p>
-          <span class="top-honor-meta">
-            <span class="zh">算法与视觉赛道 · 全国总决赛</span>
-            <span class="en">Algorithm &amp; Vision Track · National Finals</span>
-          </span>
-        </div>
-
-        <div class="top-honor-card lit">
-          <div class="top-honor-badge">
-            <span class="pixel-chip pixel-chip--bronze"><span class="zh">🥉 2× Kaggle 铜牌</span><span class="en">🥉 2× Kaggle Bronze</span></span>
-            <span class="top-honor-year">2026</span>
-          </div>
-          <h3 class="top-honor-title">
-            <span class="zh">Kaggle 数据科学与算法竞赛</span>
-            <span class="en">Kaggle AI &amp; NLP Competitions</span>
-          </h3>
-          <p class="top-honor-detail">
-            <span class="zh">NVIDIA Nemotron 推理赛铜牌 (前 6.1%) · Deep Past 阿卡德语翻译铜牌 (前 5.3%)</span>
-            <span class="en">Nemotron Reasoning Bronze (Top 6.1%) · Deep Past Translation Bronze (Top 5.3%)</span>
-          </p>
-          <a class="top-honor-link" href="https://www.kaggle.com/lvbingrong" target="_blank" rel="noopener">
-            <span class="zh">Kaggle 主页 ↗</span>
-            <span class="en">Kaggle Profile ↗</span>
-          </a>
-        </div>
-      </div>
-
       <div class="honors-table-header">
         <span class="zh">全部 8 项竞赛获奖明细（7 项国家级/Kaggle + 1 项省级）</span>
         <span class="en">Full Log of 8 Competition Awards (7 National / Kaggle + 1 Provincial)</span>
+        <a class="honor-inline-link honors-table-link" href="https://www.kaggle.com/lvbingrong" target="_blank" rel="noopener">
+          <span class="zh">Kaggle 主页 ↗</span>
+          <span class="en">Kaggle Profile ↗</span>
+        </a>
       </div>
 
       <table class="honors-table">

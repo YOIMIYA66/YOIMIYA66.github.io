@@ -513,15 +513,15 @@ def create_work02_eye_showcase(lang="zh"):
     # Right: 3 Compact Verified Proof Strips (x=604..1064)
     strips = (
         [
-            ("PRELIMS", CYAN_BG, CYAN_BD, CYAN_HI, "Cleaned External 2-Stage: 0.9425 (82s) · 3-Model 0.9450"),
+            ("PRELIMS", CYAN_BG, CYAN_BD, CYAN_HI, "Cleaned External 2-Stage: 0.9425 (82s inf.) · 3-Model 0.9450"),
             ("CV LEAK", EMERALD_BG, EMERALD_BD, EMERALD_HI, "778 aHash near-duplicate leaks caught → Grouped 5-Fold CV"),
-            ("PARITY", AMBER_BG, AMBER_BD, AMBER_HI, "OpenCV BGR/RGB & weight skew fixed: 0.7735 → 0.93+"),
+            ("PARITY", AMBER_BG, AMBER_BD, AMBER_HI, "OpenCV BGR/RGB fix: prelims online F1 0.7735 → 0.93+"),
         ]
         if lang == "en"
         else [
-            ("PRELIMS", CYAN_BG, CYAN_BD, CYAN_HI, "初赛 4 类：清洗外源两阶段 0.9425 (82s) · 三模融合 0.9450"),
+            ("PRELIMS", CYAN_BG, CYAN_BD, CYAN_HI, "初赛 4 类：清洗外源两阶段 0.9425 (推理 82s) · 三模融合 0.9450"),
             ("CV LEAK", EMERALD_BG, EMERALD_BD, EMERALD_HI, "aHash 排查 778 组近重复跨折泄露 → 重建严格分组 5 折"),
-            ("PARITY", AMBER_BG, AMBER_BD, AMBER_HI, "修复 OpenCV BGR/RGB 偏移与权重错配：0.7735 → 0.93+"),
+            ("PARITY", AMBER_BG, AMBER_BD, AMBER_HI, "修复 OpenCV BGR/RGB 偏移：初赛线上 F1 0.7735 → 0.93+"),
         ]
     )
 
