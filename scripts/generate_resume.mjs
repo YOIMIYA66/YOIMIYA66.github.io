@@ -430,7 +430,7 @@ ${buildBaseCss()}
         <div class="item-left">
           <span class="item-title">明眸八疾 · 双眼眼底多病种智能辅助诊断系统</span>
           <span class="badge">“挑战杯”全国一等奖</span>
-          <span class="item-role">项目负责人</span>
+          <span class="item-role">技术负责人</span>
         </div>
         <span class="item-date">2024 – 2025</span>
       </div>
@@ -449,7 +449,7 @@ ${buildBaseCss()}
         <span class="item-date">2026</span>
       </div>
       <ul class="bullets">
-        <li>初赛 4 类天气三模融合达 <span class="metric">0.9450</span>；决赛 25 类恶劣天气交通标识采用 ConvNeXt-Small + DINOv3 按 0.45:0.55 概率融合达 <span class="metric">0.969</span>，排查修复 778 组 aHash 跨折泄露与 OpenCV BGR/RGB 偏移。</li>
+        <li>初赛 4 类天气设计「外部预训练→官方分布 + sqrt 权重」两阶段单模达 <span class="metric">0.9425</span>（82s），三模融合达 <span class="metric">0.9450</span>；决赛 25 类交通标识以 ConvNeXt-Small + DINOv3（0.45:0.55）概率融合达 <span class="metric">0.969</span>，修复 778 组 aHash 泄露与 BGR/RGB 偏移。</li>
       </ul>
     </div>
 
@@ -689,7 +689,7 @@ ${buildBaseCss()}
         <div class="item-left">
           <span class="item-title">Mingmou Baji: Bilateral Retinal 8-Disease Screening</span>
           <span class="badge">Challenge Cup Nat'l 1st</span>
-          <span class="item-role">Project Lead</span>
+          <span class="item-role">Technical Lead</span>
         </div>
         <span class="item-date">2024 – 2025</span>
       </div>
@@ -708,7 +708,7 @@ ${buildBaseCss()}
         <span class="item-date">2026</span>
       </div>
       <ul class="bullets">
-        <li>Prelims (4-class weather): 3-model ensemble (<span class="metric">0.9450</span>). Finals (25-class adverse-weather signs): ConvNeXt-Small + DINOv3 (0.45:0.55) probability ensemble reached <span class="metric">0.969</span>; fixed 778 aHash leaks &amp; BGR/RGB skew.</li>
+        <li>Prelims (4-class weather): designed two-stage external-pretrain → official sqrt-weighted single model (<span class="metric">0.9425</span>, 82s) &amp; 3-model ensemble (<span class="metric">0.9450</span>). Finals (25-class signs): ConvNeXt-Small + DINOv3 (0.45:0.55) reached <span class="metric">0.969</span>; fixed 778 aHash leaks &amp; BGR/RGB skew.</li>
       </ul>
     </div>
 

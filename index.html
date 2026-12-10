@@ -455,28 +455,67 @@
           </div>
         </div>
 
-        <!-- 作品 01 实机运行展台 -->
+        <!-- 作品 01 实机运行展台 + 侧栏状态机速览 -->
         <figure class="clawd-showcase-media">
-          <div class="showcase-frame lit">
-            <div class="showcase-bar">
-              <div class="showcase-dots"><i></i><i></i><i></i></div>
-              <span class="showcase-title">
-                <span class="pixel-led-sm pixel-led--emerald" aria-hidden="true"></span>
-                <span class="zh">桌面实机运行 · 会话状态切换</span>
-                <span class="en">Runtime Demo · Agent States</span>
-              </span>
+          <div class="clawd-showcase-stage">
+            <div class="showcase-frame lit">
+              <div class="showcase-bar">
+                <div class="showcase-dots"><i></i><i></i><i></i></div>
+                <span class="showcase-title">
+                  <span class="pixel-led-sm pixel-led--emerald" aria-hidden="true"></span>
+                  <span class="zh">桌面实机运行 · 会话状态切换</span>
+                  <span class="en">Runtime Demo · Agent States</span>
+                </span>
+              </div>
+              <div class="showcase-screen">
+                <picture>
+                  <source srcset="./assets/clawd-hero-poster.webp" type="image/webp" media="(prefers-reduced-motion: reduce)">
+                  <img class="clawd-hero-img" src="./assets/clawd-hero.webp" width="1040" height="500" alt="Clawd on Desk 实时桌面运行动效" data-alt-zh="Clawd on Desk 实时桌面运行动效" data-alt-en="Clawd on Desk live desktop companion runtime demo" loading="lazy" decoding="async">
+                </picture>
+              </div>
             </div>
-            <div class="showcase-screen">
-              <picture>
-                <source srcset="./assets/clawd-hero-poster.webp" type="image/webp" media="(prefers-reduced-motion: reduce)">
-                <img class="clawd-hero-img" src="./assets/clawd-hero.webp" width="1040" height="500" alt="Clawd on Desk 实时桌面运行动效" data-alt-zh="Clawd on Desk 实时桌面运行动效" data-alt-en="Clawd on Desk live desktop companion runtime demo" loading="lazy" decoding="async">
-              </picture>
-            </div>
+
+            <aside class="clawd-side-card lit" aria-label="Clawd on Desk 运行时状态与维护速览 / Runtime & maintenance summary">
+              <div class="clawd-side-head">
+                <span class="clawd-side-title"><span class="pixel-led-sm pixel-led--emerald" aria-hidden="true"></span>RUNTIME_SPEC</span>
+                <span class="clawd-side-ver">AGPL-3.0</span>
+              </div>
+
+              <div class="clawd-side-block">
+                <span class="clawd-side-label"><span class="zh">状态机实时流转</span><span class="en">Live State Machine</span></span>
+                <ul class="clawd-state-list">
+                  <li><span class="state-chip state-chip--green">working</span><span class="zh">捕获读写代码与命令执行</span><span class="en">Code edits &amp; shell runs</span></li>
+                  <li><span class="state-chip state-chip--amber">juggling</span><span class="zh">多 Subagent 并发任务感知</span><span class="en">Parallel subagent activity</span></li>
+                  <li><span class="state-chip state-chip--cyan">waiting</span><span class="zh">权限确认与审批气泡提醒</span><span class="en">Permission prompt bubbles</span></li>
+                  <li><span class="state-chip state-chip--slate">sleeping</span><span class="zh">会话空闲自动休眠降耗</span><span class="en">Idle low-overhead sleep</span></li>
+                </ul>
+              </div>
+
+              <div class="clawd-side-block">
+                <span class="clawd-side-label"><span class="zh">代表维护记录</span><span class="en">Key Contributions</span></span>
+                <ul class="clawd-pr-list">
+                  <li><a href="https://github.com/rullerzhou-afk/clawd-on-desk/pull/1043" target="_blank" rel="noopener"><code>#1043</code></a> <span class="zh">抽出 <code>createSubpageHost</code> 治理子页</span><span class="en">Extracted <code>createSubpageHost</code></span></li>
+                  <li><a href="https://github.com/rullerzhou-afk/clawd-on-desk/pull/1227" target="_blank" rel="noopener"><code>#1227</code></a> / <a href="https://github.com/rullerzhou-afk/clawd-on-desk/pull/1391" target="_blank" rel="noopener"><code>#1391</code></a> <span class="zh">Hook 诊断与安装回馈</span><span class="en">Hook diagnostics &amp; UX</span></li>
+                  <li><a href="https://github.com/rullerzhou-afk/clawd-on-desk/releases" target="_blank" rel="noopener"><code>winget</code></a> <span class="zh">Windows 托盘/DPI 与自动发版</span><span class="en">Win tray/DPI &amp; release CI</span></li>
+                </ul>
+              </div>
+
+              <div class="clawd-side-actions">
+                <a class="proof-card-link" href="https://github.com/rullerzhou-afk/clawd-on-desk/pulls?q=is%3Apr+author%3AYOIMIYA66" target="_blank" rel="noopener">
+                  <span class="zh"><span data-stat="clawd-prs">74</span> 个已合并 PR ↗</span>
+                  <span class="en"><span data-stat="clawd-prs">74</span> Merged PRs ↗</span>
+                </a>
+                <a class="proof-card-link" href="https://github.com/rullerzhou-afk/clawd-on-desk" target="_blank" rel="noopener">
+                  <span class="zh">GitHub 仓库 ↗</span>
+                  <span class="en">Repo ↗</span>
+                </a>
+              </div>
+            </aside>
           </div>
           <figcaption class="caption">
             <div class="caption-desc">
-              <span class="zh">Clawd on Desk 实机运行动效：右下角像素桌宠实时感知 Claude Code 等会话的工作、等待与休眠状态</span>
-              <span class="en">Clawd on Desk in action: pixel companion reacting to Claude Code working, waiting, and idle states</span>
+              <span class="zh">Clawd on Desk 实机运行动效：右下角像素桌宠实时感知 Claude Code 等会话的工作、多智能体并发、等待审批与休眠状态</span>
+              <span class="en">Clawd on Desk in action: pixel companion reacting to Claude Code working, juggling, waiting, and idle states</span>
             </div>
           </figcaption>
         </figure>
@@ -510,7 +549,6 @@
             <li><a href="https://github.com/rullerzhou-afk/clawd-on-desk" target="_blank" rel="noopener"><span class="zh">GitHub 仓库</span><span class="en">GitHub Repo</span> ↗</a></li>
             <li><a href="https://github.com/rullerzhou-afk/clawd-on-desk/pulls?q=is%3Apr+author%3AYOIMIYA66" target="_blank" rel="noopener"><span class="zh">我的 <span data-stat="clawd-prs">74</span> 个已合并 PR 记录</span><span class="en">My <span data-stat="clawd-prs">74</span> Merged PRs</span> ↗</a></li>
             <li><a href="https://github.com/rullerzhou-afk/clawd-on-desk/releases" target="_blank" rel="noopener"><span class="zh">版本发布日志</span><span class="en">Releases</span> ↗</a></li>
-            <li><a href="https://ossinsight.io/analyze/rullerzhou-afk/clawd-on-desk" target="_blank" rel="noopener"><span class="zh">OSSInsight 数据分析</span><span class="en">OSSInsight Analytics</span> ↗</a></li>
           </ul>
         </div>
       </article>
@@ -523,8 +561,8 @@
         </p>
         <h3 class="ftitle"><span class="zh">双眼眼底多病种辅助筛查 · 极端天气与交通标识视觉识别</span><span class="en">Bilateral Retinal Screening · Adverse-Weather &amp; Traffic Sign Vision</span></h3>
         <p class="dek">
-          <span class="zh">围绕医学影像辅助筛查与复杂交通天气感知主导完成两项计算机视觉竞赛系统：利用双眼对称先验联合筛查 8 类眼疾（ODIR-5K+ 按患者划分防泄露，Macro-AUC 0.9183，获批软著），以及 RAICOM 初赛 4 类天气分类（Macro-F1 0.9450）与决赛 25 类恶劣天气交通标识识别（ConvNeXt-Small + DINOv3 异构融合达 0.969），分别获国家级竞赛一、二等奖。</span>
-          <span class="en">Led two applied computer-vision competition systems: bilateral retinal screening across 8 eye conditions (patient-level ODIR-5K+ split, Macro-AUC 0.9183, software copyright granted), and RAICOM 4-class weather (0.9450 Macro-F1) plus 25-class adverse-weather traffic sign classification (ConvNeXt-Small + DINOv3 fusion at 0.969), earning National 1st and 2nd prizes respectively.</span>
+          <span class="zh">围绕医学影像辅助筛查与复杂交通天气感知完成两项计算机视觉竞赛系统（分别担任技术负责人与项目负责人）：利用双眼对称先验联合筛查 8 类眼疾（ODIR-5K+ 按患者划分防泄露，Macro-AUC 0.9183，获批软著），以及 RAICOM 初赛 4 类天气分类（两阶段 + sqrt 权重单模 0.9425、三模融合 0.9450）与决赛 25 类恶劣天气交通标识识别（ConvNeXt-Small + DINOv3 异构融合达 0.969），分别获国家级竞赛一、二等奖。</span>
+          <span class="en">Engineered two applied computer-vision competition systems (Technical Lead on retinal screening; Project Lead on RAICOM): bilateral retinal screening across 8 eye conditions (patient-level ODIR-5K+ split, Macro-AUC 0.9183, software copyright granted), and RAICOM 4-class weather (two-stage + sqrt-weighted single model 0.9425; 3-model ensemble 0.9450) plus 25-class adverse-weather traffic sign classification (ConvNeXt-Small + DINOv3 fusion at 0.969), earning National 1st and 2nd prizes respectively.</span>
         </p>
 
         <div class="fgrid showcase-grid showcase-grid--cv">
@@ -577,7 +615,7 @@
 
         <div class="points">
           <div>
-            <h4><small><span class="p-dot cyan" aria-hidden="true"></span><span class="zh">智能医疗视觉</span><span class="en">Medical Vision</span></small><span class="zh">“明眸八疾”双眼眼底辅助诊断</span><span class="en">Mingmou Baji Retinal Screening</span></h4>
+            <h4><small><span class="p-dot cyan" aria-hidden="true"></span><span class="zh">智能医疗视觉</span><span class="en">Medical Vision</span></small><span class="zh">“明眸八疾”双眼眼底辅助诊断（技术负责人）</span><span class="en">Mingmou Baji Retinal Screening (Tech Lead)</span></h4>
             <ul class="point-list zh">
               <li><strong>防水印捷径：</strong>中心裁剪去黑边与相机水印，叠加局部对比度增强。</li>
               <li><strong>双目孪生架构：</strong>权重共享 <code>ResNeXt</code> 主干 + 跨眼特征融合 + <strong>SE 通道注意力</strong>。</li>
@@ -592,12 +630,12 @@
           <div>
             <h4><small><span class="p-dot amber" aria-hidden="true"></span><span class="zh">交通感知视觉</span><span class="en">Traffic &amp; Weather Vision</span></small><span class="zh">极端天气与交通标识（RAICOM 国二）</span><span class="en">Adverse-Weather &amp; Traffic Sign AI (RAICOM)</span></h4>
             <ul class="point-list zh">
-              <li><strong>初赛 4 类天气：</strong>两阶段 <code>ConvNeXt-Tiny-ECA</code>（外部预训练 → 官方收尾）提至 <strong>0.9425</strong>（82s），三模融合达 <strong>0.9450</strong>。</li>
+              <li><strong>初赛 4 类天气：</strong>设计「外部预训练 → 官方分布 + <code>sqrt</code> 权重收尾」两阶段 <code>ConvNeXt-Tiny-ECA</code> 达 <strong>0.9425</strong>（82s），三模融合达 <strong>0.9450</strong>。</li>
               <li><strong>决赛 25 类标识：</strong>面向低分辨率小目标退化，<code>ConvNeXt-Small + DINOv3</code> 按 <code>0.45:0.55</code> 概率融合达 <strong>0.969</strong>。</li>
               <li><strong>异构互补机制：</strong>监督卷积抓取局部边缘纹理，自监督 ViT 强化恶劣光照域鲁棒性。</li>
             </ul>
             <ul class="point-list en">
-              <li><strong>Prelims (4-class weather):</strong> Two-stage <code>ConvNeXt-Tiny-ECA</code> reached <strong>0.9425</strong> (82s); 3-model ensemble hit <strong>0.9450</strong>.</li>
+              <li><strong>Prelims (4-class weather):</strong> Designed two-stage external-pretrain → official <code>sqrt</code>-weighted <code>ConvNeXt-Tiny-ECA</code> (<strong>0.9425</strong>, 82s); 3-model ensemble hit <strong>0.9450</strong>.</li>
               <li><strong>Finals (25-class signs):</strong> <code>ConvNeXt-Small + DINOv3</code> (<code>0.45:0.55</code>) probability fusion reached <strong>0.969</strong> online Macro-F1.</li>
               <li><strong>Heterogeneous gain:</strong> Supervised CNN local edge cues complemented self-supervised ViT weather robustness.</li>
             </ul>

@@ -1159,13 +1159,121 @@ html[data-lang="zh"] .pull {
 .monitor-footer-lines { display: flex; flex-direction: column; gap: 2px; line-height: 1.35; font-family: var(--mono); }
 .monitor-footer-highlight { font-weight: 700; letter-spacing: .04em; color: #34D399; }
 
-/* 作品 01 实机运行展台 */
+/* 作品 01 实机运行展台 + 侧栏状态机速览 */
 .clawd-showcase-media {
   margin: 34px 0 0;
-  max-width: 860px;
+  width: 100%;
   display: flex;
   flex-direction: column;
   gap: 12px;
+}
+.clawd-showcase-stage {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 316px;
+  gap: 22px;
+  align-items: stretch;
+}
+.clawd-side-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 16px 18px;
+  background: var(--card);
+  border: 1px solid var(--ink);
+  box-shadow: var(--px3d), var(--sx, 4px) var(--sy, 8px) 28px -12px var(--shadow);
+  min-width: 0;
+}
+.clawd-side-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 10px;
+  border-bottom: 1px dashed var(--rule-strong);
+  font: 700 12px/1 var(--mono);
+  letter-spacing: .06em;
+  color: var(--ink);
+}
+.clawd-side-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+.clawd-side-ver {
+  font-weight: 600;
+  color: var(--muted);
+}
+.clawd-side-block {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.clawd-side-label {
+  font: 600 11.5px/1.2 var(--mono);
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: var(--brand-deep);
+}
+.clawd-state-list,
+.clawd-pr-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 7px;
+}
+.clawd-state-list li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font: 400 12.5px/1.4 var(--sans);
+  color: var(--soft);
+}
+.state-chip {
+  flex: none;
+  min-width: 64px;
+  text-align: center;
+  padding: 2px 6px;
+  font: 700 11px/1.3 var(--mono);
+  border: 1px solid var(--ink);
+  color: var(--ink);
+  background: var(--paper-bg);
+}
+.state-chip--green { background: #DCFCE7; border-color: #15803D; color: #166534; }
+.state-chip--amber { background: #FEF3C7; border-color: #B45309; color: #92400E; }
+.state-chip--cyan { background: #E0F2FE; border-color: #0369A1; color: #075985; }
+.state-chip--slate { background: var(--mist); border-color: var(--muted); color: var(--soft); }
+.clawd-pr-list li {
+  font: 400 12.5px/1.48 var(--sans);
+  color: var(--soft);
+}
+.clawd-pr-list a {
+  text-decoration: none;
+}
+.clawd-pr-list code {
+  font-family: var(--mono);
+  font-size: 11.5px;
+  padding: 1px 5px;
+  background: rgba(31, 30, 29, .06);
+  border: 1px solid rgba(31, 30, 29, .16);
+  color: var(--ink);
+}
+.clawd-pr-list a:hover code {
+  background: var(--brand-tint);
+  border-color: var(--brand);
+  color: var(--brand-on-tint);
+}
+.clawd-side-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding-top: 10px;
+  border-top: 1px solid var(--rule);
+}
+.clawd-side-actions .proof-card-link {
+  flex: 1 1 auto;
+  justify-content: center;
+  padding: 7px 10px;
 }
 .showcase-frame.lit {
   border: 1px solid var(--ink);
@@ -1251,7 +1359,7 @@ html[data-lang="zh"] .pull {
 }
 .points div { padding: 18px 24px 4px; border-left: 1px solid var(--rule); }
 .points div:first-child { padding-left: 0; border-left: 0; }
-.points h4 { margin: 0 0 8px; font: 600 17px/1.4 var(--sans); color: var(--ink); }
+.points h4 { margin: 0 0 8px; font: 600 15.5px/1.4 var(--sans); letter-spacing: -.01em; color: var(--ink); }
 .points h4 small {
   display: flex;
   align-items: center;
@@ -1786,7 +1894,8 @@ html[data-lang="zh"] .pull {
   .toc a span { font-size: 15px; }
   .toc-sub { display: none; }
   .fgrid.showcase-grid,
-  .fgrid.showcase-grid--cv { grid-template-columns: minmax(0, 1fr); }
+  .fgrid.showcase-grid--cv,
+  .clawd-showcase-stage { grid-template-columns: minmax(0, 1fr); }
   .points, .wins { grid-template-columns: minmax(0, 1fr); }
   .work-note-grid { grid-template-columns: minmax(0, 1fr); gap: 10px; }
   .points div, .wins div { padding: 18px 0; border-left: 0; border-top: 1px solid var(--rule); }
@@ -1918,7 +2027,7 @@ html[data-lang="zh"] .pull {
   body { background: #FFFFFF !important; color: #1F1E1D !important; font-size: 13px !important; }
   .page, .mast { max-width: 100% !important; padding-inline: 0 !important; margin: 0 !important; }
   .mast::after { left: 0; right: 0; }
-  .lit, .box, .skill-card, .frame, .showcase-frame, .contact-card, .top-honor-card {
+  .lit, .box, .skill-card, .frame, .showcase-frame, .clawd-side-card, .contact-card, .top-honor-card {
     box-shadow: none !important;
     border: 1px solid rgba(0, 0, 0, .15) !important;
     background: #FFFFFF !important;
