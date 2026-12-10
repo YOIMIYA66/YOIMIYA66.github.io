@@ -255,6 +255,35 @@ async function main() {
     await page.evaluate(() => window.scrollTo(0, 0));
     await page.click('#lang-en');
     await page.waitForTimeout(200);
+    await page.mouse.move(0, 0);
+    const enAlignCheck = await page.evaluate(() => {
+      const pills = Array.from(document.querySelectorAll('.hero-focus-tags .focus-pill')).map((el) => Math.round(el.getBoundingClientRect().top));
+      const go = document.querySelector('.links a.go').getBoundingClientRect();
+      const pdf = document.querySelector('.links .print-btn').getBoundingClientRect();
+      const email = document.querySelector('.links .email-pill').getBoundingClientRect();
+      const w3Bar = document.querySelector('#kaggle-project .proof-bar').getBoundingClientRect();
+      return {
+        pillsTops: pills,
+        goTop: Math.round(go.top), goBottom: Math.round(go.bottom),
+        pdfTop: Math.round(pdf.top), pdfBottom: Math.round(pdf.bottom),
+        emailTop: Math.round(email.top), emailBottom: Math.round(email.bottom),
+        w3ProofBarHeight: Math.round(w3Bar.height)
+      };
+    });
+    assert(
+      enAlignCheck.pillsTops.every((t) => Math.abs(t - enAlignCheck.pillsTops[0]) <= 1),
+      `Desktop 1200px EN focus pills should stay on one row: ${JSON.stringify(enAlignCheck)}`
+    );
+    assert(
+      Math.abs(enAlignCheck.goTop - enAlignCheck.pdfTop) <= 1 &&
+      Math.abs(enAlignCheck.goTop - enAlignCheck.emailTop) <= 1 &&
+      Math.abs(enAlignCheck.goBottom - enAlignCheck.emailBottom) <= 1,
+      `Desktop 1200px EN Hero CTA buttons & email pill should align on one equal-height row: ${JSON.stringify(enAlignCheck)}`
+    );
+    assert(
+      enAlignCheck.w3ProofBarHeight <= 54,
+      `Desktop 1200px EN Work 03 proof-bar should stay single-row (<=54px): ${JSON.stringify(enAlignCheck)}`
+    );
     const enCheck = await page.evaluate(() => {
       const leaks = [];
       const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
