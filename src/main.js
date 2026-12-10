@@ -3,6 +3,7 @@
 
 import '@fontsource-variable/newsreader/opsz.css';
 import '@fontsource-variable/newsreader/opsz-italic.css';
+import '@fontsource-variable/plus-jakarta-sans/wght.css';
 import '@fontsource-variable/geist-mono/wght.css';
 
 (function () {
@@ -31,6 +32,36 @@ import '@fontsource-variable/geist-mono/wght.css';
     document.querySelectorAll('[data-href-zh][data-href-en]').forEach((el) => {
       el.setAttribute('href', l === 'en' ? el.dataset.hrefEn : el.dataset.hrefZh);
     });
+
+    document.querySelectorAll('[data-alt-zh][data-alt-en]').forEach((el) => {
+      el.setAttribute('alt', l === 'en' ? el.dataset.altEn : el.dataset.altZh);
+    });
+
+    document.querySelectorAll('[data-srcset-zh][data-srcset-en]').forEach((el) => {
+      el.setAttribute('srcset', l === 'en' ? el.dataset.srcsetEn : el.dataset.srcsetZh);
+    });
+
+    document.querySelectorAll('[data-src-zh][data-src-en]').forEach((el) => {
+      el.setAttribute('src', l === 'en' ? el.dataset.srcEn : el.dataset.srcZh);
+    });
+
+    const statusEl = document.getElementById('live-status');
+    if (statusEl) statusEl.textContent = '';
+  }
+
+  const liveStatus = document.getElementById('live-status');
+  let liveClearTimer = null;
+  function announce(zhText, enText) {
+    if (!liveStatus) return;
+    const isEn = root.getAttribute('data-lang') === 'en';
+    liveStatus.textContent = '';
+    clearTimeout(liveClearTimer);
+    requestAnimationFrame(() => {
+      liveStatus.textContent = isEn ? enText : zhText;
+      liveClearTimer = setTimeout(() => {
+        liveStatus.textContent = '';
+      }, 4000);
+    });
   }
 
   document.querySelectorAll('[data-set-lang]').forEach((b) => {
@@ -56,6 +87,7 @@ import '@fontsource-variable/geist-mono/wght.css';
       function done() {
         btn.classList.add('copied');
         note.innerHTML = '<span class="zh">复制成功</span><span class="en">Copied!</span>';
+        announce(`已复制：${text}`, `Copied: ${text}`);
         clearTimeout(resetTimer);
         resetTimer = setTimeout(() => {
           btn.classList.remove('copied');
@@ -193,6 +225,7 @@ import '@fontsource-variable/geist-mono/wght.css';
       msgIndex++;
       if (tooltipZh) tooltipZh.textContent = item.zh;
       if (tooltipEn) tooltipEn.textContent = item.en;
+      announce(item.zh, item.en);
 
       egg.classList.add('show-tooltip');
       clearTimeout(tooltipTimer);
@@ -246,41 +279,57 @@ import '@fontsource-variable/geist-mono/wght.css';
     });
   }
 
-  /* ---------- 8. 顶部栏目导航高亮跟踪（含页底联系栏兜底） ---------- */
+  /* ---------- 8. 顶部栏目导航高亮跟踪（基于真实滚动位置 + aria-current + 页底兜底） ---------- */
   const navLinks = Array.from(document.querySelectorAll('.nav a[href^="#"]'));
   const sections = navLinks.map((a) => document.querySelector(a.getAttribute('href'))).filter(Boolean);
 
   function setActiveNav(id) {
     navLinks.forEach((a) => {
-      a.classList.toggle('active', a.getAttribute('href') === id);
+      const isActive = a.getAttribute('href') === id;
+      a.classList.toggle('active', isActive);
+      if (isActive) {
+        a.setAttribute('aria-current', 'location');
+      } else {
+        a.removeAttribute('aria-current');
+      }
     });
   }
 
   if (navLinks.length && sections.length) {
-    if ('IntersectionObserver' in window) {
-      const navObserver = new IntersectionObserver((entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            setActiveNav('#' + entry.target.id);
-          }
-        });
-      }, { rootMargin: '-18% 0px -65% 0px' });
-      sections.forEach((sec) => navObserver.observe(sec));
+    let spyQueued = false;
+    function updateActiveNav() {
+      spyQueued = false;
+      const nearBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 40;
+      if (nearBottom) {
+        setActiveNav('#' + sections[sections.length - 1].id);
+        return;
+      }
+      if (window.scrollY < 160) {
+        setActiveNav('');
+        return;
+      }
+      const mast = document.querySelector('.mast');
+      const headerH = mast ? mast.getBoundingClientRect().height : 76;
+      const threshold = Math.max(headerH + 80, window.innerHeight * 0.25);
+      let currentId = '';
+      for (let i = 0; i < sections.length; i++) {
+        if (sections[i].getBoundingClientRect().top <= threshold) {
+          currentId = '#' + sections[i].id;
+        }
+      }
+      setActiveNav(currentId);
     }
 
-    let spyQueued = false;
+    updateActiveNav();
     window.addEventListener('scroll', () => {
       if (spyQueued) return;
       spyQueued = true;
-      requestAnimationFrame(() => {
-        spyQueued = false;
-        const nearBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 40;
-        if (nearBottom) {
-          setActiveNav('#' + sections[sections.length - 1].id);
-        } else if (window.scrollY < 160) {
-          setActiveNav('');
-        }
-      });
+      requestAnimationFrame(updateActiveNav);
+    }, { passive: true });
+    window.addEventListener('resize', () => {
+      if (spyQueued) return;
+      spyQueued = true;
+      requestAnimationFrame(updateActiveNav);
     }, { passive: true });
   }
 
