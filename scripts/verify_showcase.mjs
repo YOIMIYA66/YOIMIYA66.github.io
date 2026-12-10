@@ -59,10 +59,12 @@ async function main() {
     const restoredCopyText = (await copyBtn.$eval('.note .zh', (el) => el.textContent.trim()));
     assert.strictEqual(restoredCopyText, '复制', `Copy button label should restore after rapid double-click, got "${restoredCopyText}"`);
 
-    const altMailBtn = await page.$('#copy-mail-alt');
-    assert(altMailBtn, '#copy-mail-alt should exist');
-    const altCopyVal = await altMailBtn.getAttribute('data-copy');
-    assert.strictEqual(altCopyVal, 'lvbingrong0129@gmail.com', `Unexpected backup email data-copy: ${altCopyVal}`);
+    for (const id of ['#copy-mail-cover-alt', '#copy-mail-alt']) {
+      const btn = await page.$(id);
+      assert(btn, `${id} should exist`);
+      const val = await btn.getAttribute('data-copy');
+      assert.strictEqual(val, 'lvbingrong0129@gmail.com', `Unexpected backup email data-copy on ${id}: ${val}`);
+    }
 
     // 3. Verify previously undefined CSS vars now resolve cleanly
     const xerjBg = await page.$eval('.xerj-commit-box', (el) => getComputedStyle(el).backgroundColor);
