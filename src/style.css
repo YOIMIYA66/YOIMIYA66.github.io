@@ -501,8 +501,8 @@ img, video, picture { max-width: 100%; }
 .copy-btn-hero {
   display: inline-flex;
   align-items: center;
-  gap: 10px;
-  padding: 11px 16px;
+  gap: 8px;
+  padding: 10px 14px;
   text-decoration: none;
   color: var(--ink);
   background: var(--card);
@@ -510,8 +510,19 @@ img, video, picture { max-width: 100%; }
   box-shadow: var(--px3d);
   font: 600 13px/1 var(--mono);
   cursor: pointer;
+  max-width: 100%;
   transition: transform .12s steps(2), box-shadow .12s steps(2), background .12s;
 }
+.copy-btn-hero--alt {
+  background: var(--paper-bg);
+}
+.copy-btn-hero .mail-tag {
+  font: 600 11px/1 var(--mono);
+  letter-spacing: .04em;
+  color: var(--muted);
+  white-space: nowrap;
+}
+.copy-btn-hero .addr { overflow-wrap: anywhere; }
 .copy-btn-hero:hover {
   transform: translate(-2px, -2px);
   box-shadow: var(--px3d-lg);
