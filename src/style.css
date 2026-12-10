@@ -1399,7 +1399,8 @@ html[data-lang="zh"] .pull {
   font-weight: 600;
 }
 .points code,
-.xerj-footnote code {
+.xerj-footnote code,
+.work-note code {
   font-family: var(--mono);
   font-size: .88em;
   padding: 1px 5px;

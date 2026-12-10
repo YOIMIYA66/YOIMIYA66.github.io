@@ -449,7 +449,7 @@ ${buildBaseCss()}
         <span class="item-date">2026</span>
       </div>
       <ul class="bullets">
-        <li>初赛 4 类天气设计「外部预训练→官方分布 + sqrt 权重」两阶段单模达 <span class="metric">0.9425</span>（82s），三模融合达 <span class="metric">0.9450</span>；决赛 25 类交通标识以 ConvNeXt-Small + DINOv3（0.45:0.55）概率融合达 <span class="metric">0.969</span>，修复 778 组 aHash 泄露与 BGR/RGB 偏移。</li>
+        <li>初赛自建外部天气数据清洗管线，「清洗外源预训练→官方 + sqrt 权重」两阶段单模 <span class="metric">0.9425</span>（82s）、三模 <span class="metric">0.9450</span>；决赛 5 折 ConvNeXt-Small + 单折 DINOv3（0.45:0.55）达 <span class="metric">0.969</span>，修复 778 组 aHash 泄露与 BGR/RGB 偏移。</li>
       </ul>
     </div>
 
@@ -463,7 +463,7 @@ ${buildBaseCss()}
         <span class="item-date">2023 – 2026</span>
       </div>
       <ul class="bullets">
-        <li><span class="kw">Kaggle 铜牌 ×2：</span>NVIDIA Nemotron 推理赛（<span class="metric">Rank 256 / 4,185，前 6.1%</span>，推理搜索与思维链剪枝）；Deep Past 阿卡德语翻译（<span class="metric">Rank 141 / 2,674，前 5.3%</span>，低资源 PEFT/LoRA 微调）。</li>
+        <li><span class="kw">Kaggle 铜牌 ×2：</span>Deep Past 阿卡德语（<span class="metric">141/2,674，前 5.3%</span>；双 ByT5 几何 MBR、7 项后处理与数据瓶颈复盘）；Nemotron 推理（<span class="metric">256/4,185，前 6.1%</span>；30B MoE r≤32 LoRA/CoT 评测）。</li>
         <li><span class="kw">推荐算法竞赛：</span>TAAC × KDD Cup 2026 推荐赛道排名 160 / 1,873（前 8.5%）。</li>
         <li><span class="kw">飞桨工具链共建与社区：</span>担任中北大学百度飞桨领航团团长，组织校内视觉与大模型实战分享；核心参与百度 AI Studio 无代码微调 Skill <a class="ref" href="https://github.com/liuyunlin/cli-trainer"><code>cli-trainer</code></a> 开发（<span class="metric">13 次提交</span>），完善任务调度规范、数据校验、日志流式导出与凭据脱敏。</li>
       </ul>
@@ -475,7 +475,7 @@ ${buildBaseCss()}
     <div class="skills-table">
       <div class="skill-row"><span class="skill-cat">大模型评测安全</span><span>Red Teaming 越狱红队、攻防模板构建、Prompt 分类与清洗、双语评测集设计、Embedding 多样性评估。</span></div>
       <div class="skill-row"><span class="skill-cat">AI Agent 与系统</span><span>Electron / Node.js、JavaScript、多 Agent Hook、状态机解耦、GitHub Actions CI/CD、winget 发版。</span></div>
-      <div class="skill-row"><span class="skill-cat">深度学习与工具</span><span>Python、PyTorch、OpenCV、Hugging Face、PEFT/LoRA、ConvNeXt/MaxVit/DINOv3、Docker、Git。</span></div>
+      <div class="skill-row"><span class="skill-cat">深度学习与工具</span><span>Python、PyTorch、OpenCV、Hugging Face、LoRA/MBR、ConvNeXt/MaxVit/DINOv3、Docker、Git。</span></div>
     </div>
   </section>
 
@@ -708,7 +708,7 @@ ${buildBaseCss()}
         <span class="item-date">2026</span>
       </div>
       <ul class="bullets">
-        <li>Prelims (4-class weather): designed two-stage external-pretrain → official sqrt-weighted single model (<span class="metric">0.9425</span>, 82s) &amp; 3-model ensemble (<span class="metric">0.9450</span>). Finals (25-class signs): ConvNeXt-Small + DINOv3 (0.45:0.55) reached <span class="metric">0.969</span>; fixed 778 aHash leaks &amp; BGR/RGB skew.</li>
+        <li>Prelims (4-class weather): cleaned external data for 2-stage pretrain → official sqrt-weighted model (<span class="metric">0.9425</span>, 82s) &amp; 3-model ensemble (<span class="metric">0.9450</span>). Finals (25-class signs): 5-fold ConvNeXt-Small + 1-fold DINOv3 (0.45:0.55) hit <span class="metric">0.969</span>; fixed 778 aHash leaks &amp; BGR/RGB skew.</li>
       </ul>
     </div>
 
@@ -722,7 +722,7 @@ ${buildBaseCss()}
         <span class="item-date">2023 – 2026</span>
       </div>
       <ul class="bullets">
-        <li><span class="kw">2× Kaggle Bronze Medals: </span>NVIDIA Nemotron Reasoning (<span class="metric">Rank 256 / 4,185, Top 6.1%</span>; test-time search &amp; CoT pruning); Deep Past Akkadian Translation (<span class="metric">Rank 141 / 2,674, Top 5.3%</span>; low-resource PEFT/LoRA fine-tuning).</li>
+        <li><span class="kw">2× Kaggle Bronze: </span>Deep Past Akkadian (<span class="metric">141/2,674, Top 5.3%</span>; dual-ByT5 geometric MBR, T4 9h tuning, 7 domain fixes &amp; data-bottleneck review); NVIDIA Nemotron (<span class="metric">256/4,185, Top 6.1%</span>; 30B Hybrid-MoE r≤32 LoRA/CoT eval).</li>
         <li><span class="kw">RecSys Competition: </span>TAAC × KDD Cup 2026 Recommendation Track — <span class="metric">Rank 160 / 1,873 (Top 8.5%)</span>.</li>
         <li><span class="kw">PaddlePaddle Tooling &amp; Community: </span>Led Baidu PaddlePaddle Pilot Group at NUC, hosting CV &amp; LLM workshops; core contributor (<span class="metric">13&nbsp;commits</span>) to AI Studio fine-tuning Skill <a class="ref" href="https://github.com/liuyunlin/cli-trainer"><code>cli-trainer</code></a> (job scheduling, data validation, log streaming, credential sanitization).</li>
       </ul>
@@ -734,7 +734,7 @@ ${buildBaseCss()}
     <div class="skills-table">
       <div class="skill-row"><span class="skill-cat">LLM Eval &amp; Safety</span><span>Red-Teaming &amp; Jailbreak Templates, Prompt Taxonomy &amp; Cleaning, Bilingual Eval Design, Embedding Diversity.</span></div>
       <div class="skill-row"><span class="skill-cat">AI Agents &amp; Systems</span><span>Electron / Node.js, JavaScript, Multi-Agent Async Hooks, State-Machine Decoupling, GitHub Actions CI/CD, winget.</span></div>
-      <div class="skill-row"><span class="skill-cat">Deep Learning &amp; Tools</span><span>Python, PyTorch, OpenCV, Hugging Face, PEFT / LoRA, ConvNeXt / MaxVit / DINOv3, Leak-Free CV, Docker, Git.</span></div>
+      <div class="skill-row"><span class="skill-cat">Deep Learning &amp; Tools</span><span>Python, PyTorch, OpenCV, Hugging Face, LoRA / MBR, ConvNeXt / MaxVit / DINOv3, Leak-Free CV, Docker, Git.</span></div>
     </div>
   </section>
 

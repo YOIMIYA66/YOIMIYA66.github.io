@@ -469,7 +469,7 @@ def create_work02_eye_showcase(lang="zh"):
     draw_centered_text(draw, w1_pill, "0.45", f["mono_sm"], CYAN_HI)
     draw.text(
         (s(48), s(532)),
-        "Supervised CNN · Local Edges" if lang == "en" else "监督现代卷积 · 局部纹理与数字边缘",
+        "5-Fold Supervised CNN · Local Edges" if lang == "en" else "5 折监督卷积 · 局部纹理与数字边缘",
         fill=INK_DIM,
         font=f["micro"],
     )
@@ -482,7 +482,7 @@ def create_work02_eye_showcase(lang="zh"):
     draw_centered_text(draw, w2_pill, "0.55", f["mono_sm"], AMBER_HI)
     draw.text(
         (s(48), s(602)),
-        "Self-Supervised · Weather Robust" if lang == "en" else "自监督视觉基座 · 恶劣光照域鲁棒",
+        "1-Fold Self-Sup ViT · Weather Robust" if lang == "en" else "单折自监督基座 · 恶劣光照域鲁棒",
         fill=INK_DIM,
         font=f["micro"],
     )
@@ -513,13 +513,13 @@ def create_work02_eye_showcase(lang="zh"):
     # Right: 3 Compact Verified Proof Strips (x=604..1064)
     strips = (
         [
-            ("PRELIMS", CYAN_BG, CYAN_BD, CYAN_HI, "4-Class Weather: 2-Stage 0.9425 (82s) · 3-Model 0.9450"),
+            ("PRELIMS", CYAN_BG, CYAN_BD, CYAN_HI, "Cleaned External 2-Stage: 0.9425 (82s) · 3-Model 0.9450"),
             ("CV LEAK", EMERALD_BG, EMERALD_BD, EMERALD_HI, "778 aHash near-duplicate leaks caught → Grouped 5-Fold CV"),
             ("PARITY", AMBER_BG, AMBER_BD, AMBER_HI, "OpenCV BGR/RGB & weight skew fixed: 0.7735 → 0.93+"),
         ]
         if lang == "en"
         else [
-            ("PRELIMS", CYAN_BG, CYAN_BD, CYAN_HI, "初赛 4 类天气：两阶段 0.9425 (82s) · 三模融合 0.9450"),
+            ("PRELIMS", CYAN_BG, CYAN_BD, CYAN_HI, "初赛 4 类：清洗外源两阶段 0.9425 (82s) · 三模融合 0.9450"),
             ("CV LEAK", EMERALD_BG, EMERALD_BD, EMERALD_HI, "aHash 排查 778 组近重复跨折泄露 → 重建严格分组 5 折"),
             ("PARITY", AMBER_BG, AMBER_BD, AMBER_HI, "修复 OpenCV BGR/RGB 偏移与权重错配：0.7735 → 0.93+"),
         ]

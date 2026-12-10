@@ -86,13 +86,13 @@ def create_work03(lang='zh'):
     b_h = 126
     col_w = (card_w - 24) // 3
     if lang == 'en':
-        desc1 = "Low-resource Akkadian augmentation & PEFT"
-        desc2 = "Test-Time Search (TTS) & CoT pruning"
+        desc1 = "Dual-ByT5 geometric MBR & 7 domain fixes"
+        desc2 = "30B Hybrid-MoE LoRA (r<=32) & CoT eval"
         desc3 = "Multi-task representation & large-scale recall"
         desc_font = f['title']
     else:
-        desc1 = "阿卡德古语稀缺语料增强与 PEFT 微调"
-        desc2 = "测试时推理搜索 (TTS) 与思维链剪枝"
+        desc1 = "双 ByT5 几何均值 MBR 与 7 项后处理"
+        desc2 = "30B 混合 MoE LoRA (r≤32) 推理评测"
         desc3 = "腾讯推荐多任务表征与大规模召回"
         desc_font = f['zh_body']
     
