@@ -34,7 +34,15 @@ async function main() {
     });
     page.on('pageerror', (err) => errors.push(err.message));
 
+    const externalFontRequests = [];
+    page.on('request', (req) => {
+      if (req.url().includes('fonts.googleapis.com') || req.url().includes('fonts.gstatic.com')) {
+        externalFontRequests.push(req.url());
+      }
+    });
+
     await page.goto('http://localhost:4173/', { waitUntil: 'networkidle' });
+    assert.strictEqual(externalFontRequests.length, 0, `Should self-host fonts without Google Fonts requests: ${externalFontRequests.join(', ')}`);
 
     // Force ZH first for deterministic screenshots
     await page.click('#lang-zh');
@@ -65,6 +73,27 @@ async function main() {
       const val = await btn.getAttribute('data-copy');
       assert.strictEqual(val, 'lvbingrong0129@gmail.com', `Unexpected backup email data-copy on ${id}: ${val}`);
     }
+
+    // 2b. Verify mailto links, honors table row count, and live stats hydration
+    const mailtoCount = await page.$$eval('a[href="mailto:lyubingrong@foxmail.com"]', (els) => els.length);
+    const altMailtoCount = await page.$$eval('a[href="mailto:lvbingrong0129@gmail.com"]', (els) => els.length);
+    assert.strictEqual(mailtoCount, 2, `Expected 2 primary mailto links (hero + contact), got ${mailtoCount}`);
+    assert.strictEqual(altMailtoCount, 2, `Expected 2 backup mailto links (hero + contact), got ${altMailtoCount}`);
+
+    const honorsRows = await page.$$eval('.honors-table tbody tr', (rows) => rows.length);
+    assert.strictEqual(honorsRows, 8, `Expected 8 pure awards in honors table, got ${honorsRows}`);
+
+    const statsCheck = await page.evaluate(() => ({
+      stars: document.querySelector('[data-stat="clawd-stars-exact"]')?.textContent.trim(),
+      prs: document.querySelector('[data-stat="clawd-prs"]')?.textContent.trim(),
+      releases: document.querySelector('[data-stat="clawd-releases"]')?.textContent.trim(),
+      downloadsZh: document.querySelector('[data-stat="clawd-downloads-zh"]')?.textContent.trim(),
+      xerj: document.querySelector('[data-stat="xerj-stars-short"]')?.textContent.trim()
+    }));
+    assert(/^\d,\d{3,}$/.test(statsCheck.stars || ''), `Unexpected stars stat: ${JSON.stringify(statsCheck)}`);
+    assert(Number(statsCheck.prs) >= 74, `Unexpected merged PRs stat: ${JSON.stringify(statsCheck)}`);
+    assert(Number(statsCheck.releases) >= 44, `Unexpected releases stat: ${JSON.stringify(statsCheck)}`);
+    assert(/万\+$/.test(statsCheck.downloadsZh || ''), `Unexpected downloads stat: ${JSON.stringify(statsCheck)}`);
 
     // 3. Verify previously undefined CSS vars now resolve cleanly
     const xerjBg = await page.$eval('.xerj-commit-box', (el) => getComputedStyle(el).backgroundColor);
