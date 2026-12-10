@@ -381,7 +381,7 @@ async function generateResume() {
         <div class="item-left">
           <span class="item-title">中北大学</span>
           <span class="item-role">软件工程 · 全日制工学学士</span>
-          <span class="badge badge--slate">GPA 3.1/5.0（专业前 15%）</span>
+          <span class="badge badge--slate">GPA 3.3/5.0（专业前 10%）</span>
           <span class="badge badge--slate">校级三等奖学金</span>
         </div>
         <span class="item-date">2022.09 – 2026.06</span>
