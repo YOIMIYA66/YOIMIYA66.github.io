@@ -67,18 +67,33 @@ async function main() {
     const restoredCopyText = (await copyBtn.$eval('.note .zh', (el) => el.textContent.trim()));
     assert.strictEqual(restoredCopyText, '复制', `Copy button label should restore after rapid double-click, got "${restoredCopyText}"`);
 
-    for (const id of ['#copy-mail-cover-alt', '#copy-mail-alt']) {
-      const btn = await page.$(id);
-      assert(btn, `${id} should exist`);
-      const val = await btn.getAttribute('data-copy');
-      assert.strictEqual(val, 'lvbingrong0129@gmail.com', `Unexpected backup email data-copy on ${id}: ${val}`);
-    }
+    const altBtn = await page.$('#copy-mail-alt');
+    assert(altBtn, '#copy-mail-alt should exist in #contact');
+    const altVal = await altBtn.getAttribute('data-copy');
+    assert.strictEqual(altVal, 'lvbingrong0129@gmail.com', `Unexpected backup email data-copy on #copy-mail-alt: ${altVal}`);
+    assert.strictEqual(await page.$('#copy-mail-cover-alt'), null, 'Hero should only display primary email');
 
-    // 2b. Verify mailto links, honors table row count, and live stats hydration
+    // 2b. Verify mailto links, honors table row count, credibility guardrails, and live stats hydration
     const mailtoCount = await page.$$eval('a[href="mailto:lyubingrong@foxmail.com"]', (els) => els.length);
     const altMailtoCount = await page.$$eval('a[href="mailto:lvbingrong0129@gmail.com"]', (els) => els.length);
     assert.strictEqual(mailtoCount, 2, `Expected 2 primary mailto links (hero + contact), got ${mailtoCount}`);
-    assert.strictEqual(altMailtoCount, 2, `Expected 2 backup mailto links (hero + contact), got ${altMailtoCount}`);
+    assert.strictEqual(altMailtoCount, 1, `Expected 1 backup mailto link (contact only), got ${altMailtoCount}`);
+
+    const credibilityCheck = await page.evaluate(() => {
+      const fullText = document.body.textContent + ' ' + Array.from(document.querySelectorAll('meta[content]')).map((m) => m.content).join(' ');
+      return {
+        hasXerjStars: /26\.7K|2\.67\s*万/i.test(fullText),
+        hasOldCommitScale: /477\s*行|\+477\s*L/.test(fullText),
+        hasIntlBronze: /国际铜牌|Int'l Bronze/.test(fullText),
+        hasXerjCard: Boolean(document.querySelector('.xerj-showcase-card')),
+        hasXerjFootnote: Boolean(document.querySelector('.xerj-footnote'))
+      };
+    });
+    assert.strictEqual(credibilityCheck.hasXerjStars, false, 'Site should not advertise XERJ star count');
+    assert.strictEqual(credibilityCheck.hasOldCommitScale, false, 'Site should use verified commit a86f96e scale (8 files, +535/-56)');
+    assert.strictEqual(credibilityCheck.hasIntlBronze, false, 'Site should use "Kaggle 铜牌 / Kaggle Bronze" without "国际 / Int\'l"');
+    assert.strictEqual(credibilityCheck.hasXerjCard, false, 'Oversized XERJ card should be removed');
+    assert.strictEqual(credibilityCheck.hasXerjFootnote, true, 'Compact XERJ footnote should exist in Work 01');
 
     const honorsRows = await page.$$eval('.honors-table tbody tr', (rows) => rows.length);
     assert.strictEqual(honorsRows, 8, `Expected 8 pure awards in honors table, got ${honorsRows}`);
@@ -127,17 +142,16 @@ async function main() {
       stars: document.querySelector('[data-stat="clawd-stars-exact"]')?.textContent.trim(),
       prs: document.querySelector('[data-stat="clawd-prs"]')?.textContent.trim(),
       releases: document.querySelector('[data-stat="clawd-releases"]')?.textContent.trim(),
-      downloadsZh: document.querySelector('[data-stat="clawd-downloads-zh"]')?.textContent.trim(),
-      xerj: document.querySelector('[data-stat="xerj-stars-short"]')?.textContent.trim()
+      downloadsZh: document.querySelector('[data-stat="clawd-downloads-zh"]')?.textContent.trim()
     }));
     assert(/^\d,\d{3,}$/.test(statsCheck.stars || ''), `Unexpected stars stat: ${JSON.stringify(statsCheck)}`);
     assert(Number(statsCheck.prs) >= 74, `Unexpected merged PRs stat: ${JSON.stringify(statsCheck)}`);
     assert(Number(statsCheck.releases) >= 44, `Unexpected releases stat: ${JSON.stringify(statsCheck)}`);
     assert(/万\+$/.test(statsCheck.downloadsZh || ''), `Unexpected downloads stat: ${JSON.stringify(statsCheck)}`);
 
-    // 3. Verify previously undefined CSS vars now resolve cleanly
-    const xerjBg = await page.$eval('.xerj-commit-box', (el) => getComputedStyle(el).backgroundColor);
-    assert.notStrictEqual(xerjBg, 'rgba(0, 0, 0, 0)', '.xerj-commit-box should have a non-transparent background');
+    // 3. Verify XERJ compact footnote resolves cleanly
+    const xerjNoteBg = await page.$eval('.xerj-footnote', (el) => getComputedStyle(el).backgroundColor);
+    assert.notStrictEqual(xerjNoteBg, 'rgba(0, 0, 0, 0)', '.xerj-footnote should have a non-transparent background');
 
     // 4. Desktop section screenshots
     const sections = [
@@ -155,13 +169,13 @@ async function main() {
       if (el) await el.screenshot({ path: path.join(ARTIFACT_DIR, file) });
     }
 
-    // 5. Verify Back-to-Top does not overlap XERJ card text or honors table dates at 1200px
+    // 5. Verify Back-to-Top does not overlap main content column at 1200px
     await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
     await page.waitForTimeout(300);
     const overlapCheck = await page.evaluate(() => {
       const backTop = document.getElementById('back-top');
       const bt = backTop.getBoundingClientRect();
-      const card = document.querySelector('.xerj-showcase-card');
+      const card = document.querySelector('.contact-card');
       const cardRect = card ? card.getBoundingClientRect() : null;
       const contactActive = document.querySelector('.nav a[href="#contact"]')?.classList.contains('active');
       return {
@@ -316,25 +330,55 @@ async function main() {
     const hero1024 = await page.$('.cover');
     if (hero1024) await hero1024.screenshot({ path: path.join(ARTIFACT_DIR, 'desktop_1024_hero.png') });
 
-    // 8. Mobile viewport check (390x844)
+    // 8. Mobile viewport check (390x844) in both ZH and EN
     await page.setViewportSize({ width: 390, height: 844 });
     await page.evaluate(() => window.scrollTo(0, 0));
-    await page.waitForTimeout(400);
+    await page.waitForTimeout(350);
 
     const mobileMetrics = await page.evaluate(() => {
       const mast = document.querySelector('.mast').getBoundingClientRect();
+      const nav = document.querySelector('.nav');
+      const navRect = nav.getBoundingClientRect();
+      const lastNavLink = nav.querySelector('a:last-child').getBoundingClientRect();
       const cta = document.querySelector('.print-btn').getBoundingClientRect();
       return {
         scrollWidth: document.documentElement.scrollWidth,
         innerWidth: window.innerWidth,
         bodyScrollWidth: document.body.scrollWidth,
         headerHeight: Math.round(mast.height),
+        navOverflowPx: Math.round(nav.scrollWidth - nav.clientWidth),
+        lastNavRight: Math.round(lastNavLink.right),
+        navRight: Math.round(navRect.right),
         ctaBottom: Math.round(cta.bottom)
       };
     });
     assert.strictEqual(mobileMetrics.scrollWidth, mobileMetrics.innerWidth, `Mobile horizontal overflow detected: ${JSON.stringify(mobileMetrics)}`);
     assert(mobileMetrics.headerHeight <= 140, `Mobile header should stay compact (<=140px), got ${mobileMetrics.headerHeight}px`);
+    assert(mobileMetrics.navOverflowPx <= 1, `Mobile ZH nav should not overflow horizontally: ${JSON.stringify(mobileMetrics)}`);
+    assert(mobileMetrics.ctaBottom <= 780, `Mobile ZH Hero CTA should sit comfortably above fold (<=780px), got ${mobileMetrics.ctaBottom}px`);
     await page.screenshot({ path: path.join(ARTIFACT_DIR, 'mobile_viewport_top.png') });
+
+    await page.click('#lang-en');
+    await page.waitForTimeout(200);
+    const mobileEnMetrics = await page.evaluate(() => {
+      const nav = document.querySelector('.nav');
+      const lastNavLink = nav.querySelector('a:last-child').getBoundingClientRect();
+      const cta = document.querySelector('.print-btn').getBoundingClientRect();
+      return {
+        scrollWidth: document.documentElement.scrollWidth,
+        innerWidth: window.innerWidth,
+        navOverflowPx: Math.round(nav.scrollWidth - nav.clientWidth),
+        lastNavRight: Math.round(lastNavLink.right),
+        ctaBottom: Math.round(cta.bottom)
+      };
+    });
+    assert.strictEqual(mobileEnMetrics.scrollWidth, mobileEnMetrics.innerWidth, `Mobile EN horizontal overflow detected: ${JSON.stringify(mobileEnMetrics)}`);
+    assert(mobileEnMetrics.navOverflowPx <= 1, `Mobile EN nav ("Contact") should not clip or overflow: ${JSON.stringify(mobileEnMetrics)}`);
+    assert(mobileEnMetrics.lastNavRight <= 390, `Mobile EN last nav link should sit inside 390px viewport: ${JSON.stringify(mobileEnMetrics)}`);
+    assert(mobileEnMetrics.ctaBottom <= 800, `Mobile EN Hero CTA should sit above fold (<=800px), got ${mobileEnMetrics.ctaBottom}px`);
+    await page.screenshot({ path: path.join(ARTIFACT_DIR, 'mobile_viewport_top_en.png') });
+    await page.click('#lang-zh');
+    await page.waitForTimeout(150);
 
     for (const [sel, file] of [
       ['.cover', 'mobile_hero.png'],

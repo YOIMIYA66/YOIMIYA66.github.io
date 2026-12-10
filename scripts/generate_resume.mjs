@@ -339,7 +339,7 @@ function buildBaseCss() {
 }
 
 function buildZhHtml(view) {
-  const { clawdStars, clawdPrs, clawdReleases, clawdDownloadsWan, xerjShort } = view;
+  const { clawdStars, clawdPrs, clawdReleases, clawdDownloadsWan } = view;
   return `<!doctype html>
 <html lang="zh-CN">
 <head>
@@ -361,7 +361,7 @@ ${buildBaseCss()}
     <div class="target-row">
       <span class="target-label">求职意向：</span>大模型评测与安全 / AI Agent 系统研发 / 计算机视觉
     </div>
-    <div class="summary-line">${clawdStars}+★ 开源维护者（提交入选 XERJ 官方参考示例）· “挑战杯”全国一等奖 · 2× Kaggle 铜牌 · 智源 BAAI 大模型红队/评测实习</div>
+    <div class="summary-line">${clawdStars}+★ 开源维护者（${clawdPrs} 个已合并 PR）· “挑战杯”全国一等奖 · 2× Kaggle 铜牌 · 智源 BAAI 大模型评测实习</div>
     <div class="contact-bar">
       <span>邮箱：<a class="primary-link" href="mailto:lyubingrong@foxmail.com">lyubingrong@foxmail.com</a></span>
       <span class="sep">|</span>
@@ -421,7 +421,7 @@ ${buildBaseCss()}
       </div>
       <ul class="bullets">
         <li><span class="kw">开源核心维护与分发：</span>跨平台 AI 编程工具桌面伴侣（AGPL-3.0），接入 Claude Code、Codex、Cursor、Gemini 等 26 款主流工具并上架官方 winget；个人累计合并 <span class="metric">${clawdPrs} 个 PR</span>，项目发布 ${clawdReleases} 个版本，项目 GitHub Releases 累计下载 <span class="metric">${clawdDownloadsWan} 万+</span>。</li>
-        <li><span class="kw">架构解耦与工程稳定性：</span>主导全局设置系统与状态机重构，核心提交 <a class="ref" href="https://github.com/rullerzhou-afk/clawd-on-desk/commit/a86f96e6f4c44beb3c47b219aaee1c1b2ac6cd0c"><code>a86f96e</code></a>（477 行 / 6 文件）入选 <a class="ref" href="https://hub.xerj.org/contributors/YOIMIYA66">XERJ</a>（★${xerjShort}K）官方参考示例；扩展多 Agent 异步 Hook 接入（轮询 + 状态节流），多会话并发挂机保持低 CPU/内存占用；修复 Windows 托盘与多屏 DPI 漂移并维护自动化发版 CI。</li>
+        <li><span class="kw">设置系统重构与稳定性：</span>推进多轮设置控件与交互重构（#964、#968、#1036 等），提交 <a class="ref" href="https://github.com/rullerzhou-afk/clawd-on-desk/commit/a86f96e6f4c44beb3c47b219aaee1c1b2ac6cd0c"><code>a86f96e</code></a>（8 文件，+535/−56，抽出 <code>createSubpageHost</code> 并补全测试）入选 <a class="ref" href="https://hub.xerj.org/contributors/YOIMIYA66">XERJ Corpus Hub</a> 参考实现；扩展多 Agent 异步 Hook 接入；修复 Windows 托盘与多屏 DPI 漂移并维护自动化发版 CI。</li>
       </ul>
     </div>
 
@@ -435,35 +435,35 @@ ${buildBaseCss()}
         <span class="item-date">2024 – 2025</span>
       </div>
       <ul class="bullets">
-        <li>针对单眼筛查丢失双眼对称先验的问题，基于 <span class="metric">ODIR-5K+</span> 眼底数据集设计双眼孪生权重共享卷积主干网络与跨眼特征交叉融合模块，实现 8 类眼底病种端到端辅助筛查（综合多病种 <span class="metric">AUC 98.4%</span>），并获批软件著作权。</li>
+        <li>基于 <span class="metric">ODIR-5K+</span>（按患者划分防泄露 + 中心裁剪去水印与局部对比度增强），以 ResNeXt 双眼孪生网络、跨眼融合与 <span class="kw">SE 通道注意力</span>，配合精选外部样本与 8 类非均匀加权 Loss，达 <span class="metric">Macro-AUC 0.9183</span>（加权 0.8822）并获批软著。</li>
       </ul>
     </div>
 
     <div class="item">
       <div class="item-head">
         <div class="item-left">
-          <span class="item-title">恶劣天气交通标识自适应增强识别系统</span>
+          <span class="item-title">极端天气分类与恶劣天气交通标识识别</span>
           <span class="badge">RAICOM 国家二等奖</span>
           <span class="item-role">项目负责人</span>
         </div>
-        <span class="item-date">2025 – 2026</span>
+        <span class="item-date">2026</span>
       </div>
       <ul class="bullets">
-        <li>面向雾霾、暴雨与夜间低照度退化路况，构建「自适应去雨去雾增强 → 目标检测」两阶段识别链路，针对雨雾遮挡与夜间低照度场景优化数据增强与推理策略。</li>
+        <li>初赛 4 类天气三模融合达 <span class="metric">0.9450</span>；决赛 25 类恶劣天气交通标识采用 ConvNeXt-Small + DINOv3 按 0.45:0.55 概率融合达 <span class="metric">0.969</span>，排查修复 778 组 aHash 跨折泄露与 OpenCV BGR/RGB 偏移。</li>
       </ul>
     </div>
 
     <div class="item">
       <div class="item-head">
         <div class="item-left">
-          <span class="item-title">国际算法竞赛与百度飞桨开源生态共建</span>
+          <span class="item-title">算法竞赛与百度飞桨开源生态共建</span>
           <span class="badge">2× Kaggle 铜牌</span>
           <span class="badge badge--slate">飞桨领航团团长</span>
         </div>
         <span class="item-date">2023 – 2026</span>
       </div>
       <ul class="bullets">
-        <li><span class="kw">Kaggle 国际铜牌 ×2：</span>NVIDIA Nemotron 推理赛（<span class="metric">Rank 256 / 4,185，前 6.1%</span>，推理搜索与思维链剪枝）；Deep Past 阿卡德语翻译（<span class="metric">Rank 141 / 2,674，前 5.3%</span>，低资源 PEFT/LoRA 微调）。</li>
+        <li><span class="kw">Kaggle 铜牌 ×2：</span>NVIDIA Nemotron 推理赛（<span class="metric">Rank 256 / 4,185，前 6.1%</span>，推理搜索与思维链剪枝）；Deep Past 阿卡德语翻译（<span class="metric">Rank 141 / 2,674，前 5.3%</span>，低资源 PEFT/LoRA 微调）。</li>
         <li><span class="kw">推荐算法竞赛：</span>TAAC × KDD Cup 2026 推荐赛道排名 160 / 1,873（前 8.5%）。</li>
         <li><span class="kw">飞桨工具链共建与社区：</span>担任中北大学百度飞桨领航团团长，组织校内视觉与大模型实战分享；核心参与百度 AI Studio 无代码微调 Skill <a class="ref" href="https://github.com/liuyunlin/cli-trainer"><code>cli-trainer</code></a> 开发（<span class="metric">13 次提交</span>），完善任务调度规范、数据校验、日志流式导出与凭据脱敏。</li>
       </ul>
@@ -475,7 +475,7 @@ ${buildBaseCss()}
     <div class="skills-table">
       <div class="skill-row"><span class="skill-cat">大模型评测安全</span><span>Red Teaming 越狱红队、攻防模板构建、Prompt 分类与清洗、双语评测集设计、Embedding 多样性评估。</span></div>
       <div class="skill-row"><span class="skill-cat">AI Agent 与系统</span><span>Electron / Node.js、JavaScript、多 Agent Hook、状态机解耦、GitHub Actions CI/CD、winget 发版。</span></div>
-      <div class="skill-row"><span class="skill-cat">深度学习与工具</span><span>Python、PyTorch、OpenCV、Hugging Face、PEFT / LoRA 微调、目标检测与图像增强、Docker、Git。</span></div>
+      <div class="skill-row"><span class="skill-cat">深度学习与工具</span><span>Python、PyTorch、OpenCV、Hugging Face、PEFT/LoRA、ConvNeXt/MaxVit/DINOv3、Docker、Git。</span></div>
     </div>
   </section>
 
@@ -484,8 +484,8 @@ ${buildBaseCss()}
     <ul class="honors-grid">
       <li><span class="honor-award">第十九届“挑战杯”人工智能+专项赛 <b>全国一等奖</b></span><span class="honor-yr">2025</span></li>
       <li><span class="honor-award">机器人开发者大赛（RAICOM）全国决赛 <b>国家二等奖</b></span><span class="honor-yr">2026</span></li>
-      <li><span class="honor-award">Kaggle NVIDIA Nemotron 推理挑战赛 <b>国际铜牌</b></span><span class="honor-yr">2026</span></li>
-      <li><span class="honor-award">Kaggle Deep Past 阿卡德语翻译赛 <b>国际铜牌</b></span><span class="honor-yr">2026</span></li>
+      <li><span class="honor-award">Kaggle NVIDIA Nemotron 推理挑战赛 <b>Kaggle 铜牌</b></span><span class="honor-yr">2026</span></li>
+      <li><span class="honor-award">Kaggle Deep Past 阿卡德语翻译赛 <b>Kaggle 铜牌</b></span><span class="honor-yr">2026</span></li>
       <li><span class="honor-award">第十六届中国大学生服务外包大赛 <b>国家三等奖</b></span><span class="honor-yr">2025</span></li>
       <li><span class="honor-award">中国国际大学生创新大赛全国总决赛 <b>国家级铜奖</b></span><span class="honor-yr">2024</span></li>
       <li><span class="honor-award">第六届中关村人才创客大赛全球总决赛 <b>季军</b></span><span class="honor-yr">2024</span></li>
@@ -497,7 +497,7 @@ ${buildBaseCss()}
 }
 
 function buildEnHtml(view) {
-  const { clawdStars, clawdPrs, clawdReleases, clawdDownloadsK, xerjShort } = view;
+  const { clawdStars, clawdPrs, clawdReleases, clawdDownloadsK } = view;
   return `<!doctype html>
 <html lang="en">
 <head>
@@ -620,7 +620,7 @@ ${buildBaseCss()}
     <div class="target-row">
       <span class="target-label">Target Roles: </span>LLM Evaluation &amp; Safety / AI Agent Systems / Computer Vision
     </div>
-    <div class="summary-line">${clawdStars}+★ OSS Maintainer (XERJ Featured) · Challenge Cup Nat'l 1st · 2× Kaggle Bronze · BAAI LLM Eval Intern</div>
+    <div class="summary-line">${clawdStars}+★ OSS Core Maintainer (${clawdPrs} Merged PRs) · Challenge Cup Nat'l 1st · 2× Kaggle Bronze · BAAI LLM Eval Intern</div>
     <div class="contact-bar">
       <span>Email: <a class="primary-link" href="mailto:lyubingrong@foxmail.com">lyubingrong@foxmail.com</a></span>
       <span class="sep">|</span>
@@ -680,7 +680,7 @@ ${buildBaseCss()}
       </div>
       <ul class="bullets">
         <li><span class="kw">Open-Source Maintenance &amp; Distribution: </span>Cross-platform AI coding companion (AGPL-3.0) supporting 26 tools (Claude Code, Codex, Cursor, Gemini, etc.) on official winget; authored <span class="metric">${clawdPrs} merged PRs</span> across ${clawdReleases} releases with <span class="metric">${clawdDownloadsK}k+</span> project GitHub Releases downloads.</li>
-        <li><span class="kw">Architecture &amp; System Stability: </span>Led global settings and state-machine refactoring; core commit <a class="ref" href="https://github.com/rullerzhou-afk/clawd-on-desk/commit/a86f96e6f4c44beb3c47b219aaee1c1b2ac6cd0c"><code>a86f96e</code></a> (477 L / 6 files) featured by <a class="ref" href="https://hub.xerj.org/contributors/YOIMIYA66">XERJ</a> (★${xerjShort}K) as a reference worked-example; extended async multi-agent hooks with polling &amp; throttling to keep CPU/memory low across concurrent sessions; fixed Windows tray/multi-DPI issues and maintained winget release CI.</li>
+        <li><span class="kw">Settings Refactors &amp; Reliability: </span>Led settings UI refactors (#964, #968, #1036); commit <a class="ref" href="https://github.com/rullerzhou-afk/clawd-on-desk/commit/a86f96e6f4c44beb3c47b219aaee1c1b2ac6cd0c"><code>a86f96e</code></a> (8 files, +535/−56; extracted <code>createSubpageHost</code> with tests) included in <a class="ref" href="https://hub.xerj.org/contributors/YOIMIYA66">XERJ Corpus Hub</a>; extended async multi-agent hooks with polling &amp; throttling; fixed Windows tray/multi-DPI issues and maintained winget release CI.</li>
       </ul>
     </div>
 
@@ -694,28 +694,28 @@ ${buildBaseCss()}
         <span class="item-date">2024 – 2025</span>
       </div>
       <ul class="bullets">
-        <li>Addressed monocular models losing bilateral symmetry priors by designing a weight-shared twin CNN backbone with cross-eye feature fusion on <span class="metric">ODIR-5K+</span> for end-to-end 8-disease retinal screening (<span class="metric">AUC 98.4%</span>), earning a granted software copyright.</li>
+        <li>Built a weight-shared ResNeXt twin CNN with cross-eye fusion &amp; <span class="kw">SE attention</span> on <span class="metric">ODIR-5K+</span> (patient split, watermark-free crop, curated data &amp; weighted loss), reaching <span class="metric">Macro-AUC 0.9183</span> (Weighted 0.8822) with a granted copyright.</li>
       </ul>
     </div>
 
     <div class="item">
       <div class="item-head">
         <div class="item-left">
-          <span class="item-title">Adverse-Weather Traffic Sign Recognition</span>
+          <span class="item-title">Adverse-Weather &amp; Traffic Sign Visual Classification</span>
           <span class="badge">RAICOM Nat'l 2nd</span>
           <span class="item-role">Project Lead</span>
         </div>
-        <span class="item-date">2025 – 2026</span>
+        <span class="item-date">2026</span>
       </div>
       <ul class="bullets">
-        <li>Built a two-stage adaptive de-rain/de-fog enhancement → object detection pipeline for haze, heavy rain, and night low-light conditions, optimizing data augmentation and inference strategies for weather-degraded traffic scenes.</li>
+        <li>Prelims (4-class weather): 3-model ensemble (<span class="metric">0.9450</span>). Finals (25-class adverse-weather signs): ConvNeXt-Small + DINOv3 (0.45:0.55) probability ensemble reached <span class="metric">0.969</span>; fixed 778 aHash leaks &amp; BGR/RGB skew.</li>
       </ul>
     </div>
 
     <div class="item">
       <div class="item-head">
         <div class="item-left">
-          <span class="item-title">International AI Competitions &amp; PaddlePaddle Ecosystem</span>
+          <span class="item-title">AI Competitions &amp; PaddlePaddle Ecosystem</span>
           <span class="badge">2× Kaggle Bronze</span>
           <span class="badge badge--slate">PaddlePaddle Campus Leader</span>
         </div>
@@ -734,7 +734,7 @@ ${buildBaseCss()}
     <div class="skills-table">
       <div class="skill-row"><span class="skill-cat">LLM Eval &amp; Safety</span><span>Red-Teaming &amp; Jailbreak Templates, Prompt Taxonomy &amp; Cleaning, Bilingual Eval Design, Embedding Diversity.</span></div>
       <div class="skill-row"><span class="skill-cat">AI Agents &amp; Systems</span><span>Electron / Node.js, JavaScript, Multi-Agent Async Hooks, State-Machine Decoupling, GitHub Actions CI/CD, winget.</span></div>
-      <div class="skill-row"><span class="skill-cat">Deep Learning &amp; Tools</span><span>Python, PyTorch, OpenCV, Hugging Face, PEFT / LoRA, Object Detection &amp; Image Enhancement, Docker, Git.</span></div>
+      <div class="skill-row"><span class="skill-cat">Deep Learning &amp; Tools</span><span>Python, PyTorch, OpenCV, Hugging Face, PEFT / LoRA, ConvNeXt / MaxVit / DINOv3, Leak-Free CV, Docker, Git.</span></div>
     </div>
   </section>
 
@@ -743,8 +743,8 @@ ${buildBaseCss()}
     <ul class="honors-grid">
       <li><span class="honor-award">19th "Challenge Cup" AI+ Special Track — <b>Nat'l 1st</b></span><span class="honor-yr">2025</span></li>
       <li><span class="honor-award">RAICOM Robotics Developer Finals — <b>Nat'l 2nd</b></span><span class="honor-yr">2026</span></li>
-      <li><span class="honor-award">Kaggle NVIDIA Nemotron Reasoning — <b>Int'l Bronze</b></span><span class="honor-yr">2026</span></li>
-      <li><span class="honor-award">Kaggle Deep Past Akkadian Translation — <b>Int'l Bronze</b></span><span class="honor-yr">2026</span></li>
+      <li><span class="honor-award">Kaggle NVIDIA Nemotron Reasoning — <b>Kaggle Bronze</b></span><span class="honor-yr">2026</span></li>
+      <li><span class="honor-award">Kaggle Deep Past Akkadian Translation — <b>Kaggle Bronze</b></span><span class="honor-yr">2026</span></li>
       <li><span class="honor-award">16th China College Service Outsourcing — <b>Nat'l 3rd</b></span><span class="honor-yr">2025</span></li>
       <li><span class="honor-award">China Int'l College Innovation Finals — <b>Nat'l Bronze</b></span><span class="honor-yr">2024</span></li>
       <li><span class="honor-award">6th Zhongguancun Talent Maker Global — <b>3rd Place</b></span><span class="honor-yr">2024</span></li>
@@ -781,8 +781,7 @@ async function generateResumes() {
     clawdPrs: stats.clawd.mergedPrs,
     clawdReleases: stats.clawd.releases,
     clawdDownloadsWan: (Math.floor(stats.clawd.releaseDownloads / 1000) / 10).toFixed(1),
-    clawdDownloadsK: Math.floor(stats.clawd.releaseDownloads / 1000),
-    xerjShort: (Math.floor(stats.xerj.stars / 100) / 10).toFixed(1)
+    clawdDownloadsK: Math.floor(stats.clawd.releaseDownloads / 1000)
   };
 
   const browser = await chromium.launch({ channel: 'msedge' });
