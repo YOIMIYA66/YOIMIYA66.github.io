@@ -142,6 +142,16 @@ async function main() {
     );
     assert.strictEqual(doubleChromeCount, 0, `Work 02/03 should not render outer .showcase-bar, got ${doubleChromeCount}`);
 
+    // 2d2. Verify Work 03 external writeup links to YOIMIYA66/kaggle-solutions
+    const writeupLinks = await page.evaluate(() =>
+      Array.from(document.querySelectorAll('#kaggle-project a[href^="https://github.com/YOIMIYA66/kaggle-solutions"]'))
+        .map((a) => ({ href: a.getAttribute('href'), target: a.getAttribute('target') }))
+    );
+    assert(writeupLinks.some((l) => l.href === 'https://github.com/YOIMIYA66/kaggle-solutions'), 'Work 03 should link to kaggle-solutions repo');
+    assert(writeupLinks.some((l) => l.href.endsWith('/deep-past-akkadian')), 'Work 03 should link to deep-past-akkadian writeup');
+    assert(writeupLinks.some((l) => l.href.endsWith('/nvidia-nemotron-reasoning')), 'Work 03 should link to nvidia-nemotron-reasoning writeup');
+    assert(writeupLinks.every((l) => l.target === '_blank'), 'Work 03 writeup links should open in new tab');
+
     // 2e. Verify zero truncated .skill-tags li and zero multi-line split inline code pills in ZH at 1200px
     const zhTruncatedSkills = await page.evaluate(() => {
       return Array.from(document.querySelectorAll('.skill-tags.zh li'))

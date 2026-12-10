@@ -724,14 +724,20 @@
               <div class="proof-bar-label">
                 <span class="pixel-led-sm pixel-led--amber" aria-hidden="true"></span>
                 <span class="proof-bar-text">
-                  <span class="zh">Kaggle 公开战绩主页</span>
-                  <span class="en">VERIFIED KAGGLE PROFILE</span>
+                  <span class="zh">公开战绩与方案仓库</span>
+                  <span class="en">VERIFIED KAGGLE &amp; WRITEUPS</span>
                 </span>
               </div>
-              <a class="proof-card-link" href="https://www.kaggle.com/lvbingrong" target="_blank" rel="noopener">
-                <span class="zh">Kaggle @lvbingrong ↗</span>
-                <span class="en">Kaggle Profile ↗</span>
-              </a>
+              <div class="proof-bar-actions">
+                <a class="proof-card-link" href="https://www.kaggle.com/lvbingrong" target="_blank" rel="noopener">
+                  <span class="zh">Kaggle @lvbingrong ↗</span>
+                  <span class="en">Kaggle Profile ↗</span>
+                </a>
+                <a class="proof-card-link" href="https://github.com/YOIMIYA66/kaggle-solutions" target="_blank" rel="noopener">
+                  <span class="zh">Writeups 仓库 ↗</span>
+                  <span class="en">Writeups Repo ↗</span>
+                </a>
+              </div>
             </div>
           </div>
         </div>
@@ -741,12 +747,12 @@
             <h4><small><span class="p-dot amber" aria-hidden="true"></span><span class="zh">Kaggle 铜牌 · 2026.03</span><span class="en">Kaggle Bronze · 2026.03</span></small><span class="zh">Deep Past 阿卡德语英译（141 / 2,674）</span><span class="en">Deep Past Akkadian (Top 5.3%)</span></h4>
             <ul class="point-list zh">
               <li><strong>多候选集成选优：</strong>双 <code>ByT5</code> 生成 28 组候选译文（<code>beam=4</code> + 5 档核采样），改用贴合赛评的几何均值 MBR（<code>√(BLEU×chrF++)</code>）共识选优。</li>
-              <li><strong>T4 9h 算力排障：</strong>定位 <code>beam=5</code> 掉点与超时瓶颈，借离线 Wheel、<code>BetterTransformer</code>、BF16 与分桶批推理压至 ~5.3h 稳跑。</li>
+              <li><strong>T4 9h 算力排障：</strong>定位 <code>beam=5</code> 掉点与超时瓶颈，借离线 Wheel、BF16 与分桶批推理压至 ~5.3h 稳跑。</li>
               <li><strong>7 项古语后处理：</strong>修复古亚述度量衡换算（<code>5/12→⅓+15 grains</code>）、<code>&lt;gap&gt;</code> 哨兵保护与 1–4-gram 幻觉去重。</li>
             </ul>
             <ul class="point-list en">
               <li><strong>Metric-aligned MBR ensemble:</strong> Generated 28 candidates across two <code>ByT5</code> checkpoints (<code>beam=4</code> + 5-temp sampling) with geometric-mean <code>√(BLEU×chrF++)</code> selection.</li>
-              <li><strong>T4 9h compute budgeting:</strong> Diagnosed <code>beam=5</code> drop and timeout bottlenecks; cut runtime to ~5.3h via offline wheels, <code>BetterTransformer</code>, BF16, and bucketed batching.</li>
+              <li><strong>T4 9h compute budgeting:</strong> Diagnosed <code>beam=5</code> drop and timeout bottlenecks; cut runtime to ~5.3h via offline wheels, BF16, and bucketed batching.</li>
               <li><strong>7 Old Assyrian fixes:</strong> Corrected metrology fractions (<code>5/12→⅓+15 grains</code>), added <code>&lt;gap&gt;</code> sentinel guards, and collapsed 1–4-gram repetitions.</li>
             </ul>
           </div>
@@ -809,6 +815,15 @@
             </li>
           </ol>
         </details>
+
+        <div class="reading">
+          <h4><span class="zh">方案与代码</span><span class="en">Writeups &amp; Code</span></h4>
+          <ul>
+            <li><a href="https://github.com/YOIMIYA66/kaggle-solutions/tree/main/deep-past-akkadian" target="_blank" rel="noopener"><span class="zh">Deep Past Writeup &amp; v6.3 Notebook</span><span class="en">Deep Past Writeup &amp; v6.3 Notebook</span> ↗</a></li>
+            <li><a href="https://github.com/YOIMIYA66/kaggle-solutions/tree/main/nvidia-nemotron-reasoning" target="_blank" rel="noopener"><span class="zh">NVIDIA Nemotron Writeup &amp; QR+SVD</span><span class="en">NVIDIA Nemotron Writeup &amp; QR+SVD</span> ↗</a></li>
+            <li><a href="https://github.com/YOIMIYA66/kaggle-solutions" target="_blank" rel="noopener"><span class="zh">GitHub 方案仓库 (kaggle-solutions)</span><span class="en">GitHub Solutions Repo</span> ↗</a></li>
+          </ul>
+        </div>
       </article>
     </section>
 
