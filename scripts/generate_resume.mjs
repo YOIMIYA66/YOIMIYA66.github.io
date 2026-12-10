@@ -435,7 +435,7 @@ ${buildBaseCss()}
         <span class="item-date">2024 – 2025</span>
       </div>
       <ul class="bullets">
-        <li>基于 <span class="metric">ODIR-5K+</span>（按患者划分防泄露）设计双眼孪生权重共享网络、跨眼融合与 <span class="kw">SE 通道注意力</span>，结合精选外部眼底样本缓解长尾不平衡，达 <span class="metric">Macro-AUC 0.9183</span>（加权 0.8822）并获批软著。</li>
+        <li>基于 <span class="metric">ODIR-5K+</span>（按患者划分防泄露 + 中心裁剪去水印与局部对比度增强），以 ResNeXt 双眼孪生网络、跨眼融合与 <span class="kw">SE 通道注意力</span>，配合精选外部样本与 8 类非均匀加权 Loss，达 <span class="metric">Macro-AUC 0.9183</span>（加权 0.8822）并获批软著。</li>
       </ul>
     </div>
 
@@ -694,7 +694,7 @@ ${buildBaseCss()}
         <span class="item-date">2024 – 2025</span>
       </div>
       <ul class="bullets">
-        <li>Designed a weight-shared bilateral twin CNN with cross-eye fusion and <span class="kw">SE channel attention</span> on <span class="metric">ODIR-5K+</span> (patient-level split + curated external retinal data), reaching <span class="metric">Macro-AUC 0.9183</span> (Weighted 0.8822) with a granted copyright.</li>
+        <li>Built a weight-shared ResNeXt twin CNN with cross-eye fusion &amp; <span class="kw">SE attention</span> on <span class="metric">ODIR-5K+</span> (patient split, watermark-free crop, curated data &amp; weighted loss), reaching <span class="metric">Macro-AUC 0.9183</span> (Weighted 0.8822) with a granted copyright.</li>
       </ul>
     </div>
 

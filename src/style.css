@@ -1218,13 +1218,19 @@ html[data-lang="zh"] .pull {
 }
 .points a.inline-ref:hover { text-decoration-color: currentColor; }
 
-.xerj-footnote {
+.xerj-footnote,
+.work-note {
   margin: 22px 0 0;
   padding: 10px 14px;
   border-left: 2px solid var(--brand-deep);
   background: rgba(31, 30, 29, .03);
   font: 400 13.5px/1.68 var(--sans);
   color: var(--soft);
+  text-wrap: pretty;
+}
+.work-note strong {
+  color: var(--ink);
+  font-weight: 600;
 }
 .xerj-footnote a {
   color: var(--brand-deep);

@@ -244,7 +244,7 @@
             <ul class="en">
               <li>LLM Evaluation &amp; Safety Engineer</li>
               <li>AI Agent Systems &amp; Runtime Engineer</li>
-              <li>Computer Vision &amp; Client-Side Engineering</li>
+              <li>Computer Vision &amp; Applied ML Engineering</li>
               <li>Graduated · Ready for immediate start &amp; remote interviews</li>
             </ul>
           </div>
@@ -328,14 +328,14 @@
               <span class="en">Medical imaging, adverse-weather detection &amp; LLM/NLP competitions</span>
             </p>
             <ul class="skill-tags zh">
-              <li class="highlight">双眼孪生网络与跨眼特征融合</li>
+              <li class="highlight">双眼孪生网络与 SE 通道注意力融合</li>
               <li>异构视觉融合 (ConvNeXt / MaxVit / DINOv3)</li>
               <li>防泄露分组验证 (按患者 / aHash 去重)</li>
               <li>测试时推理搜索与思维链剪枝</li>
               <li>低资源古语料 PEFT / LoRA 微调</li>
             </ul>
             <ul class="skill-tags en">
-              <li class="highlight">Bilateral Twin CNN &amp; Cross-Eye Fusion</li>
+              <li class="highlight">Bilateral Twin CNN &amp; SE Cross-Eye Fusion</li>
               <li>Vision Ensembles (ConvNeXt / MaxVit / DINOv3)</li>
               <li>Leak-Free CV (Patient / aHash Grouping)</li>
               <li>Test-Time Search &amp; CoT Pruning</li>
@@ -536,8 +536,8 @@
             </div>
             <figcaption class="caption">
               <div class="caption-desc">
-                <span class="zh">双眼孪生权重共享主干网络与跨眼特征融合结构示意图（ODIR-5K+ · 8 类眼底病种）</span>
-                <span class="en">Bilateral weight-shared twin CNN and cross-eye feature fusion architecture (ODIR-5K+ · 8 retinal conditions)</span>
+                <span class="zh">双眼孪生权重共享主干（ResNeXt）与跨眼特征融合结构示意图（ODIR-5K+ · 8 类眼底病种 · Macro-AUC 0.9183）</span>
+                <span class="en">Bilateral weight-shared ResNeXt twin CNN &amp; cross-eye feature fusion architecture (ODIR-5K+ · 8 retinal conditions · Macro-AUC 0.9183)</span>
               </div>
             </figcaption>
           </figure>
@@ -575,8 +575,8 @@
         <div class="points">
           <div>
             <h4><small><span class="zh">智能医疗视觉</span><span class="en">Medical Vision</span></small><span class="zh">“明眸八疾”双眼眼底辅助诊断（负责人）</span><span class="en">Mingmou Baji Retinal Screening (Lead)</span></h4>
-            <p class="zh">针对青光眼、DR 等单侧早期病变及多标签长尾不平衡，搭建权重共享的双眼孪生主干网络与跨眼特征融合结构，并引入 SE（Squeeze-and-Excitation）通道注意力强化病灶通道权重；在常规增强与数据合成收益有限后，定向引入精选外部公开眼底样本，并在 ODIR-5K+ 按患者划分测试集防左右眼泄露，最终达到 Macro-AUC 0.9183（Weighted-AUC 0.8822，少数类排序区分度优于常见类）。受算力所限未做大规模基座预训练，后续可通过 RETFound 等领域预训练与分病种阈值标定进一步优化 F1 决策边界。</p>
-            <p class="en">To detect unilateral early glaucoma/DR under severe multi-label imbalance, paired a weight-shared bilateral twin CNN and cross-eye feature fusion with SE (Squeeze-and-Excitation) channel attention to amplify lesion-relevant channels. After naive augmentation and synthesis yielded limited gains, curated external public retinal samples under a patient-level ODIR-5K+ split (zero bilateral leakage), reaching Macro-AUC 0.9183 (Weighted-AUC 0.8822, stronger minority-class ranking). Future work given compute: medical foundation pretraining (e.g., RETFound) and per-class threshold calibration to sharpen F1 boundaries.</p>
+            <p class="zh">针对单侧早期青光眼/DR 漏诊与长尾不平衡，采用中心裁剪去除黑边与相机水印（防设备伪相关捷径）及局部对比度增强；以 ResNeXt 构建双眼权重共享孪生主干、跨眼特征融合与 SE 通道注意力，在常规增强/合成收益有限后改用精选外部公开样本与手动调优 8 类非均匀 Loss 权重，在 ODIR-5K+ 按患者划分测试集达 Macro-AUC 0.9183（Weighted-AUC 0.8822，少数类排序优于常见类）。</p>
+            <p class="en">To curb unilateral early glaucoma/DR misses under multi-label imbalance, applied center-cropping (removing black borders and camera watermarks against shortcut learning) with local contrast enhancement; built a weight-shared ResNeXt twin CNN with cross-eye fusion and SE channel attention, pairing curated external retinal data with tuned per-class loss weights to reach Macro-AUC 0.9183 (Weighted-AUC 0.8822) on a patient-level ODIR-5K+ split.</p>
           </div>
           <div>
             <h4><small><span class="zh">交通感知视觉</span><span class="en">Traffic &amp; Weather Vision</span></small><span class="zh">极端天气与交通标识识别（RAICOM 国二）</span><span class="en">Adverse-Weather &amp; Traffic Sign AI (RAICOM 2nd)</span></h4>
@@ -589,6 +589,11 @@
             <p class="en">Enforced patient-level splits, pruning/quantization, and a granted software copyright for retinal screening; in RAICOM, caught 778 aHash near-duplicate cross-fold leaks to rebuild strict grouped 5-fold CV, fixed an OpenCV BGR/RGB train-serve skew (0.7735 → 0.93+), and verified class order, strict loading, and SHA-256 before every upload.</p>
           </div>
         </div>
+
+        <p class="work-note">
+          <span class="zh"><strong>复盘与后续优化方向（明眸八疾）：</strong>训练侧已拉高少数病种排序能力（Macro-AUC 0.9183），推理侧未系统做长尾决策边界校准，后续可按三步推进：① 验证集分病种阈值标定 / Logit Adjustment，将高 AUC 转化为高 F1 与 κ；② 分类头升级为 Label Attention（Query2Label）+ Asymmetric Loss（ASL），建模 8 类共病/互斥关系并压低简单负样本梯度；③ 具备算力时引入 RETFound 眼底基础模型预训练或 HRNet 高分辨率主干。</span>
+          <span class="en"><strong>Post-Mortem &amp; Next Steps (Retinal Screening):</strong> Training-side weighting lifted minority-class ranking (Macro-AUC 0.9183), while inference-time calibration remains open: (1) validation-set per-class threshold tuning or Logit Adjustment to translate high AUC into higher F1/κ; (2) Label Attention (Query2Label) + Asymmetric Loss (ASL) to model 8-disease comorbidity/mutual exclusion and suppress easy negatives; (3) medical foundation pretraining (RETFound) or high-resolution backbones (HRNet) when compute permits.</span>
+        </p>
       </article>
 
       <!-- 作品 03: 算法竞赛 -->
@@ -947,7 +952,7 @@
           </div>
           <p class="contact-note">
             <span class="zh">目前我正积极关注大模型评测与安全、AI Agent 运行时工程及计算机视觉方向的全职机会。<br>本科已毕业，随时支持线上面试，可快速到岗入职。欢迎随时致信或通过下方链接建立联系！</span>
-            <span class="en">I'm actively seeking full-time opportunities in LLM evaluation, AI agent runtime engineering, and Computer Vision.<br>Graduated with B.S., ready for remote interviews and immediate start. Feel free to reach out!</span>
+            <span class="en">I'm actively seeking full-time opportunities in LLM safety &amp; evaluation, AI agent runtime engineering, and computer vision.<br>Graduated with B.S., ready for remote interviews and immediate start. Feel free to reach out!</span>
           </p>
           <div class="social">
             <a class="social-resume" href="./resume.pdf" data-href-zh="./resume.pdf" data-href-en="./resume-en.pdf" target="_blank" rel="noopener" title="新标签页预览或下载吕炳荣的个人简历 (PDF)" data-title-zh="新标签页预览或下载吕炳荣的个人简历 (PDF)" data-title-en="Preview or download Lyu Bingrong's Resume (PDF)">
