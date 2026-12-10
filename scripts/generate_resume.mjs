@@ -126,6 +126,11 @@ async function generateResume() {
     color: var(--navy);
     font-weight: 700;
   }
+  .summary-line {
+    margin-top: 3px;
+    font-size: 8.9pt;
+    color: var(--body);
+  }
   .contact-bar {
     margin-top: 6px;
     padding: 5px 12px;
@@ -136,7 +141,7 @@ async function generateResume() {
     justify-content: space-between;
     align-items: center;
     gap: 6px;
-    font-size: 7.9pt;
+    font-size: 7.2pt;
     color: var(--muted);
     font-family: ui-monospace, "Cascadia Mono", Consolas, "Microsoft YaHei", monospace;
     white-space: nowrap;
@@ -247,26 +252,32 @@ async function generateResume() {
 
   /* ===== Bullet Lists ===== */
   ul.bullets {
-    list-style: none;
-    padding-left: 0;
     margin-top: 2.5px;
   }
   ul.bullets li {
-    position: relative;
-    padding-left: 11px;
+    list-style: none;
+    padding-left: 12px;
+    text-indent: -12px;
     margin-bottom: 2.5px;
     color: var(--body);
+  }
+  ul.bullets li::before {
+    content: "";
+    display: inline-block;
+    width: 4.5px;
+    height: 4.5px;
+    margin-right: 7.5px;
+    border-radius: 50%;
+    background: var(--navy);
+    vertical-align: 0.18em;
   }
   ul.bullets li:last-child {
     margin-bottom: 0;
   }
-  ul.bullets li::before {
-    content: "▪";
-    position: absolute;
-    left: 0;
-    top: 0;
-    color: var(--navy);
-    font-size: 8.5pt;
+  a.ref {
+    color: inherit;
+    text-decoration: none;
+    border-bottom: 0.5px solid var(--rule);
   }
   .kw {
     font-weight: 700;
@@ -292,7 +303,7 @@ async function generateResume() {
   }
   .skill-row {
     display: grid;
-    grid-template-columns: 96px 1fr;
+    grid-template-columns: 102px 1fr;
     gap: 8px;
     align-items: baseline;
     font-size: 8.95pt;
@@ -351,6 +362,7 @@ async function generateResume() {
     <div class="target-row">
       <span class="target-label">求职意向：</span>大模型评测与安全 / AI Agent 系统研发 / 计算机视觉
     </div>
+    <div class="summary-line">${clawdStars}+★ 开源维护者（提交入选 XERJ 官方参考示例）· “挑战杯”全国一等奖 · 2× Kaggle 铜牌 · 智源 BAAI 大模型红队/评测实习</div>
     <div class="contact-bar">
       <span>邮箱：<a class="primary-link" href="mailto:lyubingrong@foxmail.com">lyubingrong@foxmail.com</a></span>
       <span class="sep">|</span>
@@ -358,7 +370,7 @@ async function generateResume() {
       <span class="sep">|</span>
       <span>主页：<a href="https://yoimiya66.github.io/">yoimiya66.github.io</a></span>
       <span class="sep">|</span>
-      <span>GitHub：<a href="https://github.com/YOIMIYA66">YOIMIYA66</a></span>
+      <span>GitHub：<a href="https://github.com/YOIMIYA66">github.com/YOIMIYA66</a></span>
     </div>
   </header>
 
@@ -370,11 +382,11 @@ async function generateResume() {
           <span class="item-title">中北大学</span>
           <span class="item-role">软件工程 · 全日制工学学士</span>
           <span class="badge badge--slate">GPA 3.1/5.0（专业前 15%）</span>
-          <span class="badge badge--slate">三等奖学金</span>
+          <span class="badge badge--slate">校级三等奖学金</span>
         </div>
         <span class="item-date">2022.09 – 2026.06</span>
       </div>
-      <div class="meta-line"><span class="kw">核心课程：</span>人工智能基础(99)、机器学习(90)、深度学习与图像处理(80)、Python 编程与数据分析(80)、操作系统、数据结构与算法；获校级综合素质三等奖学金、勤工俭学优秀个人。</div>
+      <div class="meta-line"><span class="kw">核心课程：</span>人工智能基础(99)、机器学习(90)、深度学习与图像处理(80)、Python 编程与数据分析(80)、操作系统、数据结构与算法。</div>
     </div>
   </section>
 
@@ -402,31 +414,29 @@ async function generateResume() {
     <div class="item">
       <div class="item-head">
         <div class="item-left">
-          <span class="item-title">Clawd on Desk</span>
+          <span class="item-title"><a class="ref" href="https://github.com/rullerzhou-afk/clawd-on-desk">Clawd on Desk</a></span>
           <span class="badge">GitHub ${clawdStars}+ ★</span>
-          <span class="badge">XERJ ★${xerjShort}K 参考示例</span>
           <span class="item-role">核心维护者（Maintainer）</span>
         </div>
         <span class="item-date">2025 – 2026</span>
       </div>
       <ul class="bullets">
-        <li><span class="kw">开源核心维护与分发：</span>跨平台 AI 编程工具桌面伴侣（AGPL-3.0），接入 Claude Code、Codex、Cursor、Gemini 等 26 款主流工具并上架官方 winget；个人累计合并 <span class="metric">${clawdPrs} 个 PR</span>，项目发布 ${clawdReleases} 个版本，GitHub Releases 累计下载 <span class="metric">${clawdDownloadsWan} 万+</span>。</li>
-        <li><span class="kw">架构解耦与工程稳定性：</span>主导全局设置系统与状态机重构，核心提交 <code>a86f96e</code>（477 行 / 6 文件）入选 XERJ（★${xerjShort}K）官方参考示例；参与多 Agent 异步 Hook 与节流监控，修复 Windows 托盘与多屏 DPI 漂移并维护自动化发版 CI。</li>
+        <li><span class="kw">开源核心维护与分发：</span>跨平台 AI 编程工具桌面伴侣（AGPL-3.0），接入 Claude Code、Codex、Cursor、Gemini 等 26 款主流工具并上架官方 winget；个人累计合并 <span class="metric">${clawdPrs} 个 PR</span>，项目发布 ${clawdReleases} 个版本，项目 GitHub Releases 累计下载 <span class="metric">${clawdDownloadsWan} 万+</span>。</li>
+        <li><span class="kw">架构解耦与工程稳定性：</span>主导全局设置系统与状态机重构，核心提交 <a class="ref" href="https://github.com/rullerzhou-afk/clawd-on-desk/commit/a86f96e6f4c44beb3c47b219aaee1c1b2ac6cd0c"><code>a86f96e</code></a>（477 行 / 6 文件）入选 <a class="ref" href="https://hub.xerj.org/contributors/YOIMIYA66">XERJ</a>（★${xerjShort}K）官方参考示例；扩展多 Agent 异步 Hook 接入（轮询 + 状态节流），多会话并发挂机保持低 CPU/内存占用；修复 Windows 托盘与多屏 DPI 漂移并维护自动化发版 CI。</li>
       </ul>
     </div>
 
     <div class="item">
       <div class="item-head">
         <div class="item-left">
-          <span class="item-title">“明眸八疾”双眼眼底多病种智能辅助诊断系统</span>
+          <span class="item-title">明眸八疾 · 双眼眼底多病种智能辅助诊断系统</span>
           <span class="badge">“挑战杯”全国一等奖</span>
-          <span class="badge badge--slate">软著已获批</span>
           <span class="item-role">项目负责人</span>
         </div>
         <span class="item-date">2024 – 2025</span>
       </div>
       <ul class="bullets">
-        <li>针对单眼筛查丢失双眼对称先验的问题，基于 <span class="metric">ODIR-5K+</span> 眼底数据集设计双眼孪生权重共享卷积主干网络与跨眼特征交叉融合模块，实现 8 类眼底病种端到端辅助筛查（综合多病种 <span class="metric">AUC 98.4%</span>），获第十九届“挑战杯”全国一等奖并获批软件著作权。</li>
+        <li>针对单眼筛查丢失双眼对称先验的问题，基于 <span class="metric">ODIR-5K+</span> 眼底数据集设计双眼孪生权重共享卷积主干网络与跨眼特征交叉融合模块，实现 8 类眼底病种端到端辅助筛查（综合多病种 <span class="metric">AUC 98.4%</span>），并获批软件著作权。</li>
       </ul>
     </div>
 
@@ -440,7 +450,7 @@ async function generateResume() {
         <span class="item-date">2025 – 2026</span>
       </div>
       <ul class="bullets">
-        <li>面向雾霾、暴雨与夜间低照度退化路况，构建自适应去雨去雾图像增强预处理与目标检测联合识别链路，针对复杂气象遮挡优化数据增强与推理策略，显著提升极端天气下交通标识的检测稳定性。</li>
+        <li>面向雾霾、暴雨与夜间低照度退化路况，构建「自适应去雨去雾增强 → 目标检测」两阶段识别链路，针对雨雾遮挡与夜间低照度场景优化数据增强与推理策略。</li>
       </ul>
     </div>
 
@@ -454,8 +464,9 @@ async function generateResume() {
         <span class="item-date">2023 – 2026</span>
       </div>
       <ul class="bullets">
-        <li><span class="kw">Kaggle 国际铜牌 ×2：</span>NVIDIA Nemotron 推理赛（<span class="metric">Rank 256 / 4,185，前 6.1%</span>，推理搜索与思维链剪枝）；Deep Past 阿卡德语翻译（<span class="metric">Rank 141 / 2,674，前 5.3%</span>，低资源 PEFT/LoRA 微调）；另获 TAAC × KDD Cup 2026 前 <span class="metric">8.5%</span>。</li>
-        <li><span class="kw">飞桨工具链共建与社区：</span>担任中北大学百度飞桨领航团团长，组织校内视觉与大模型实战分享；核心参与百度 AI Studio 无代码微调 Skill <code>cli-trainer</code> 开发（<span class="metric">13 次提交</span>），完善任务调度规范、数据校验、日志流式导出与凭据脱敏。</li>
+        <li><span class="kw">Kaggle 国际铜牌 ×2：</span>NVIDIA Nemotron 推理赛（<span class="metric">Rank 256 / 4,185，前 6.1%</span>，推理搜索与思维链剪枝）；Deep Past 阿卡德语翻译（<span class="metric">Rank 141 / 2,674，前 5.3%</span>，低资源 PEFT/LoRA 微调）。</li>
+        <li><span class="kw">推荐算法竞赛：</span>TAAC × KDD Cup 2026 推荐赛道排名 160 / 1,873（前 8.5%）。</li>
+        <li><span class="kw">飞桨工具链共建与社区：</span>担任中北大学百度飞桨领航团团长，组织校内视觉与大模型实战分享；核心参与百度 AI Studio 无代码微调 Skill <a class="ref" href="https://github.com/liuyunlin/cli-trainer"><code>cli-trainer</code></a> 开发（<span class="metric">13 次提交</span>），完善任务调度规范、数据校验、日志流式导出与凭据脱敏。</li>
       </ul>
     </div>
   </section>
@@ -470,7 +481,7 @@ async function generateResume() {
   </section>
 
   <section>
-    <h2><span>主要竞赛荣誉（8 项）</span><span class="sec-en">Honors &amp; Awards</span></h2>
+    <h2><span>竞赛荣誉（8 项）</span><span class="sec-en">Honors &amp; Awards</span></h2>
     <ul class="honors-grid">
       <li><span class="honor-award">第十九届“挑战杯”人工智能+专项赛 <b>全国一等奖</b></span><span class="honor-yr">2025</span></li>
       <li><span class="honor-award">机器人开发者大赛（RAICOM）全国决赛 <b>国家二等奖</b></span><span class="honor-yr">2026</span></li>
