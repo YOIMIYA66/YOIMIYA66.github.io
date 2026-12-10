@@ -464,7 +464,7 @@ ${buildBaseCss()}
         <span class="item-date">2023 – 2026</span>
       </div>
       <ul class="bullets">
-        <li><span class="kw">Kaggle 铜牌 ×2：</span>Deep Past 阿卡德语（<span class="metric">141/2,674，前 5.3%</span>；双 ByT5 几何 MBR、7 项后处理与数据瓶颈复盘）；Nemotron 推理（<span class="metric">256/4,185，前 6.1%</span>；30B MoE r≤32 LoRA/CoT 评测）。</li>
+        <li><span class="kw">Kaggle 铜牌 ×2：</span><a class="ref" href="https://github.com/YOIMIYA66/kaggle-solutions/tree/main/deep-past-akkadian">Deep Past 阿卡德语</a>（<span class="metric">141/2,674，前 5.3%</span>；双 ByT5 几何 MBR、7 项后处理与数据瓶颈复盘）；<a class="ref" href="https://github.com/YOIMIYA66/kaggle-solutions/tree/main/nvidia-nemotron-reasoning">Nemotron 推理</a>（<span class="metric">256/4,185，前 6.1%</span>；30B MoE r≤32 LoRA/CoT 评测）。</li>
         <li><span class="kw">推荐算法竞赛：</span>TAAC × KDD Cup 2026 推荐赛道排名 160 / 1,873（前 8.5%）。</li>
         <li><span class="kw">飞桨工具链共建与社区：</span>担任中北大学百度飞桨领航团团长，组织校内视觉与大模型实战分享；核心参与百度 AI Studio 无代码微调 Skill <a class="ref" href="https://github.com/liuyunlin/cli-trainer"><code>cli-trainer</code></a> 开发（<span class="metric">13 次提交</span>），完善任务调度规范、数据校验、日志流式导出与凭据脱敏。</li>
       </ul>
@@ -723,7 +723,7 @@ ${buildBaseCss()}
         <span class="item-date">2023 – 2026</span>
       </div>
       <ul class="bullets">
-        <li><span class="kw">2× Kaggle Bronze: </span>Deep Past Akkadian (<span class="metric">141/2,674, Top 5.3%</span>; dual-ByT5 geometric MBR, T4 9h tuning, 7 domain fixes &amp; data-bottleneck review); NVIDIA Nemotron (<span class="metric">256/4,185, Top 6.1%</span>; 30B Hybrid-MoE r≤32 LoRA/CoT eval).</li>
+        <li><span class="kw">2× Kaggle Bronze: </span><a class="ref" href="https://github.com/YOIMIYA66/kaggle-solutions/tree/main/deep-past-akkadian">Deep Past Akkadian</a> (<span class="metric">141/2,674, Top 5.3%</span>; dual-ByT5 geometric MBR, T4 9h tuning, 7 domain fixes &amp; data-bottleneck review); <a class="ref" href="https://github.com/YOIMIYA66/kaggle-solutions/tree/main/nvidia-nemotron-reasoning">NVIDIA Nemotron</a> (<span class="metric">256/4,185, Top 6.1%</span>; 30B Hybrid-MoE r≤32 LoRA/CoT eval).</li>
         <li><span class="kw">RecSys Competition: </span>TAAC × KDD Cup 2026 Recommendation Track — <span class="metric">Rank 160 / 1,873 (Top 8.5%)</span>.</li>
         <li><span class="kw">PaddlePaddle Tooling &amp; Community: </span>Led Baidu PaddlePaddle Pilot Group at NUC, hosting CV &amp; LLM workshops; core contributor (<span class="metric">13&nbsp;commits</span>) to AI Studio fine-tuning Skill <a class="ref" href="https://github.com/liuyunlin/cli-trainer"><code>cli-trainer</code></a> (job scheduling, data validation, log streaming, credential sanitization).</li>
       </ul>
