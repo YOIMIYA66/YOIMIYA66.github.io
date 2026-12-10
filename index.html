@@ -157,7 +157,7 @@
           </div>
           <div class="links-row links-row--mail">
             <span class="email-pill">
-              <a class="email-send" href="mailto:lyubingrong@foxmail.com" title="点击直接发送邮件至主邮箱" data-title-zh="点击直接发送邮件至主邮箱" data-title-en="Send email to primary inbox">lyubingrong@foxmail.com</a>
+              <span class="email-send">lyubingrong@foxmail.com</span>
               <button class="email-copy" type="button" id="copy-mail-cover" data-copy="lyubingrong@foxmail.com" aria-label="复制主邮箱 / Copy primary email">
                 <span class="note"><span class="zh">复制</span><span class="en">copy</span></span>
               </button>
@@ -750,14 +750,14 @@
           <div>
             <h4><small><span class="p-dot cyan" aria-hidden="true"></span><span class="zh">Kaggle 铜牌 · 2026.06</span><span class="en">Kaggle Bronze · 2026.06</span></small><span class="zh">NVIDIA Nemotron 推理赛（256 / 4,185）</span><span class="en">NVIDIA Nemotron Reasoning (Top 6.1%)</span></h4>
             <ul class="point-list zh">
-              <li><strong>30B 混合 MoE 推理：</strong>面向 <code>Nemotron-3-Nano-30B-A3B</code>（Mamba-2 + Transformer MoE）7 类归纳规则推理题，在 <code>r≤32</code> LoRA 与固定贪心 vLLM 评测下推进基线迭代。</li>
-              <li><strong>LoRA 与 CoT 配方对比：</strong>基于社区 SFT/CoT 与 <code>Tinker</code> 管线，比对 <code>packing=False</code>、长上下文扩展、全线性 + MoE 专家层目标模块与学习率策略对评测的影响。</li>
-              <li><strong>SVD 压缩适配与复盘：</strong>验证经 QR+SVD 压缩至 <code>r≤32</code> 的 <code>tinker-adapter</code> 端到端评测（前 6.1%），并吸收金牌「确定性求解器合成 CoT + 记忆/计算分工」范式。</li>
+              <li><strong>30B 混合 MoE 基线调优：</strong>面向 <code>Nemotron-3-Nano-30B-A3B</code>（Mamba-2 + Transformer MoE）7 类归纳规则推理，基于官方基线（<code>0.53</code>）在 <code>r≤32</code> LoRA 与固定贪心 vLLM 约束下开展 SFT 调优与评测。</li>
+              <li><strong>LoRA 目标层与 CoT 优化：</strong>强制 <code>packing=False</code> 隔断跨题串扰，将 LoRA 扩至全线性 + Mamba/MoE 专家投影层（<code>in/out_proj</code>、<code>up/down_proj</code>），结合校验 CoT 轨迹与长上下文（<code>4096/8192</code>）提升泛化。</li>
+              <li><strong>Rank-32 适配与复盘：</strong>对比验证经 QR+SVD 降秩压缩至 <code>r≤32</code> 的混合架构 LoRA 适配表现（最终前 <strong>6.1%</strong>），并吸收金牌「确定性求解器合成 CoT + 记忆/计算分工」范式。</li>
             </ul>
             <ul class="point-list en">
-              <li><strong>30B Hybrid-MoE reasoning:</strong> Tackled 7 inductive rule-reasoning families on <code>Nemotron-3-Nano-30B-A3B</code> (Mamba-2 + Transformer MoE) under <code>r≤32</code> LoRA and fixed greedy vLLM evaluation.</li>
-              <li><strong>LoRA &amp; CoT recipe iteration:</strong> Benchmarked community SFT/CoT and <code>Tinker</code> pipelines across <code>packing=False</code>, long-context scaling, full-linear + MoE expert targets, and LR schedules.</li>
-              <li><strong>Rank-32 adapter &amp; post-mortem:</strong> Validated QR+SVD rank-32 converted <code>tinker-adapter</code> evaluation (Top 6.1%), and distilled Gold-medal deterministic solver CoT &amp; HEX-compression takeaways.</li>
+              <li><strong>30B Hybrid-MoE baseline tuning:</strong> Tackled 7 inductive rule-reasoning families on <code>Nemotron-3-Nano-30B-A3B</code> (Mamba-2 + Transformer MoE), iterating from the <code>0.53</code> starter under <code>r≤32</code> LoRA and fixed greedy vLLM eval.</li>
+              <li><strong>LoRA targets &amp; CoT scaling:</strong> Enforced <code>packing=False</code> to prevent cross-puzzle leakage, expanded LoRA across full-linear + Mamba/MoE expert projections (<code>in/out_proj</code>, <code>up/down_proj</code>), and paired verified CoTs with <code>4096/8192</code> context.</li>
+              <li><strong>Rank-32 SVD &amp; post-mortem:</strong> Benchmarked QR+SVD rank-32 converted hybrid LoRA adapters (Top <strong>6.1%</strong> Bronze), and distilled Gold-medal deterministic solver CoT &amp; HEX-compression takeaways.</li>
             </ul>
           </div>
           <div>
@@ -1039,7 +1039,7 @@
           </p>
           <div class="contact-emails">
             <div class="mail">
-              <a class="addr" href="mailto:lyubingrong@foxmail.com" title="点击直接发送邮件" data-title-zh="点击直接发送邮件" data-title-en="Click to send email">lyubingrong@foxmail.com</a>
+              <span class="addr">lyubingrong@foxmail.com</span>
               <button class="mail-copy-btn" type="button" id="copy-mail" data-copy="lyubingrong@foxmail.com" aria-label="复制主邮箱 / Copy primary email">
                 <span class="note"><span class="zh">点击复制</span><span class="en">click to copy</span></span>
               </button>
@@ -1047,7 +1047,7 @@
             <div class="mail-alt-row">
               <span class="mail-alt-label"><span class="zh">备用邮箱</span><span class="en">Backup Email</span></span>
               <div class="mail-alt">
-                <a class="addr" href="mailto:lvbingrong0129@gmail.com" title="点击直接发送邮件至备用邮箱" data-title-zh="点击直接发送邮件至备用邮箱" data-title-en="Click to send email to backup inbox">lvbingrong0129@gmail.com</a>
+                <span class="addr">lvbingrong0129@gmail.com</span>
                 <button class="mail-copy-btn" type="button" id="copy-mail-alt" data-copy="lvbingrong0129@gmail.com" aria-label="复制备用邮箱 / Copy backup email">
                   <span class="note"><span class="zh">复制</span><span class="en">copy</span></span>
                 </button>

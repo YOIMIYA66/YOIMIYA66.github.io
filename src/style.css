@@ -587,12 +587,12 @@ html[data-lang="zh"] .role {
   display: inline-flex;
   align-items: center;
   gap: 7px;
-  text-decoration: none;
   color: var(--ink);
   overflow-wrap: anywhere;
   padding-block: 4px;
+  cursor: text;
+  user-select: all;
 }
-.email-send:hover { color: var(--brand-deep); text-decoration: underline; text-underline-offset: 3px; }
 .email-copy {
   appearance: none;
   background: none;
@@ -1634,8 +1634,7 @@ html[data-lang="zh"] .pull {
   text-align: left;
 }
 .mail:hover { transform: translate(-2px, -2px); box-shadow: var(--px3d-lg); background: #FFFFFF; }
-.mail .addr { text-decoration: none; overflow-wrap: anywhere; color: var(--ink); }
-.mail .addr:hover { color: var(--brand-deep); text-decoration: underline; text-underline-offset: 4px; }
+.mail .addr { overflow-wrap: anywhere; color: var(--ink); cursor: text; user-select: all; }
 .mail-copy-btn {
   appearance: none;
   background: none;
@@ -1690,8 +1689,7 @@ html[data-lang="zh"] .pull {
   transition: transform .12s steps(2), box-shadow .12s steps(2), background .12s;
 }
 .mail-alt:hover { transform: translate(-1.5px, -1.5px); box-shadow: var(--px3d); background: #FFFFFF; }
-.mail-alt .addr { text-decoration: none; overflow-wrap: anywhere; color: var(--ink); }
-.mail-alt .addr:hover { color: var(--brand-deep); text-decoration: underline; text-underline-offset: 3px; }
+.mail-alt .addr { overflow-wrap: anywhere; color: var(--ink); cursor: text; user-select: all; }
 .mail-alt .note {
   display: inline-block;
   padding: 4px 8px;

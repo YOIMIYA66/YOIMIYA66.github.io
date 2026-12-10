@@ -73,11 +73,13 @@ async function main() {
     assert.strictEqual(altVal, 'lvbingrong0129@gmail.com', `Unexpected backup email data-copy on #copy-mail-alt: ${altVal}`);
     assert.strictEqual(await page.$('#copy-mail-cover-alt'), null, 'Hero should only display primary email');
 
-    // 2b. Verify mailto links, honors table row count, credibility guardrails, and live stats hydration
-    const mailtoCount = await page.$$eval('a[href="mailto:lyubingrong@foxmail.com"]', (els) => els.length);
-    const altMailtoCount = await page.$$eval('a[href="mailto:lvbingrong0129@gmail.com"]', (els) => els.length);
-    assert.strictEqual(mailtoCount, 2, `Expected 2 primary mailto links (hero + contact), got ${mailtoCount}`);
-    assert.strictEqual(altMailtoCount, 1, `Expected 1 backup mailto link (contact only), got ${altMailtoCount}`);
+    // 2b. Verify no dead mailto links remain, honors table row count, credibility guardrails, and live stats hydration
+    const mailtoCount = await page.$$eval('a[href^="mailto:"]', (els) => els.length);
+    assert.strictEqual(mailtoCount, 0, `Site should not use mailto: links (use selectable email + copy button instead), got ${mailtoCount}`);
+    const displayedPrimaryEmails = await page.$$eval('.email-send, #contact .mail .addr', (els) => els.map((e) => e.textContent.trim()));
+    assert.deepStrictEqual(displayedPrimaryEmails, ['lyubingrong@foxmail.com', 'lyubingrong@foxmail.com'], `Expected primary email in hero + contact, got ${JSON.stringify(displayedPrimaryEmails)}`);
+    const displayedBackupEmail = await page.$eval('#contact .mail-alt .addr', (e) => e.textContent.trim());
+    assert.strictEqual(displayedBackupEmail, 'lvbingrong0129@gmail.com', `Expected backup email in contact, got ${displayedBackupEmail}`);
 
     const credibilityCheck = await page.evaluate(() => {
       const fullText = document.body.textContent + ' ' + Array.from(document.querySelectorAll('meta[content]')).map((m) => m.content).join(' ');

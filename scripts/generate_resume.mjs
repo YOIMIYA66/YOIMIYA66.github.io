@@ -134,7 +134,8 @@ function buildBaseCss() {
     font-family: ui-monospace, "Cascadia Mono", Consolas, "Microsoft YaHei", monospace;
     white-space: nowrap;
   }
-  .contact-bar a {
+  .contact-bar a,
+  .contact-bar .contact-val {
     color: var(--ink);
     text-decoration: none;
     font-weight: 600;
@@ -363,9 +364,9 @@ ${buildBaseCss()}
     </div>
     <div class="summary-line">${clawdStars}+★ 开源维护者（${clawdPrs} 个已合并 PR）· “挑战杯”全国一等奖 · 2× Kaggle 铜牌 · 智源 BAAI 大模型评测实习</div>
     <div class="contact-bar">
-      <span>邮箱：<a class="primary-link" href="mailto:lyubingrong@foxmail.com">lyubingrong@foxmail.com</a></span>
+      <span>邮箱：<span class="primary-link">lyubingrong@foxmail.com</span></span>
       <span class="sep">|</span>
-      <span>备用：<a href="mailto:lvbingrong0129@gmail.com">lvbingrong0129@gmail.com</a></span>
+      <span>备用：<span class="contact-val">lvbingrong0129@gmail.com</span></span>
       <span class="sep">|</span>
       <span>主页：<a href="https://yoimiya66.github.io/">yoimiya66.github.io</a></span>
       <span class="sep">|</span>
@@ -622,9 +623,9 @@ ${buildBaseCss()}
     </div>
     <div class="summary-line">${clawdStars}+★ OSS Core Maintainer (${clawdPrs} Merged PRs) · Challenge Cup Nat'l 1st · 2× Kaggle Bronze · BAAI LLM Eval Intern</div>
     <div class="contact-bar">
-      <span>Email: <a class="primary-link" href="mailto:lyubingrong@foxmail.com">lyubingrong@foxmail.com</a></span>
+      <span>Email: <span class="primary-link">lyubingrong@foxmail.com</span></span>
       <span class="sep">|</span>
-      <span>Alt: <a href="mailto:lvbingrong0129@gmail.com">lvbingrong0129@gmail.com</a></span>
+      <span>Alt: <span class="contact-val">lvbingrong0129@gmail.com</span></span>
       <span class="sep">|</span>
       <span>Web: <a href="https://yoimiya66.github.io/">yoimiya66.github.io</a></span>
       <span class="sep">|</span>
