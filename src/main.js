@@ -31,10 +31,6 @@ import '@fontsource-variable/geist-mono/wght.css';
     document.querySelectorAll('[data-href-zh][data-href-en]').forEach((el) => {
       el.setAttribute('href', l === 'en' ? el.dataset.hrefEn : el.dataset.hrefZh);
     });
-
-    document.querySelectorAll('[data-download-zh][data-download-en]').forEach((el) => {
-      el.setAttribute('download', l === 'en' ? el.dataset.downloadEn : el.dataset.downloadZh);
-    });
   }
 
   document.querySelectorAll('[data-set-lang]').forEach((b) => {
@@ -139,10 +135,12 @@ import '@fontsource-variable/geist-mono/wght.css';
   window.addEventListener('scroll', () => { if (light) aim(light.x, light.y); }, { passive: true });
 
   /* ---------- 4. 像素风虚拟形象 ---------- */
+  let latestClawdStars = null;
   const pixelCanvas = document.getElementById('pixel-canvas');
   if (pixelCanvas) {
     import('./pixel-companion.js').then(({ PixelCompanion }) => {
       window.pixelCompanion = new PixelCompanion(pixelCanvas);
+      if (latestClawdStars) window.pixelCompanion.setClawdStars(latestClawdStars);
     }).catch((err) => {
       console.warn('Pixel companion load fallback:', err);
     });
@@ -298,8 +296,12 @@ import '@fontsource-variable/geist-mono/wght.css';
     if (!data || !data.clawd) return;
     const { stars, mergedPrs, releases, releaseDownloads } = data.clawd;
     if (Number.isFinite(stars) && stars > 0) {
+      latestClawdStars = stars;
       setStat('clawd-stars-exact', stars.toLocaleString('en-US'));
       setStat('clawd-stars-short', `${(Math.floor(stars / 100) / 10).toFixed(1)}k`);
+      if (window.pixelCompanion && typeof window.pixelCompanion.setClawdStars === 'function') {
+        window.pixelCompanion.setClawdStars(stars);
+      }
     }
     if (Number.isFinite(mergedPrs) && mergedPrs > 0) {
       setStat('clawd-prs', String(mergedPrs));

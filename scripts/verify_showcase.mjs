@@ -92,14 +92,31 @@ async function main() {
     const zhResumeLinks = await page.evaluate(() =>
       ['.print-btn', '.social-resume'].map((sel) => {
         const el = document.querySelector(sel);
-        return el ? { sel, href: el.getAttribute('href'), download: el.getAttribute('download') } : null;
+        return el ? { sel, href: el.getAttribute('href'), target: el.getAttribute('target'), download: el.getAttribute('download') } : null;
       })
     );
     for (const item of zhResumeLinks) {
       assert(item, 'Expected resume link to exist in ZH mode');
       assert.strictEqual(item.href, './resume.pdf', `ZH ${item.sel} should point to ./resume.pdf, got ${item.href}`);
-      assert.strictEqual(item.download, '吕炳荣-简历.pdf', `ZH ${item.sel} download mismatch: ${item.download}`);
+      assert.strictEqual(item.target, '_blank', `ZH ${item.sel} should open in new tab`);
+      assert.strictEqual(item.download, null, `ZH ${item.sel} should open inline without forced download attr`);
     }
+
+    // 2d. Verify pixel companion quote synced past stale 6.5K★ and no double chrome on Work 02/03
+    const companionQuote = await page.evaluate(() => window.pixelCompanion?.quotes?.[2] || null);
+    assert(companionQuote && /^\d+\.\d+K★$/.test(companionQuote) && companionQuote !== '6.5K★', `Expected live synced pixel quote, got ${companionQuote}`);
+    const doubleChromeCount = await page.evaluate(() =>
+      document.querySelectorAll('#cv-projects .showcase-bar, #kaggle-project .showcase-bar').length
+    );
+    assert.strictEqual(doubleChromeCount, 0, `Work 02/03 should not render outer .showcase-bar, got ${doubleChromeCount}`);
+
+    // 2e. Verify zero truncated .skill-tags li in ZH at 1200px
+    const zhTruncatedSkills = await page.evaluate(() => {
+      return Array.from(document.querySelectorAll('.skill-tags.zh li'))
+        .filter((el) => el.scrollWidth > el.clientWidth + 1)
+        .map((el) => el.textContent.trim());
+    });
+    assert.strictEqual(zhTruncatedSkills.length, 0, `Truncated ZH skill items at 1200px: ${zhTruncatedSkills.join(', ')}`);
 
     for (const pdfPath of ['/resume.pdf', '/resume-en.pdf']) {
       const pdfRes = await page.request.get(`http://localhost:4173${pdfPath}`);
@@ -187,18 +204,27 @@ async function main() {
     assert(!/[\u4e00-\u9fff]/.test(enCheck.title), `EN mode document.title should not contain Chinese: ${enCheck.title}`);
     assert.strictEqual(enCheck.leaks.length, 0, `EN mode leaked visible Chinese text:\n${enCheck.leaks.join('\n')}`);
 
-    // 6b. Verify EN mode switches resume links to ./resume-en.pdf and heart easter egg still works
+    // 6b. Verify EN mode switches resume links to ./resume-en.pdf, zero truncated EN skill items, and heart easter egg works
     const enResumeLinks = await page.evaluate(() =>
       ['.print-btn', '.social-resume'].map((sel) => {
         const el = document.querySelector(sel);
-        return el ? { sel, href: el.getAttribute('href'), download: el.getAttribute('download') } : null;
+        return el ? { sel, href: el.getAttribute('href'), target: el.getAttribute('target'), download: el.getAttribute('download') } : null;
       })
     );
     for (const item of enResumeLinks) {
       assert(item, 'Expected resume link to exist in EN mode');
       assert.strictEqual(item.href, './resume-en.pdf', `EN ${item.sel} should point to ./resume-en.pdf, got ${item.href}`);
-      assert.strictEqual(item.download, 'Lyu_Bingrong_Resume.pdf', `EN ${item.sel} download mismatch: ${item.download}`);
+      assert.strictEqual(item.target, '_blank', `EN ${item.sel} should open in new tab`);
+      assert.strictEqual(item.download, null, `EN ${item.sel} should open inline without forced download attr`);
     }
+    const enTruncatedSkills = await page.evaluate(() => {
+      return Array.from(document.querySelectorAll('.skill-tags.en li'))
+        .filter((el) => el.scrollWidth > el.clientWidth + 1)
+        .map((el) => el.textContent.trim());
+    });
+    assert.strictEqual(enTruncatedSkills.length, 0, `Truncated EN skill items at 1200px: ${enTruncatedSkills.join(', ')}`);
+    const enSkillsEl = await page.$('.skills-block');
+    if (enSkillsEl) await enSkillsEl.screenshot({ path: path.join(ARTIFACT_DIR, 'desktop_skills_en.png') });
     await page.click('#like-badge');
     await page.waitForTimeout(100);
     const eggTooltipShown = await page.$eval('#egg', (el) => el.classList.contains('show-tooltip'));
@@ -222,16 +248,60 @@ async function main() {
     if (printHero) await printHero.screenshot({ path: path.join(ARTIFACT_DIR, 'print_preview.png') });
     await page.emulateMedia({ media: 'screen' });
 
+    // 7b. Wide desktop (1920x1080) Back-to-Top clearance check & bottom viewport screenshot
+    await page.setViewportSize({ width: 1920, height: 1080 });
+    await page.mouse.move(0, 0);
+    await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
+    await page.waitForTimeout(300);
+    const wideBackTop = await page.evaluate(() => {
+      const bt = document.getElementById('back-top').getBoundingClientRect();
+      const contact = document.querySelector('.contact-card').getBoundingClientRect();
+      return {
+        backTopLeft: Math.round(bt.left),
+        backTopRight: Math.round(bt.right),
+        contactRight: Math.round(contact.right),
+        gap: Math.round(bt.left - contact.right)
+      };
+    });
+    assert(wideBackTop.gap >= 150, `At 1920px Back-to-Top should sit far right of centered content, got ${JSON.stringify(wideBackTop)}`);
+    await page.screenshot({ path: path.join(ARTIFACT_DIR, 'desktop_1920_bottom.png') });
+
+    // 7c. 1024px Hero .figs overflow check
+    await page.setViewportSize({ width: 1024, height: 768 });
+    await page.evaluate(() => window.scrollTo(0, 0));
+    await page.waitForTimeout(250);
+    const figs1024 = await page.evaluate(() => {
+      return Array.from(document.querySelectorAll('.figs div')).map((card) => {
+        const cr = card.getBoundingClientRect();
+        const dd = card.querySelector('dd').getBoundingClientRect();
+        return { text: card.querySelector('dd').textContent.trim(), overflowPx: Math.round(dd.right - cr.right) };
+      });
+    });
+    for (const f of figs1024) {
+      assert(f.overflowPx <= 1, `1024px .figs dd overflowed card border: ${JSON.stringify(f)}`);
+    }
+    const hero1024 = await page.$('.cover');
+    if (hero1024) await hero1024.screenshot({ path: path.join(ARTIFACT_DIR, 'desktop_1024_hero.png') });
+
     // 8. Mobile viewport check (390x844)
     await page.setViewportSize({ width: 390, height: 844 });
+    await page.evaluate(() => window.scrollTo(0, 0));
     await page.waitForTimeout(400);
 
-    const overflow = await page.evaluate(() => ({
-      scrollWidth: document.documentElement.scrollWidth,
-      innerWidth: window.innerWidth,
-      bodyScrollWidth: document.body.scrollWidth
-    }));
-    assert.strictEqual(overflow.scrollWidth, overflow.innerWidth, `Mobile horizontal overflow detected: ${JSON.stringify(overflow)}`);
+    const mobileMetrics = await page.evaluate(() => {
+      const mast = document.querySelector('.mast').getBoundingClientRect();
+      const cta = document.querySelector('.print-btn').getBoundingClientRect();
+      return {
+        scrollWidth: document.documentElement.scrollWidth,
+        innerWidth: window.innerWidth,
+        bodyScrollWidth: document.body.scrollWidth,
+        headerHeight: Math.round(mast.height),
+        ctaBottom: Math.round(cta.bottom)
+      };
+    });
+    assert.strictEqual(mobileMetrics.scrollWidth, mobileMetrics.innerWidth, `Mobile horizontal overflow detected: ${JSON.stringify(mobileMetrics)}`);
+    assert(mobileMetrics.headerHeight <= 140, `Mobile header should stay compact (<=140px), got ${mobileMetrics.headerHeight}px`);
+    await page.screenshot({ path: path.join(ARTIFACT_DIR, 'mobile_viewport_top.png') });
 
     for (const [sel, file] of [
       ['.cover', 'mobile_hero.png'],
@@ -246,9 +316,9 @@ async function main() {
 
     assert.strictEqual(errors.length, 0, `Console/page errors detected: ${errors.join('; ')}`);
     console.log('All behavioral checks passed!');
-    console.log('Back-to-Top / ScrollSpy check:', overlapCheck);
+    console.log('Back-to-Top 1200px:', overlapCheck, '1920px:', wideBackTop);
     console.log('EN-mode leaks:', enCheck.leaks.length);
-    console.log('Mobile overflow check:', overflow);
+    console.log('Mobile metrics:', mobileMetrics);
   } finally {
     await browser.close();
     stopPreview(preview);

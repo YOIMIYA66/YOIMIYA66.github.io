@@ -39,7 +39,7 @@ export class PixelCompanion {
     this.quotes = [
       'NO TOYS',
       'TRUTH✓',
-      '6.5K★',
+      '6.9K★',
       'XERJ★',
       'EVAL AI',
       'READY!'
@@ -66,6 +66,11 @@ export class PixelCompanion {
     this.lastTime = performance.now();
     this.animate = this.animate.bind(this);
     this.rafId = requestAnimationFrame(this.animate);
+  }
+
+  setClawdStars(stars) {
+    if (!Number.isFinite(stars) || stars <= 0) return;
+    this.quotes[2] = `${(Math.floor(stars / 100) / 10).toFixed(1)}K★`;
   }
 
   bindEvents() {
