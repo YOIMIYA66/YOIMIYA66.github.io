@@ -31,7 +31,7 @@ def get_fonts():
         'zh_micro': font_zh_micro
     }
 
-def create_work02_eye_showcase():
+def create_work02_eye_showcase(lang='zh'):
     f = get_fonts()
     raw_arch = Image.open('scripts/source-assets/eye-detection-architecture.png').convert('RGB')
     
@@ -63,7 +63,11 @@ def create_work02_eye_showcase():
     # === Section Header ===
     sec_top = 50
     draw.rectangle([margin_x, sec_top, margin_x + inner_w, sec_top + 28], fill=(16, 24, 39, 255))
-    draw.text((margin_x + 12, sec_top + 6), "“明眸八疾”双眼孪生权重共享卷积主干网络 (Weight-shared Twin CNN) 与特征交叉融合架构", fill=(56, 189, 248, 255), font=f['zh_title'])
+    if lang == 'en':
+        header_text = '"Mingmou Baji" Bilateral Weight-Shared Twin CNN & Cross-Eye Feature Fusion Architecture'
+        draw.text((margin_x + 12, sec_top + 7), header_text, fill=(56, 189, 248, 255), font=f['md'])
+    else:
+        draw.text((margin_x + 12, sec_top + 6), "“明眸八疾”双眼孪生权重共享卷积主干网络 (Weight-shared Twin CNN) 与特征交叉融合架构", fill=(56, 189, 248, 255), font=f['zh_title'])
     
     # === Main Architecture Card ===
     arch_card_top = sec_top + 28
@@ -92,23 +96,37 @@ def create_work02_eye_showcase():
     draw.rectangle([margin_x, bar_top, margin_x + inner_w, bar_top + bar_h], fill=(16, 24, 39, 255), outline=(34, 47, 67, 255), width=1)
     
     col_w = inner_w // 4
-    specs = [
-        ("综合多病种诊断 AUC", "98.4% (Multi-label)", (56, 189, 248, 255)),
-        ("多任务解耦诊断头", "8 类眼疾独立 Softmax", (251, 191, 36, 255)),
-        ("双眼对称特征融合", "Cross-Eye Feature Fusion", (52, 211, 153, 255)),
-        ("国家级权威认证", "第十九届“挑战杯”国赛一等奖", (248, 113, 113, 255))
-    ]
+    if lang == 'en':
+        specs = [
+            ("MULTI-LABEL AUC", "98.4% (8 Diseases)", (56, 189, 248, 255)),
+            ("DIAGNOSIS HEADS", "8 Decoupled Softmax", (251, 191, 36, 255)),
+            ("BILATERAL SYMMETRY", "Cross-Eye Feature Fusion", (52, 211, 153, 255)),
+            ("NATIONAL RECOGNITION", "19th Challenge Cup Nat'l 1st", (248, 113, 113, 255))
+        ]
+        lbl_font = f['sm']
+        val_font = f['md']
+    else:
+        specs = [
+            ("综合多病种诊断 AUC", "98.4% (Multi-label)", (56, 189, 248, 255)),
+            ("多任务解耦诊断头", "8 类眼疾独立 Softmax", (251, 191, 36, 255)),
+            ("双眼对称特征融合", "Cross-Eye Feature Fusion", (52, 211, 153, 255)),
+            ("国家级权威认证", "第十九届“挑战杯”国赛一等奖", (248, 113, 113, 255))
+        ]
+        lbl_font = f['zh_micro']
+        val_font = f['zh_tag']
     
     for i, (label, val, color) in enumerate(specs):
         cx = margin_x + (i * col_w)
         if i > 0:
             draw.line([cx, bar_top + 10, cx, bar_top + bar_h - 10], fill=(38, 53, 74, 255), width=1)
-        draw.text((cx + 18, bar_top + 12), label, fill=(148, 163, 184, 255), font=f['zh_micro'])
-        draw.text((cx + 18, bar_top + 33), val, fill=color, font=f['zh_tag'])
+        draw.text((cx + 18, bar_top + 12), label, fill=(148, 163, 184, 255), font=lbl_font)
+        draw.text((cx + 18, bar_top + 33), val, fill=color, font=val_font)
         
-    canvas.save('public/assets/work02-vision-showcase.png', 'PNG', optimize=True)
-    canvas.convert('RGB').save('public/assets/work02-vision-showcase.webp', 'WEBP', quality=90, method=6)
-    print("Created cropped work02-vision-showcase.png and .webp successfully!")
+    suffix = '-en' if lang == 'en' else ''
+    canvas.save(f'public/assets/work02-vision-showcase{suffix}.png', 'PNG', optimize=True)
+    canvas.convert('RGB').save(f'public/assets/work02-vision-showcase{suffix}.webp', 'WEBP', quality=90, method=6)
+    print(f"Created work02-vision-showcase{suffix}.png and .webp successfully!")
 
 if __name__ == '__main__':
-    create_work02_eye_showcase()
+    create_work02_eye_showcase('zh')
+    create_work02_eye_showcase('en')

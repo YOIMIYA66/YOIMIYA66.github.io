@@ -204,7 +204,34 @@ async function main() {
     assert(!/[\u4e00-\u9fff]/.test(enCheck.title), `EN mode document.title should not contain Chinese: ${enCheck.title}`);
     assert.strictEqual(enCheck.leaks.length, 0, `EN mode leaked visible Chinese text:\n${enCheck.leaks.join('\n')}`);
 
-    // 6b. Verify EN mode switches resume links to ./resume-en.pdf, zero truncated EN skill items, and heart easter egg works
+    // 6b. Verify EN mode switches resume links to ./resume-en.pdf, Work 02/03 showcase images to EN variants, zero truncated EN skill items, and heart easter egg works
+    const enShowcaseAssets = await page.evaluate(() => {
+      return ['#cv-projects', '#kaggle-project'].map((sel) => {
+        const src = document.querySelector(`${sel} picture source`)?.getAttribute('srcset') || '';
+        const img = document.querySelector(`${sel} picture img`);
+        return { sel, srcset: src, imgSrc: img?.getAttribute('src') || '', alt: img?.getAttribute('alt') || '' };
+      });
+    });
+    for (const item of enShowcaseAssets) {
+      assert(item.srcset.includes('-en.webp'), `EN ${item.sel} <source> should use -en.webp, got ${item.srcset}`);
+      assert(item.imgSrc.includes('-en.png'), `EN ${item.sel} <img> should use -en.png, got ${item.imgSrc}`);
+      assert(!/[\u4e00-\u9fff]/.test(item.alt), `EN ${item.sel} alt should not contain Chinese, got ${item.alt}`);
+    }
+
+    const a11yChecks = await page.evaluate(() => {
+      const skip = document.querySelector('.skip-link')?.getAttribute('href');
+      const live = document.getElementById('live-status')?.getAttribute('aria-live');
+      const headings = Array.from(document.querySelectorAll('h1,h2,h3,h4,h5,h6')).map((h) => Number(h.tagName[1]));
+      let skipped = false;
+      for (let i = 1; i < headings.length; i++) {
+        if (headings[i] - headings[i - 1] > 1) skipped = true;
+      }
+      return { skip, live, skipped };
+    });
+    assert.strictEqual(a11yChecks.skip, '#main-content', `Expected skip link to #main-content, got ${a11yChecks.skip}`);
+    assert.strictEqual(a11yChecks.live, 'polite', `Expected polite live region, got ${a11yChecks.live}`);
+    assert.strictEqual(a11yChecks.skipped, false, 'Heading hierarchy should not skip levels (e.g. h2 -> h4)');
+
     const enResumeLinks = await page.evaluate(() =>
       ['.print-btn', '.social-resume'].map((sel) => {
         const el = document.querySelector(sel);
@@ -280,6 +307,12 @@ async function main() {
     for (const f of figs1024) {
       assert(f.overflowPx <= 1, `1024px .figs dd overflowed card border: ${JSON.stringify(f)}`);
     }
+    const data1024Overflow = await page.evaluate(() => {
+      return Array.from(document.querySelectorAll('.data dt, .data dd'))
+        .filter((el) => el.scrollWidth > el.clientWidth + 2)
+        .map((el) => el.textContent.trim());
+    });
+    assert.strictEqual(data1024Overflow.length, 0, `1024px .data items overflowed: ${data1024Overflow.join(', ')}`);
     const hero1024 = await page.$('.cover');
     if (hero1024) await hero1024.screenshot({ path: path.join(ARTIFACT_DIR, 'desktop_1024_hero.png') });
 

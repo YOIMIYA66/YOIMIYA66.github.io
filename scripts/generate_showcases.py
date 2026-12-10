@@ -36,7 +36,7 @@ try:
 except ImportError:
     from generate_eye_showcase import create_work02_eye_showcase as create_work02
 
-def create_work03():
+def create_work03(lang='zh'):
     f = get_fonts()
     kaggle_img = Image.open('scripts/source-assets/kaggle-medals-record.png').convert('RGBA')
     
@@ -85,6 +85,16 @@ def create_work03():
     b_top = card_top + card_h + 14
     b_h = 126
     col_w = (card_w - 24) // 3
+    if lang == 'en':
+        desc1 = "Low-resource Akkadian augmentation & PEFT"
+        desc2 = "Test-Time Search (TTS) & CoT pruning"
+        desc3 = "Multi-task representation & large-scale recall"
+        desc_font = f['title']
+    else:
+        desc1 = "阿卡德古语稀缺语料增强与 PEFT 微调"
+        desc2 = "测试时推理搜索 (TTS) 与思维链剪枝"
+        desc3 = "腾讯推荐多任务表征与大规模召回"
+        desc_font = f['zh_body']
     
     # Col 1: Deep Past
     draw.rectangle([card_margin, b_top, card_margin + col_w, b_top + b_h], fill=(16, 24, 39, 255), outline=(34, 47, 67, 255), width=1)
@@ -93,7 +103,7 @@ def create_work03():
     # Bronze badge box
     draw.rectangle([card_margin + 16, b_top + 68, card_margin + 160, b_top + 88], fill=(180, 83, 9, 255))
     draw.text((card_margin + 24, b_top + 71), "BRONZE · TOP 5.3%", fill=(255, 255, 255, 255), font=f['sm'])
-    draw.text((card_margin + 16, b_top + 98), "阿卡德古语稀缺语料增强与 PEFT 微调", fill=(148, 163, 184, 255), font=f['zh_body'])
+    draw.text((card_margin + 16, b_top + 98), desc1, fill=(148, 163, 184, 255), font=desc_font)
     
     # Col 2: Nemotron
     col2_x = card_margin + col_w + 12
@@ -103,7 +113,7 @@ def create_work03():
     # Bronze badge box
     draw.rectangle([col2_x + 16, b_top + 68, col2_x + 160, b_top + 88], fill=(180, 83, 9, 255))
     draw.text((col2_x + 24, b_top + 71), "BRONZE · TOP 6.1%", fill=(255, 255, 255, 255), font=f['sm'])
-    draw.text((col2_x + 16, b_top + 98), "测试时推理搜索 (TTS) 与思维链剪枝", fill=(148, 163, 184, 255), font=f['zh_body'])
+    draw.text((col2_x + 16, b_top + 98), desc2, fill=(148, 163, 184, 255), font=desc_font)
 
     # Col 3: KDD Cup
     col3_x = col2_x + col_w + 12
@@ -113,12 +123,15 @@ def create_work03():
     # Top 8.5% badge box
     draw.rectangle([col3_x + 16, b_top + 68, col3_x + 150, b_top + 88], fill=(3, 105, 161, 255))
     draw.text((col3_x + 24, b_top + 71), "GLOBAL TOP 8.5%", fill=(255, 255, 255, 255), font=f['sm'])
-    draw.text((col3_x + 16, b_top + 98), "腾讯推荐多任务表征与大规模召回", fill=(148, 163, 184, 255), font=f['zh_body'])
+    draw.text((col3_x + 16, b_top + 98), desc3, fill=(148, 163, 184, 255), font=desc_font)
 
-    canvas.save('public/assets/work03-kaggle-showcase.png', 'PNG', optimize=True)
-    canvas.convert('RGB').save('public/assets/work03-kaggle-showcase.webp', 'WEBP', quality=90, method=6)
-    print("Created work03-kaggle-showcase.png and .webp successfully!")
+    suffix = '-en' if lang == 'en' else ''
+    canvas.save(f'public/assets/work03-kaggle-showcase{suffix}.png', 'PNG', optimize=True)
+    canvas.convert('RGB').save(f'public/assets/work03-kaggle-showcase{suffix}.webp', 'WEBP', quality=90, method=6)
+    print(f"Created work03-kaggle-showcase{suffix}.png and .webp successfully!")
 
 if __name__ == '__main__':
-    create_work02()
-    create_work03()
+    create_work02('zh')
+    create_work02('en')
+    create_work03('zh')
+    create_work03('en')

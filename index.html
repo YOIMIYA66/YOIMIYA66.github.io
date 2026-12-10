@@ -69,6 +69,10 @@
 <div class="lamp" aria-hidden="true"></div>
 
 <div class="page" id="top">
+  <a class="skip-link" href="#main-content">
+    <span class="zh">跳至正文</span>
+    <span class="en">Skip to main content</span>
+  </a>
   <!-- ===== 刊头（吸顶状态感知容器） ===== -->
   <div class="mast-wrap">
     <header class="mast">
@@ -94,13 +98,13 @@
     </header>
   </div>
 
-  <main>
+  <main id="main-content" tabindex="-1">
     <!-- ===== 封面故事 ===== -->
     <section class="cover">
       <div>
         <p class="kicker">
           <span class="zh"><span class="pixel-chip">PROG_PROFILE</span> 个人简介 · 软件工程 × AI 评测与系统工程</span>
-          <span class="en"><span class="pixel-chip">PROG_PROFILE</span> Profile · Software Engineering × AI Evaluation &amp; Systems</span>
+          <span class="en"><span class="pixel-chip">PROG_PROFILE</span> Software Engineering × AI Eval &amp; Systems</span>
         </p>
         <!-- 中文名：竖排印章（严密居中对齐） -->
         <h1 class="name">Lyu Bingrong<span class="seal" lang="zh-CN" aria-label="吕炳荣"><span>吕</span><span>炳</span><span>荣</span></span></h1>
@@ -109,13 +113,13 @@
           <span class="en">AI Systems Engineer · LLM Evaluation &amp; Safety · Computer Vision</span>
         </p>
         <div class="hero-focus-tags">
-          <span class="focus-pill"><span class="p-dot amber"></span><span class="zh"><strong>大模型安全评测</strong> · BAAI</span><span class="en"><strong>LLM Safety &amp; Eval</strong> · BAAI</span></span>
+          <span class="focus-pill"><span class="p-dot amber"></span><span class="zh"><strong>大模型安全评测</strong> · BAAI</span><span class="en"><strong>LLM Safety</strong> · BAAI</span></span>
           <span class="focus-pill"><span class="p-dot green"></span><span class="zh"><strong>AI Agent 开源</strong> · <span data-stat="clawd-stars-short">6.9k</span>★</span><span class="en"><strong>AI Agent OSS</strong> · <span data-stat="clawd-stars-short">6.9k</span>★</span></span>
           <span class="focus-pill"><span class="p-dot cyan"></span><span class="zh"><strong>计算机视觉</strong> · 挑战杯国一</span><span class="en"><strong>Vision AI</strong> · Challenge Cup 1st</span></span>
         </div>
         <p class="lead">
-          <span class="zh">中北大学软件工程毕业 · 曾于北京智源研究院（BAAI）实习从事大模型越狱评测与 Arena 数据分析，任百度飞桨领航团团长。开源项目 <span class="nb">Clawd on Desk (<span data-stat="clawd-stars-exact">6,900</span>★)</span> 核心维护者，架构提交入选 <span class="nb">XERJ (★<span data-stat="xerj-stars-short">26.7K</span>)</span> 参考示例；获“挑战杯”国一、RAICOM 国二与 2× Kaggle 铜牌。</span>
-          <span class="en">B.S. in Software Engineering (NUC); former BAAI LLM evaluation intern and PaddlePaddle Campus Leader. Core maintainer of <span class="nb">Clawd on Desk (<span data-stat="clawd-stars-exact">6,900</span>★)</span> with an architectural commit selected by <span class="nb">XERJ (★<span data-stat="xerj-stars-short">26.7K</span>)</span>. Challenge Cup Nat'l 1st, RAICOM Nat'l 2nd, and 2× Kaggle Bronze.</span>
+          <span class="zh">中北大学软件工程毕业 · 曾于北京智源研究院（BAAI）实习从事大模型越狱评测与 Arena 数据分析，曾任百度飞桨领航团团长。专注 <span class="nb">AI Agent 运行时工程</span>、<span class="nb">可复现大模型评测</span> 与计算机视觉应用交付。</span>
+          <span class="en">B.S. in Software Engineering (NUC); former BAAI LLM safety evaluation intern and PaddlePaddle Campus Leader. Focused on <span class="nb">AI Agent runtime engineering</span>, <span class="nb">reproducible LLM evaluation</span>, and applied computer vision.</span>
         </p>
         <dl class="figs">
           <div>
@@ -136,28 +140,32 @@
           </div>
         </dl>
         <div class="links">
-          <a class="go" href="#work"><span class="zh">阅览作品 ↓</span><span class="en">See my work ↓</span></a>
-          <a class="print-btn" href="./resume.pdf" data-href-zh="./resume.pdf" data-href-en="./resume-en.pdf" target="_blank" rel="noopener" title="新标签页预览或下载吕炳荣的个人简历 (PDF)" data-title-zh="新标签页预览或下载吕炳荣的个人简历 (PDF)" data-title-en="Preview or download Lyu Bingrong's Resume (PDF)">
-            <svg class="dl-icon" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M2.5 11v2.5a.5.5 0 0 0 .5.5h10a.5.5 0 0 0 .5-.5V11"/>
-              <polyline points="4.5 7.5 8 11 11.5 7.5"/>
-              <line x1="8" y1="1.5" x2="8" y2="11"/>
-            </svg>
-            <span class="zh">查看简历 PDF</span>
-            <span class="en">View Resume (PDF)</span>
-          </a>
-          <span class="email-pill">
-            <a class="email-send" href="mailto:lyubingrong@foxmail.com" title="点击直接发送邮件至主邮箱" data-title-zh="点击直接发送邮件至主邮箱" data-title-en="Send email to primary inbox">lyubingrong@foxmail.com</a>
-            <button class="email-copy" type="button" id="copy-mail-cover" data-copy="lyubingrong@foxmail.com" aria-label="复制主邮箱 / Copy primary email">
-              <span class="note"><span class="zh">复制</span><span class="en">copy</span></span>
-            </button>
-          </span>
-          <span class="email-pill email-pill--alt">
-            <a class="email-send" href="mailto:lvbingrong0129@gmail.com" title="点击直接发送邮件至备用邮箱" data-title-zh="点击直接发送邮件至备用邮箱" data-title-en="Send email to backup inbox"><span class="mail-tag"><span class="zh">备用</span><span class="en">ALT</span></span>lvbingrong0129@gmail.com</a>
-            <button class="email-copy" type="button" id="copy-mail-cover-alt" data-copy="lvbingrong0129@gmail.com" aria-label="复制备用邮箱 / Copy backup email">
-              <span class="note"><span class="zh">复制</span><span class="en">copy</span></span>
-            </button>
-          </span>
+          <div class="links-row">
+            <a class="go" href="#work"><span class="zh">阅览作品 ↓</span><span class="en">See my work ↓</span></a>
+            <a class="print-btn" href="./resume.pdf" data-href-zh="./resume.pdf" data-href-en="./resume-en.pdf" target="_blank" rel="noopener" title="新标签页预览或下载吕炳荣的个人简历 (PDF)" data-title-zh="新标签页预览或下载吕炳荣的个人简历 (PDF)" data-title-en="Preview or download Lyu Bingrong's Resume (PDF)">
+              <svg class="dl-icon" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M2.5 11v2.5a.5.5 0 0 0 .5.5h10a.5.5 0 0 0 .5-.5V11"/>
+                <polyline points="4.5 7.5 8 11 11.5 7.5"/>
+                <line x1="8" y1="1.5" x2="8" y2="11"/>
+              </svg>
+              <span class="zh">查看简历 PDF</span>
+              <span class="en">View Resume (PDF)</span>
+            </a>
+          </div>
+          <div class="links-row links-row--mail">
+            <span class="email-pill">
+              <a class="email-send" href="mailto:lyubingrong@foxmail.com" title="点击直接发送邮件至主邮箱" data-title-zh="点击直接发送邮件至主邮箱" data-title-en="Send email to primary inbox">lyubingrong@foxmail.com</a>
+              <button class="email-copy" type="button" id="copy-mail-cover" data-copy="lyubingrong@foxmail.com" aria-label="复制主邮箱 / Copy primary email">
+                <span class="note"><span class="zh">复制</span><span class="en">copy</span></span>
+              </button>
+            </span>
+            <span class="email-pill email-pill--alt">
+              <a class="email-send" href="mailto:lvbingrong0129@gmail.com" title="点击直接发送邮件至备用邮箱" data-title-zh="点击直接发送邮件至备用邮箱" data-title-en="Send email to backup inbox"><span class="mail-tag"><span class="zh">备用</span><span class="en">ALT</span></span>lvbingrong0129@gmail.com</a>
+              <button class="email-copy" type="button" id="copy-mail-cover-alt" data-copy="lvbingrong0129@gmail.com" aria-label="复制备用邮箱 / Copy backup email">
+                <span class="note"><span class="zh">复制</span><span class="en">copy</span></span>
+              </button>
+            </span>
+          </div>
         </div>
         <p class="status">
           <span class="pixel-led" aria-hidden="true"></span>
@@ -201,7 +209,7 @@
     </nav>
 
     <!-- ===== 01 关于我 ===== -->
-    <section class="sec" id="about">
+    <section class="sec" id="about" tabindex="-1">
       <header class="sec-head">
         <span class="sec-no">01</span>
         <h2><span class="zh">关于我</span><span class="en">About</span></h2>
@@ -216,13 +224,13 @@
               <span class="zh">把指标做实，把工程写稳，做经得起检验的 AI 应用与评测工作。</span>
               <span class="en">Keep metrics grounded, write reliable code, and build AI tools and evaluations that hold up in practice.</span>
             </h3>
-            <p class="drop zh">我是吕炳荣（YOIMIYA66），毕业于<strong>中北大学软件工程专业</strong>。在校与实习期间，我主要围绕三个方向做工程与算法实践：一是参与<strong>大模型安全越狱评测、对话数据分析与评测集构建</strong>；二是深度维护 <strong>AI 编程工具桌面伴侣开源项目</strong>；三是结合计算机视觉竞赛完成<strong>眼底影像辅助诊断</strong>与<strong>恶劣天气交通标识识别</strong>项目开发。</p>
-            <p class="zh">曾在<strong>北京智源人工智能研究院（BAAI）</strong>智能评测组实习，负责越狱攻击范式梳理、LMSYS Arena 2.8万+ 真实对话意图画像与分布分析，以及双语评测集构建；曾任中北大学百度飞桨领航团团长；同时作为开源项目 <strong>Clawd on Desk（<span data-stat="clawd-stars-short">6.9k</span>+ Stars）</strong>核心维护者累计合并 <span data-stat="clawd-prs">74</span> 个 PR，其中一次设置架构提交被 <strong>XERJ (★<span data-stat="xerj-stars-short">26.7K</span>)</strong> 收录为官方参考示例。</p>
-            <p class="zh">相比停留在演示阶段的 Demo，我更看重代码是否清晰可维护、评测数据是否扎实可复现、交出去的功能能否长期稳定运行。</p>
+            <p class="drop zh">我是吕炳荣（YOIMIYA66），毕业于<strong>中北大学软件工程专业</strong>。在校与实习期间，我持续围绕三条主线做工程与算法落地：大模型安全越狱评测与对话数据分析、AI 编程工具桌面运行时工程，以及面向医疗影像与复杂交通场景的计算机视觉算法。</p>
+            <p class="zh">在<strong>北京智源研究院（BAAI）</strong>智能评测组实习时，我习惯从原始语料分布与攻防边界出发，用可复现的数据清洗规则和量化指标拆解模型短板；在长期维护 <strong>Clawd on Desk</strong>（合并 <span data-stat="clawd-prs">74</span> 个 PR，设置架构提交入选 <strong>XERJ (★<span data-stat="xerj-stars-short">26.7K</span>)</strong> 参考示例）及共建飞桨 <strong>cli-trainer</strong> 的过程中，也沉淀了状态机解耦、多端稳定性治理与自动化发版实践。</p>
+            <p class="zh">相比停留在演示阶段的一次性 Demo，我更看重边界是否清晰、评测口径是否扎实可复核、交到用户手里的软件能否每天稳定运行。</p>
 
-            <p class="drop en">I'm Lyu Bingrong (YOIMIYA66), a Software Engineering graduate from North University of China. My hands-on work spans three areas: LLM safety red-teaming and evaluation data analysis, desktop engineering for AI coding agent tools, and applied computer vision projects in ophthalmic medical imaging and adverse-weather traffic sign recognition.</p>
-            <p class="en">I previously interned in the Intelligent Evaluation Group at the <strong>Beijing Academy of Artificial Intelligence (BAAI)</strong>, researching jailbreak taxonomies, profiling 28k+ LMSYS Chatbot Arena prompts across 15 intent dimensions, and building bilingual evaluation suites. I also led the Baidu PaddlePaddle Pilot Group at NUC and serve as a core maintainer of <strong>Clawd on Desk (<span data-stat="clawd-stars-short">6.9k</span>+ stars)</strong> with <span data-stat="clawd-prs">74</span> merged PRs, including a settings architecture commit selected by <strong>XERJ (★<span data-stat="xerj-stars-short">26.7K</span>)</strong> as a reference example.</p>
-            <p class="en">Rather than fragile one-off demos, I care about clear maintainable code, reproducible evaluation metrics, and software that runs reliably day to day.</p>
+            <p class="drop en">My name is Lyu Bingrong (YOIMIYA66), a Software Engineering graduate from North University of China. My hands-on work centers on three tracks: LLM safety evaluation and prompt analytics, desktop runtime engineering for AI coding agents, and applied computer vision in ophthalmic imaging and adverse-weather perception.</p>
+            <p class="en">During my internship in the Intelligent Evaluation Group at <strong>BAAI</strong>, I focused on mapping model failure modes through empirical prompt distributions and reproducible red-teaming suites rather than black-box assumptions. Maintaining <strong>Clawd on Desk</strong> (<span data-stat="clawd-prs">74</span> merged PRs, with a settings architecture commit pinned by <strong>XERJ (★<span data-stat="xerj-stars-short">26.7K</span>)</strong>) and contributing to PaddlePaddle's <strong>cli-trainer</strong> further sharpened my focus on clean state decoupling, cross-platform resilience, and automated release pipelines.</p>
+            <p class="en">Rather than fragile one-off demos, I care about clear engineering boundaries, verifiable evaluation metrics, and software that runs reliably every day.</p>
           </div>
         </div>
 
@@ -253,11 +261,11 @@
       <!-- ===== 全宽技术栈与核心工程能力全景面板 ===== -->
       <div class="skills-block">
         <div class="skills-header">
-          <div class="skills-title">
+          <h3 class="skills-title">
             <span class="pixel-chip">STACK_MATRIX</span>
             <span class="zh">技术栈与核心能力全景</span>
             <span class="en">Core Capabilities &amp; Technical Stack</span>
-          </div>
+          </h3>
           <span class="skills-status">
             <span class="pixel-led-sm pixel-led--emerald" aria-hidden="true"></span>
             <span>4 FOCUS AREAS</span>
@@ -302,14 +310,14 @@
               <span class="en">Clawd on Desk (<span data-stat="clawd-stars-short">6.9k</span>★) maintainer · Reference example on XERJ (★<span data-stat="xerj-stars-short">26.7K</span>)</span>
             </p>
             <ul class="skill-tags zh">
-              <li class="highlight">入选 XERJ <span data-stat="xerj-stars-short">26.7K</span>★ 参考示例</li>
+              <li class="highlight">入选 XERJ (★<span data-stat="xerj-stars-short">26.7K</span>) 参考示例</li>
               <li>多 AI Agent 运行时 Hook 接入</li>
               <li>异步进程状态监控与节流调度</li>
               <li>全局设置架构解耦与状态广播</li>
               <li>Electron / Node.js 桌面工程</li>
             </ul>
             <ul class="skill-tags en">
-              <li class="highlight">XERJ <span data-stat="xerj-stars-short">26.7K</span>★ Reference Example</li>
+              <li class="highlight">XERJ (★<span data-stat="xerj-stars-short">26.7K</span>) Reference Example</li>
               <li>Multi-Agent Runtime Hook Integration</li>
               <li>Async Process Monitoring &amp; Throttling</li>
               <li>Decoupled Settings &amp; State Flow</li>
@@ -350,8 +358,8 @@
               <h4><span class="zh">工程工具链与交付</span><span class="en">Tooling &amp; Delivery</span></h4>
             </div>
             <p class="skill-card-desc">
-              <span class="zh">工程代码规范、自动化 CI/CD 与跨平台打包发版</span>
-              <span class="en">Clean engineering standards, automated CI/CD &amp; packaging</span>
+              <span class="zh">自动化发版流水线、容器化部署与跨平台工程交付</span>
+              <span class="en">Automated release pipelines, containerization &amp; cross-platform delivery</span>
             </p>
             <ul class="skill-tags zh">
               <li class="highlight">winget 官方自动化发版流水线</li>
@@ -373,7 +381,7 @@
     </section>
 
     <!-- ===== 02 作品 ===== -->
-    <section class="sec" id="work">
+    <section class="sec" id="work" tabindex="-1">
       <header class="sec-head">
         <span class="sec-no">02</span>
         <h2><span class="zh">代表作品</span><span class="en">Featured Work</span></h2>
@@ -427,12 +435,12 @@
 
           <div>
             <dl class="data">
-              <div><dt>GitHub stars</dt><dd data-stat="clawd-stars-exact">6,900</dd></div>
-              <div><dt><span class="zh">核心 PR 提交已合并</span><span class="en">Merged PRs</span></dt><dd data-stat="clawd-prs">74</dd></div>
-              <div><dt><span class="zh">个正式发布版本</span><span class="en">Releases</span></dt><dd data-stat="clawd-releases">44</dd></div>
-              <div><dt><span class="zh">GitHub Releases 下载</span><span class="en">Release Downloads</span></dt><dd><span class="zh" data-stat="clawd-downloads-zh">25.9万+</span><span class="en" data-stat="clawd-downloads-en">259k+</span></dd></div>
-              <div><dt><span class="zh">款主流 AI 工具接入</span><span class="en">AI Coding Tools</span></dt><dd>26</dd></div>
-              <div><dt><span class="zh">种界面语言支持</span><span class="en">UI Languages</span></dt><dd>7</dd></div>
+              <div><dt>GitHub Stars</dt><dd data-stat="clawd-stars-exact">6,900</dd></div>
+              <div><dt><span class="zh">已合并核心 PR</span><span class="en">Merged PRs</span></dt><dd data-stat="clawd-prs">74</dd></div>
+              <div><dt><span class="zh">正式发布版本</span><span class="en">Releases</span></dt><dd data-stat="clawd-releases">44</dd></div>
+              <div><dt><span class="zh">Releases 累计下载</span><span class="en">Release Downloads</span></dt><dd><span class="zh" data-stat="clawd-downloads-zh">25.9万+</span><span class="en" data-stat="clawd-downloads-en">259k+</span></dd></div>
+              <div><dt><span class="zh">接入 AI 编程工具</span><span class="en">AI Coding Tools</span></dt><dd>26</dd></div>
+              <div><dt><span class="zh">支持界面语言</span><span class="en">UI Languages</span></dt><dd>7</dd></div>
             </dl>
             <p class="asof">
               <span class="zh">数据截至 <span data-stat="stats-updated">2026-12-10</span>（<span data-stat="stats-source-zh">每日自动同步</span>）· 口径：GitHub 公开仓库与 Releases 资产</span>
@@ -469,7 +477,7 @@
               <div class="showcase-screen">
                 <picture>
                   <source srcset="./assets/clawd-hero-poster.webp" type="image/webp" media="(prefers-reduced-motion: reduce)">
-                  <img class="clawd-hero-img" src="./assets/clawd-hero.webp" width="1040" height="500" alt="Clawd on Desk 实时桌面运行动效" loading="lazy" decoding="async" fetchpriority="low">
+                  <img class="clawd-hero-img" src="./assets/clawd-hero.webp" width="1040" height="500" alt="Clawd on Desk 实时桌面运行动效" data-alt-zh="Clawd on Desk 实时桌面运行动效" data-alt-en="Clawd on Desk live desktop companion runtime demo" loading="lazy" decoding="async">
                 </picture>
               </div>
             </div>
@@ -570,7 +578,7 @@
           <span class="zh">作品 02 · 全国“挑战杯”国赛一等奖 &amp; RAICOM 算法赛道国二</span>
           <span class="en">Work 02 · Challenge Cup National 1st Prize &amp; RAICOM National 2nd Prize</span>
         </p>
-        <h3 class="ftitle"><span class="zh">计算机视觉竞赛项目：眼疾辅助筛查 与 恶劣天气交通标识识别</span><span class="en">Computer Vision Projects: Ophthalmic Screening &amp; Adverse Weather Traffic AI</span></h3>
+        <h3 class="ftitle"><span class="zh">计算机视觉竞赛项目：眼疾辅助筛查与恶劣天气交通标识识别</span><span class="en">Computer Vision Projects: Ophthalmic Screening &amp; Adverse Weather Traffic AI</span></h3>
         <p class="dek">
           <span class="zh">围绕医学影像辅助筛查与复杂交通场景开展视觉算法实践，主导并完成两项竞赛系统研发：“明眸八疾”双眼眼底多病种智能辅助诊断系统，以及面向雾霾、暴雨、夜间低照度场景的恶劣天气交通标识识别系统，分别获国家级竞赛一、二等奖。</span>
           <span class="en">Built and led two applied computer vision competition systems in medical imaging and intelligent transportation: "Mingmou Baji" bilateral retinal 8-disease screening and adverse-weather traffic sign recognition, earning National 1st and 2nd prizes respectively.</span>
@@ -581,8 +589,8 @@
             <div class="frame lit showcase-card">
               <div class="showcase-screen">
                 <picture>
-                  <source srcset="./assets/work02-vision-showcase.webp" type="image/webp">
-                  <img class="showcase-img" src="./assets/work02-vision-showcase.png" width="1100" height="640" alt="“明眸八疾”双眼孪生权重共享卷积主干网络与特征交叉融合架构原理示意图" loading="lazy" decoding="async" fetchpriority="low">
+                  <source srcset="./assets/work02-vision-showcase.webp" data-srcset-zh="./assets/work02-vision-showcase.webp" data-srcset-en="./assets/work02-vision-showcase-en.webp" type="image/webp">
+                  <img class="showcase-img" src="./assets/work02-vision-showcase.png" data-src-zh="./assets/work02-vision-showcase.png" data-src-en="./assets/work02-vision-showcase-en.png" width="1100" height="640" alt="“明眸八疾”双眼孪生权重共享卷积主干网络与特征交叉融合架构原理示意图" data-alt-zh="“明眸八疾”双眼孪生权重共享卷积主干网络与特征交叉融合架构原理示意图" data-alt-en="Mingmou Baji bilateral weight-shared twin CNN and cross-eye feature fusion architecture diagram" loading="lazy" decoding="async">
                 </picture>
               </div>
             </div>
@@ -598,10 +606,10 @@
           <div>
             <dl class="data">
               <div><dt><span class="zh">国家级竞赛奖项</span><span class="en">National Awards</span></dt><dd><span class="zh">2 项</span><span class="en">2 Awards</span></dd></div>
-              <div><dt><span class="zh">多病种综合诊断 AUC</span><span class="en">Multi-label AUC</span></dt><dd>98.4%</dd></div>
-              <div><dt><span class="zh">眼底病种解耦诊断</span><span class="en">Retinal Diseases</span></dt><dd><span class="zh">8 类</span><span class="en">8 Classes</span></dd></div>
-              <div><dt><span class="zh">双眼对称特征融合</span><span class="en">Bilateral Fusion</span></dt><dd>Cross-Eye</dd></div>
-              <div><dt><span class="zh">双目眼底训练数据集</span><span class="en">Retinal Dataset</span></dt><dd>ODIR-5K+</dd></div>
+              <div><dt><span class="zh">眼底多病种 AUC</span><span class="en">Multi-label AUC</span></dt><dd>98.4%</dd></div>
+              <div><dt><span class="zh">眼底解耦病种</span><span class="en">Retinal Diseases</span></dt><dd><span class="zh">8 类</span><span class="en">8 Classes</span></dd></div>
+              <div><dt><span class="zh">双目眼底数据集</span><span class="en">Retinal Dataset</span></dt><dd>ODIR-5K+</dd></div>
+              <div><dt><span class="zh">恶劣天气识别链路</span><span class="en">Weather Pipeline</span></dt><dd><span class="zh">两阶段</span><span class="en">2-Stage</span></dd></div>
               <div><dt><span class="zh">软件著作权成果</span><span class="en">Software Copyright</span></dt><dd><span class="zh">已获批</span><span class="en">Granted</span></dd></div>
             </dl>
             <p class="asof">
@@ -661,8 +669,8 @@
             <div class="frame lit showcase-card">
               <div class="showcase-screen">
                 <picture>
-                  <source srcset="./assets/work03-kaggle-showcase.webp" type="image/webp">
-                  <img class="showcase-img" src="./assets/work03-kaggle-showcase.png" width="1000" height="480" alt="Kaggle 国际竞赛奖牌与全球战绩看板" loading="lazy" decoding="async" fetchpriority="low">
+                  <source srcset="./assets/work03-kaggle-showcase.webp" data-srcset-zh="./assets/work03-kaggle-showcase.webp" data-srcset-en="./assets/work03-kaggle-showcase-en.webp" type="image/webp">
+                  <img class="showcase-img" src="./assets/work03-kaggle-showcase.png" data-src-zh="./assets/work03-kaggle-showcase.png" data-src-en="./assets/work03-kaggle-showcase-en.png" width="1000" height="480" alt="Kaggle 国际竞赛奖牌与全球战绩看板" data-alt-zh="Kaggle 国际竞赛奖牌与全球战绩看板" data-alt-en="Kaggle international competition medals and KDD Cup global standings dashboard" loading="lazy" decoding="async">
                 </picture>
               </div>
             </div>
@@ -726,7 +734,7 @@
     </section>
 
     <!-- ===== 03 经历与教育 ===== -->
-    <section class="sec" id="experience">
+    <section class="sec" id="experience" tabindex="-1">
       <header class="sec-head">
         <span class="sec-no">03</span>
         <h2><span class="zh">经历与教育</span><span class="en">Experience &amp; Education</span></h2>
@@ -743,7 +751,7 @@
         <div>
           <small><span class="pixel-chip">ARENA</span> <span class="zh">语料场景画像</span><span class="en">Arena Profiling</span></small>
           <b><span class="zh">2.8万+</span><span class="en">28k+</span></b>
-          <p><span class="zh">LMSYS Arena 15 维用户意图画像与长短文本分布分析</span><span class="en">15-dim intent profiling &amp; distribution analysis on LMSYS Arena</span></p>
+          <p><span class="zh">LMSYS Arena 15 维意图画像与长短分布分析</span><span class="en">15-dim intent profiling &amp; distribution analysis on LMSYS Arena</span></p>
         </div>
         <div>
           <small><span class="pixel-chip">BENCH</span> <span class="zh">评测集构建</span><span class="en">Eval Prompts</span></small>
@@ -812,7 +820,7 @@
     </section>
 
     <!-- ===== 04 荣誉 ===== -->
-    <section class="sec" id="honors">
+    <section class="sec" id="honors" tabindex="-1">
       <header class="sec-head">
         <span class="sec-no">04</span>
         <h2><span class="zh">竞赛荣誉</span><span class="en">Honors &amp; Awards</span></h2>
@@ -827,10 +835,10 @@
             <span class="pixel-chip pixel-chip--red"><span class="zh">🥇 全国一等奖</span><span class="en">🥇 Nat'l 1st Prize</span></span>
             <span class="top-honor-year">2025</span>
           </div>
-          <h4 class="top-honor-title">
+          <h3 class="top-honor-title">
             <span class="zh">第十九届“挑战杯”全国大学生课外学术科技作品竞赛</span>
             <span class="en">19th "Challenge Cup" AI Track National Finals</span>
-          </h4>
+          </h3>
           <p class="top-honor-detail">
             <span class="zh">“人工智能+”专项赛全国一等奖 · “明眸八疾”双眼眼底多病种智能辅助诊断系统（综合 AUC 98.4%）</span>
             <span class="en">National 1st Prize · "Mingmou Baji" Bilateral Retinal 8-Disease Screening System (AUC 98.4%)</span>
@@ -846,14 +854,18 @@
             <span class="pixel-chip pixel-chip--amber"><span class="zh">🥈 国家二等奖</span><span class="en">🥈 Nat'l 2nd Prize</span></span>
             <span class="top-honor-year">2026.08</span>
           </div>
-          <h4 class="top-honor-title">
+          <h3 class="top-honor-title">
             <span class="zh">机器人开发者大赛（RAICOM）全国总决赛</span>
             <span class="en">2026 RAICOM Robotics Developer Competition Finals</span>
-          </h4>
+          </h3>
           <p class="top-honor-detail">
             <span class="zh">算法与视觉赛道国家二等奖 · 恶劣天气与复杂路况交通标识自适应增强识别系统</span>
             <span class="en">National 2nd Prize · Adverse Weather Adaptive Traffic Sign Recognition System</span>
           </p>
+          <span class="top-honor-meta">
+            <span class="zh">算法与视觉赛道 · 全国总决赛</span>
+            <span class="en">Algorithm &amp; Vision Track · National Finals</span>
+          </span>
         </div>
 
         <div class="top-honor-card lit">
@@ -861,10 +873,10 @@
             <span class="pixel-chip pixel-chip--bronze"><span class="zh">🥉 2× 国际铜牌</span><span class="en">🥉 2× Int'l Bronze</span></span>
             <span class="top-honor-year">2026</span>
           </div>
-          <h4 class="top-honor-title">
+          <h3 class="top-honor-title">
             <span class="zh">Kaggle 国际数据科学与算法竞赛</span>
             <span class="en">Kaggle International AI &amp; NLP Competitions</span>
-          </h4>
+          </h3>
           <p class="top-honor-detail">
             <span class="zh">NVIDIA Nemotron 推理赛铜牌 (前 6.1%) · Deep Past 稀缺语料翻译铜牌 (前 5.3%)</span>
             <span class="en">Nemotron Reasoning Bronze (Top 6.1%) · Deep Past Translation Bronze (Top 5.3%)</span>
@@ -883,68 +895,79 @@
       </div>
 
       <table class="honors-table">
+        <caption class="vh">
+          <span class="zh">全部 8 项竞赛获奖明细</span>
+          <span class="en">Full audit log of 8 competition awards</span>
+        </caption>
+        <thead class="vh">
+          <tr>
+            <th scope="col"><span class="zh">获奖等级</span><span class="en">Award Level</span></th>
+            <th scope="col"><span class="zh">竞赛与项目</span><span class="en">Competition &amp; Project</span></th>
+            <th scope="col"><span class="zh">时间</span><span class="en">Date</span></th>
+          </tr>
+        </thead>
         <tbody>
           <tr>
             <td class="award-rank"><span class="pixel-chip">🥈 NATL_2ND</span> <b><span class="zh">国家二等奖</span><span class="en">Nat'l 2nd</span></b></td>
             <td class="award-name">
-              <span class="zh">2026 年机器人开发者大赛（RAICOM）算法与视觉赛道 全国总决赛 国家级二等奖（恶劣天气与复杂路况交通标识识别）</span>
-              <span class="en">2026 RAICOM Robotics Developer Competition Finals — National 2nd Prize (Adverse Weather &amp; Traffic Sign Recognition)</span>
+              <span class="zh">2026 年机器人开发者大赛（RAICOM）算法与视觉赛道全国总决赛（恶劣天气与复杂路况交通标识识别）</span>
+              <span class="en">2026 RAICOM Robotics Developer Competition Finals — Algorithm &amp; Vision (Adverse Weather Traffic Sign Recognition)</span>
             </td>
             <td class="award-date">2026.08</td>
           </tr>
           <tr>
             <td class="award-rank"><span class="pixel-chip">🥉 BRONZE</span> <b><span class="zh">国际铜牌</span><span class="en">Int'l Bronze</span></b></td>
             <td class="award-name">
-              <span class="zh">Kaggle · NVIDIA Nemotron 复杂模型推理挑战赛 国际铜牌（Rank 256 / 4,185 · Top 6.1%）</span>
-              <span class="en">Kaggle NVIDIA Nemotron Model Reasoning Challenge — Bronze Medal (Rank 256 / 4,185 · Top 6.1%)</span>
+              <span class="zh">Kaggle · NVIDIA Nemotron 复杂模型推理挑战赛（Rank 256 / 4,185 · Top 6.1%）</span>
+              <span class="en">Kaggle NVIDIA Nemotron Model Reasoning Challenge (Rank 256 / 4,185 · Top 6.1%)</span>
             </td>
             <td class="award-date">2026.06</td>
           </tr>
           <tr>
             <td class="award-rank"><span class="pixel-chip">🥉 BRONZE</span> <b><span class="zh">国际铜牌</span><span class="en">Int'l Bronze</span></b></td>
             <td class="award-name">
-              <span class="zh">Kaggle · Deep Past 挑战赛：阿卡德语低资源英译 国际铜牌（Rank 141 / 2,674 · Top 5.3%）</span>
-              <span class="en">Kaggle Deep Past Challenge: Translate Akkadian to English — Bronze Medal (Rank 141 / 2,674 · Top 5.3%)</span>
+              <span class="zh">Kaggle · Deep Past 挑战赛：阿卡德语低资源英译（Rank 141 / 2,674 · Top 5.3%）</span>
+              <span class="en">Kaggle Deep Past Challenge: Translate Akkadian to English (Rank 141 / 2,674 · Top 5.3%)</span>
             </td>
             <td class="award-date">2026.03</td>
           </tr>
           <tr>
             <td class="award-rank"><span class="pixel-chip">🥇 NATL_1ST</span> <b><span class="zh">国家一等奖</span><span class="en">Nat'l 1st</span></b></td>
             <td class="award-name">
-              <span class="zh">第十九届“挑战杯”全国大学生课外学术科技作品竞赛“人工智能+”专项赛 全国一等奖（“明眸八疾”双眼眼底多病种智能诊断系统） <a class="honor-inline-link" href="https://ss.nuc.edu.cn/info/1012/11280.htm" target="_blank" rel="noopener">[学院报道 ↗]</a></span>
-              <span class="en">19th "Challenge Cup" AI Special Track — National 1st Prize (Bilateral Retinal 8-Disease AI) <a class="honor-inline-link" href="https://ss.nuc.edu.cn/info/1012/11280.htm" target="_blank" rel="noopener">[Official Report ↗]</a></span>
+              <span class="zh">第十九届“挑战杯”全国大学生课外学术科技作品竞赛“人工智能+”专项赛（“明眸八疾”双眼眼底多病种智能诊断系统） <a class="honor-inline-link" href="https://ss.nuc.edu.cn/info/1012/11280.htm" target="_blank" rel="noopener">[学院报道 ↗]</a></span>
+              <span class="en">19th "Challenge Cup" AI Special Track (Bilateral Retinal 8-Disease Screening AI) <a class="honor-inline-link" href="https://ss.nuc.edu.cn/info/1012/11280.htm" target="_blank" rel="noopener">[Official Report ↗]</a></span>
             </td>
             <td class="award-date">2025</td>
           </tr>
           <tr>
             <td class="award-rank"><span class="pixel-chip">🥉 NATL_3RD</span> <b><span class="zh">国家三等奖</span><span class="en">Nat'l 3rd</span></b></td>
             <td class="award-name">
-              <span class="zh">第十六届中国大学生服务外包创新创业大赛 国家级三等奖</span>
-              <span class="en">16th Chinese College Students Service Outsourcing Competition — National 3rd Prize</span>
+              <span class="zh">第十六届中国大学生服务外包创新创业大赛</span>
+              <span class="en">16th Chinese College Students Service Outsourcing Competition</span>
             </td>
             <td class="award-date">2025</td>
           </tr>
           <tr>
             <td class="award-rank"><span class="pixel-chip">🥉 NATL_BRONZE</span> <b><span class="zh">国家级铜奖</span><span class="en">Nat'l Bronze</span></b></td>
             <td class="award-name">
-              <span class="zh">中国国际大学生创新大赛（原“互联网+”）全国总决赛 国家级铜奖</span>
-              <span class="en">China International College Students' Innovation Competition — National Bronze</span>
+              <span class="zh">中国国际大学生创新大赛（原“互联网+”）全国总决赛</span>
+              <span class="en">China International College Students' Innovation Competition — National Finals</span>
             </td>
             <td class="award-date">2024</td>
           </tr>
           <tr>
             <td class="award-rank"><span class="pixel-chip">🥉 GLOBAL_3RD</span> <b><span class="zh">全球总决赛季军</span><span class="en">Global 3rd</span></b></td>
             <td class="award-name">
-              <span class="zh">第六届中关村人才创客大赛 全球总决赛 季军</span>
-              <span class="en">6th Zhongguancun Talent Maker Competition — Global Final 2nd Runner-up</span>
+              <span class="zh">第六届中关村人才创客大赛全球总决赛</span>
+              <span class="en">6th Zhongguancun Talent Maker Competition — Global Finals</span>
             </td>
             <td class="award-date">2024</td>
           </tr>
           <tr>
             <td class="award-rank"><span class="pixel-chip">🥈 PROV_2ND</span> <b><span class="zh">省级二等奖</span><span class="en">Prov. 2nd</span></b></td>
             <td class="award-name">
-              <span class="zh">中国高校计算机大赛 (C4) 团体程序设计天梯赛 省级二等奖</span>
-              <span class="en">China University Computer Competition (C4) — Provincial 2nd Prize</span>
+              <span class="zh">中国高校计算机大赛 (C4) 团体程序设计天梯赛</span>
+              <span class="en">China University Computer Competition (C4) — Group Programming Ladder</span>
             </td>
             <td class="award-date">2024</td>
           </tr>
@@ -953,7 +976,7 @@
     </section>
 
     <!-- ===== 05 联系 ===== -->
-    <section class="sec contact" id="contact">
+    <section class="sec contact" id="contact" tabindex="-1">
       <header class="sec-head">
         <span class="sec-no">05</span>
         <h2><span class="zh">联系我</span><span class="en">Contact</span></h2>
@@ -1004,7 +1027,7 @@
             <a href="https://github.com/YOIMIYA66" target="_blank" rel="noopener"><span class="p-dot"></span> GitHub · YOIMIYA66 ↗</a>
             <a href="https://www.linkedin.com/in/%E7%82%B3%E8%8D%A3-%E5%90%95-3a13ab3a2/" target="_blank" rel="noopener"><span class="p-dot cyan"></span> LinkedIn · <span class="zh">吕炳荣 (Lyu Bingrong)</span><span class="en">Lyu Bingrong</span> ↗</a>
             <a href="https://www.kaggle.com/lvbingrong" target="_blank" rel="noopener"><span class="p-dot amber"></span> Kaggle · @lvbingrong ↗</a>
-            <a href="https://aistudio.baidu.com/personalcenter/thirdview/4207625" target="_blank" rel="noopener"><span class="p-dot gold"></span> <span class="zh">百度飞桨 AI Studio (中北大学领航团团长) ↗</span><span class="en">Baidu AI Studio (PaddlePilot Leader) ↗</span></a>
+            <a href="https://aistudio.baidu.com/personalcenter/thirdview/4207625" target="_blank" rel="noopener"><span class="p-dot gold"></span> <span class="zh">百度飞桨 AI Studio · 领航团团长 ↗</span><span class="en">Baidu AI Studio · PaddlePilot Lead ↗</span></a>
           </div>
         </div>
       </div>
@@ -1048,6 +1071,7 @@
     </span>
     <span>© 2026 <span class="zh">吕炳荣 (Lyu Bingrong / YOIMIYA66)</span><span class="en">Lyu Bingrong (YOIMIYA66)</span></span>
   </footer>
+  <div id="live-status" class="vh" role="status" aria-live="polite" aria-atomic="true"></div>
 </div>
 
 <script type="module" src="./src/main.js"></script>
