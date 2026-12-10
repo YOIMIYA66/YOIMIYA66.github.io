@@ -435,21 +435,21 @@ ${buildBaseCss()}
         <span class="item-date">2024 – 2025</span>
       </div>
       <ul class="bullets">
-        <li>针对单眼筛查丢失双眼对称先验的问题，基于 <span class="metric">ODIR-5K+</span>（按患者划分测试集防数据泄露）设计双眼孪生权重共享卷积主干网络与跨眼特征融合模块，实现 8 类眼底病种辅助筛查（多标签 <span class="metric">AUC 98.4%</span>），已获批软件著作权。</li>
+        <li>针对单眼筛查丢失双眼对称先验的问题，基于 <span class="metric">ODIR-5K+</span>（按患者划分测试集防左右眼数据泄露）设计双眼孪生权重共享卷积主干网络与跨眼特征融合模块，实现 8 类眼底病种辅助筛查并获批软件著作权。</li>
       </ul>
     </div>
 
     <div class="item">
       <div class="item-head">
         <div class="item-left">
-          <span class="item-title">恶劣天气交通标识自适应增强识别系统</span>
+          <span class="item-title">极端天气分类与恶劣天气交通标识识别</span>
           <span class="badge">RAICOM 国家二等奖</span>
           <span class="item-role">项目负责人</span>
         </div>
-        <span class="item-date">2025 – 2026</span>
+        <span class="item-date">2026</span>
       </div>
       <ul class="bullets">
-        <li>面向雾霾、暴雨与夜间低照度退化路况，构建「自适应去雨去雾增强 → 目标检测」两阶段识别链路，针对雨雾遮挡与夜间低照度场景优化数据增强与推理策略。</li>
+        <li>初赛 4 类天气三模融合（ConvNeXt-EMA / MaxVit-T / ArcFace）达 <span class="metric">0.9450</span>；决赛 25 类标识经 17 组消融主导 ConvNeXt-Small 单模至 <span class="metric">0.9594</span>（团队融合至 <span class="metric">0.969</span>），修复 778 组 aHash 泄露与 BGR/RGB 偏移。</li>
       </ul>
     </div>
 
@@ -475,7 +475,7 @@ ${buildBaseCss()}
     <div class="skills-table">
       <div class="skill-row"><span class="skill-cat">大模型评测安全</span><span>Red Teaming 越狱红队、攻防模板构建、Prompt 分类与清洗、双语评测集设计、Embedding 多样性评估。</span></div>
       <div class="skill-row"><span class="skill-cat">AI Agent 与系统</span><span>Electron / Node.js、JavaScript、多 Agent Hook、状态机解耦、GitHub Actions CI/CD、winget 发版。</span></div>
-      <div class="skill-row"><span class="skill-cat">深度学习与工具</span><span>Python、PyTorch、OpenCV、Hugging Face、PEFT / LoRA 微调、目标检测与图像增强、Docker、Git。</span></div>
+      <div class="skill-row"><span class="skill-cat">深度学习与工具</span><span>Python、PyTorch、OpenCV、Hugging Face、PEFT/LoRA、ConvNeXt/MaxVit/DINOv3、Docker、Git。</span></div>
     </div>
   </section>
 
@@ -694,21 +694,21 @@ ${buildBaseCss()}
         <span class="item-date">2024 – 2025</span>
       </div>
       <ul class="bullets">
-        <li>Addressed monocular models losing bilateral symmetry priors by designing a weight-shared twin CNN backbone with cross-eye feature fusion on <span class="metric">ODIR-5K+</span> (patient-level test split to prevent bilateral leakage) for 8-disease retinal screening (<span class="metric">98.4% multi-label AUC</span>), earning a granted software copyright.</li>
+        <li>Addressed monocular models losing bilateral symmetry priors by designing a weight-shared twin CNN backbone with cross-eye feature fusion on <span class="metric">ODIR-5K+</span> (patient-level test split to prevent bilateral leakage) for 8-disease retinal screening, earning a granted software copyright.</li>
       </ul>
     </div>
 
     <div class="item">
       <div class="item-head">
         <div class="item-left">
-          <span class="item-title">Adverse-Weather Traffic Sign Recognition</span>
+          <span class="item-title">Adverse-Weather &amp; Traffic Sign Visual Classification</span>
           <span class="badge">RAICOM Nat'l 2nd</span>
           <span class="item-role">Project Lead</span>
         </div>
-        <span class="item-date">2025 – 2026</span>
+        <span class="item-date">2026</span>
       </div>
       <ul class="bullets">
-        <li>Built a two-stage adaptive de-rain/de-fog enhancement → object detection pipeline for haze, heavy rain, and night low-light conditions, optimizing data augmentation and inference strategies for weather-degraded traffic scenes.</li>
+        <li>Prelims (4-class weather): two-stage ConvNeXt-Tiny (<span class="metric">0.9425</span>) &amp; 3-model ensemble (<span class="metric">0.9450</span>). Finals (25-class signs): 17 ablations (vs. DINOv3 / GTSRB), lifting ConvNeXt-Small anchor 0.9421 → <span class="metric">0.9594</span> (team ensemble <span class="metric">0.969</span>), fixing 778 aHash leaks &amp; BGR/RGB skew.</li>
       </ul>
     </div>
 
@@ -734,7 +734,7 @@ ${buildBaseCss()}
     <div class="skills-table">
       <div class="skill-row"><span class="skill-cat">LLM Eval &amp; Safety</span><span>Red-Teaming &amp; Jailbreak Templates, Prompt Taxonomy &amp; Cleaning, Bilingual Eval Design, Embedding Diversity.</span></div>
       <div class="skill-row"><span class="skill-cat">AI Agents &amp; Systems</span><span>Electron / Node.js, JavaScript, Multi-Agent Async Hooks, State-Machine Decoupling, GitHub Actions CI/CD, winget.</span></div>
-      <div class="skill-row"><span class="skill-cat">Deep Learning &amp; Tools</span><span>Python, PyTorch, OpenCV, Hugging Face, PEFT / LoRA, Object Detection &amp; Image Enhancement, Docker, Git.</span></div>
+      <div class="skill-row"><span class="skill-cat">Deep Learning &amp; Tools</span><span>Python, PyTorch, OpenCV, Hugging Face, PEFT / LoRA, ConvNeXt / MaxVit / DINOv3, Leak-Free CV, Docker, Git.</span></div>
     </div>
   </section>
 
