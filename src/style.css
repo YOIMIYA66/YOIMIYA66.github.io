@@ -512,20 +512,12 @@ html[data-lang="zh"] .role {
 /* 主按钮与邮箱（发送 + 复制双操作） */
 .links {
   display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 10px;
+  flex-wrap: wrap;
+  align-items: stretch;
+  gap: 10px 12px;
   margin: 22px 0 0;
   font: 600 13px/1 var(--mono);
 }
-.links-row {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 10px 12px;
-  max-width: 100%;
-}
-.links-row--mail { gap: 8px 10px; }
 .links a.go {
   display: inline-flex;
   align-items: center;
@@ -1407,6 +1399,9 @@ html[data-lang="zh"] .pull {
   background: rgba(31, 30, 29, .06);
   border: 1px solid rgba(31, 30, 29, .14);
   color: var(--ink);
+  white-space: nowrap;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
 }
 .points a.inline-ref {
   color: var(--brand-deep);

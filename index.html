@@ -143,26 +143,22 @@
           </div>
         </dl>
         <div class="links">
-          <div class="links-row">
-            <a class="go" href="#work"><span class="zh">阅览作品 ↓</span><span class="en">See my work ↓</span></a>
-            <a class="print-btn" href="./resume.pdf" data-href-zh="./resume.pdf" data-href-en="./resume-en.pdf" target="_blank" rel="noopener" title="新标签页预览或下载吕炳荣的个人简历 (PDF)" data-title-zh="新标签页预览或下载吕炳荣的个人简历 (PDF)" data-title-en="Preview or download Lyu Bingrong's Resume (PDF)">
-              <svg class="dl-icon" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M2.5 11v2.5a.5.5 0 0 0 .5.5h10a.5.5 0 0 0 .5-.5V11"/>
-                <polyline points="4.5 7.5 8 11 11.5 7.5"/>
-                <line x1="8" y1="1.5" x2="8" y2="11"/>
-              </svg>
-              <span class="zh">查看简历 PDF</span>
-              <span class="en">View Resume (PDF)</span>
-            </a>
-          </div>
-          <div class="links-row links-row--mail">
-            <span class="email-pill">
-              <span class="email-send">lyubingrong@foxmail.com</span>
-              <button class="email-copy" type="button" id="copy-mail-cover" data-copy="lyubingrong@foxmail.com" aria-label="复制主邮箱 / Copy primary email">
-                <span class="note"><span class="zh">复制</span><span class="en">copy</span></span>
-              </button>
-            </span>
-          </div>
+          <a class="go" href="#work"><span class="zh">阅览作品 ↓</span><span class="en">See my work ↓</span></a>
+          <a class="print-btn" href="./resume.pdf" data-href-zh="./resume.pdf" data-href-en="./resume-en.pdf" target="_blank" rel="noopener" title="新标签页预览或下载吕炳荣的个人简历 (PDF)" data-title-zh="新标签页预览或下载吕炳荣的个人简历 (PDF)" data-title-en="Preview or download Lyu Bingrong's Resume (PDF)">
+            <svg class="dl-icon" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M2.5 11v2.5a.5.5 0 0 0 .5.5h10a.5.5 0 0 0 .5-.5V11"/>
+              <polyline points="4.5 7.5 8 11 11.5 7.5"/>
+              <line x1="8" y1="1.5" x2="8" y2="11"/>
+            </svg>
+            <span class="zh">查看简历 PDF</span>
+            <span class="en">View Resume (PDF)</span>
+          </a>
+          <span class="email-pill">
+            <span class="email-send">lyubingrong@foxmail.com</span>
+            <button class="email-copy" type="button" id="copy-mail-cover" data-copy="lyubingrong@foxmail.com" aria-label="复制主邮箱 / Copy primary email">
+              <span class="note"><span class="zh">复制</span><span class="en">copy</span></span>
+            </button>
+          </span>
         </div>
         <p class="status">
           <span class="pixel-led" aria-hidden="true"></span>
@@ -561,7 +557,7 @@
         </p>
         <h3 class="ftitle"><span class="zh">双眼眼底多病种辅助筛查 · 极端天气与交通标识视觉识别</span><span class="en">Bilateral Retinal Screening · Adverse-Weather &amp; Traffic Sign Vision</span></h3>
         <p class="dek">
-          <span class="zh">围绕医学影像辅助筛查与复杂交通天气感知完成两项计算机视觉竞赛系统（分别担任技术负责人与项目负责人）：利用双眼对称先验联合筛查 8 类眼疾（ODIR-5K+ 按患者划分防泄露，Macro-AUC 0.9183，获批软著），以及 RAICOM 初赛 4 类天气分类（自建外源数据清洗 + 两阶段 sqrt 权重单模 0.9425、三模融合 0.9450）与决赛 25 类恶劣天气交通标识识别（5 折 ConvNeXt-Small + 单折 DINOv3 异构融合达 0.969），分别获国家级竞赛一、二等奖。</span>
+          <span class="zh">围绕医学影像辅助筛查与复杂交通天气感知完成两项计算机视觉竞赛系统（分别担任技术负责人与项目负责人）：利用双眼对称先验联合筛查 8 类眼疾（ODIR-5K+ 按患者划分防泄露，Macro-AUC 0.9183，获批软著），以及 RAICOM 初赛 4 类天气分类（自建外源数据清洗 + 两阶段 sqrt 权重单模 0.9425、三模融合 0.9450）与决赛 25 类恶劣天气交通标识识别（5&nbsp;折 ConvNeXt-Small + 单折 DINOv3 异构融合达 0.969），分别获国家级竞赛一、二等奖。</span>
           <span class="en">Engineered two applied computer-vision competition systems (Technical Lead on retinal screening; Project Lead on RAICOM): bilateral retinal screening across 8 eye conditions (patient-level ODIR-5K+ split, Macro-AUC 0.9183, software copyright granted), and RAICOM 4-class weather (cleaned external-data pretrain → official sqrt-weighted single model 0.9425; 3-model ensemble 0.9450) plus 25-class adverse-weather traffic signs (5-fold ConvNeXt-Small + 1-fold DINOv3 fusion at 0.969), earning National 1st and 2nd prizes.</span>
         </p>
 
@@ -577,7 +573,7 @@
             </div>
             <figcaption class="caption">
               <div class="caption-desc">
-                <span class="zh">双赛道架构总览：上 · 明眸八疾（ResNeXt 孪生 + SE 跨眼融合 · 0.9183）；下 · RAICOM（5 折 ConvNeXt-Small + 单折 DINOv3 异构融合 · 0.969）</span>
+                <span class="zh">双赛道架构总览：上 · 明眸八疾（ResNeXt 孪生 + SE 跨眼融合 · 0.9183）；下 · RAICOM（5&nbsp;折 ConvNeXt-Small + 单折 DINOv3 异构融合 · 0.969）</span>
                 <span class="en">Dual-track blueprint: Top · Mingmou Baji (ResNeXt twin + SE cross-eye fusion · 0.9183); Bottom · RAICOM (5-fold ConvNeXt-Small + 1-fold DINOv3 · 0.969)</span>
               </div>
             </figcaption>
@@ -631,12 +627,12 @@
             <h4><small><span class="p-dot amber" aria-hidden="true"></span><span class="zh">交通感知视觉</span><span class="en">Traffic &amp; Weather Vision</span></small><span class="zh">极端天气与交通标识（RAICOM 国二）</span><span class="en">Adverse-Weather &amp; Traffic Sign AI (RAICOM)</span></h4>
             <ul class="point-list zh">
               <li><strong>初赛 4 类天气：</strong>针对未清洗外源直训的域噪声退化，自寻并清洗过滤外部天气数据，以「清洗外源域预训练 → 官方分布 + <code>sqrt</code> 权重收尾」两阶段 <code>ConvNeXt-Tiny-ECA</code> 达 <strong>0.9425</strong>（82s），三模融合达 <strong>0.9450</strong>。</li>
-              <li><strong>决赛 25 类标识：</strong>面向低分辨率小目标与算力预算，<code>5 折 ConvNeXt-Small + 单折 DINOv3</code> 按 <code>0.45:0.55</code> 概率融合达 <strong>0.969</strong>。</li>
+              <li><strong>决赛 25 类标识：</strong>面向低分辨率小目标与算力预算，5&nbsp;折 <code>ConvNeXt-Small</code> + 单折 <code>DINOv3</code> 按 <code>0.45:0.55</code> 概率融合达 <strong>0.969</strong>。</li>
               <li><strong>异构互补机制：</strong>监督卷积抓取局部边缘纹理，自监督 ViT 强化恶劣光照域鲁棒性。</li>
             </ul>
             <ul class="point-list en">
               <li><strong>Prelims (4-class weather):</strong> Independently sourced &amp; cleaned external weather data to remove raw-domain noise, running two-stage pretrain → official <code>sqrt</code>-weighted <code>ConvNeXt-Tiny-ECA</code> (<strong>0.9425</strong>, 82s); 3-model ensemble hit <strong>0.9450</strong>.</li>
-              <li><strong>Finals (25-class signs):</strong> Balanced variance and compute with <code>5-fold ConvNeXt-Small + 1-fold DINOv3</code> (<code>0.45:0.55</code>) probability fusion, reaching <strong>0.969</strong> Macro-F1.</li>
+              <li><strong>Finals (25-class signs):</strong> Balanced variance and compute with 5-fold <code>ConvNeXt-Small</code> + 1-fold <code>DINOv3</code> (<code>0.45:0.55</code>) probability fusion, reaching <strong>0.969</strong> Macro-F1.</li>
               <li><strong>Heterogeneous gain:</strong> Supervised CNN local edge cues complemented self-supervised ViT weather robustness.</li>
             </ul>
           </div>

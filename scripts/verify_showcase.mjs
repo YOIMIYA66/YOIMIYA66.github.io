@@ -133,13 +133,26 @@ async function main() {
     );
     assert.strictEqual(doubleChromeCount, 0, `Work 02/03 should not render outer .showcase-bar, got ${doubleChromeCount}`);
 
-    // 2e. Verify zero truncated .skill-tags li in ZH at 1200px
+    // 2e. Verify zero truncated .skill-tags li and zero multi-line split inline code pills in ZH at 1200px
     const zhTruncatedSkills = await page.evaluate(() => {
       return Array.from(document.querySelectorAll('.skill-tags.zh li'))
         .filter((el) => el.scrollWidth > el.clientWidth + 1)
         .map((el) => el.textContent.trim());
     });
     assert.strictEqual(zhTruncatedSkills.length, 0, `Truncated ZH skill items at 1200px: ${zhTruncatedSkills.join(', ')}`);
+
+    const splitCodePills = await page.evaluate(() => {
+      return Array.from(document.querySelectorAll('.points code, .work-note code'))
+        .filter((el) => {
+          const style = getComputedStyle(el);
+          if (style.display === 'none' || style.visibility === 'hidden') return false;
+          const rect = el.getBoundingClientRect();
+          if (rect.width === 0 && rect.height === 0) return false;
+          return el.getClientRects().length > 1;
+        })
+        .map((el) => el.textContent.trim());
+    });
+    assert.strictEqual(splitCodePills.length, 0, `Inline code pills should not split across lines at 1200px: ${splitCodePills.join(', ')}`);
 
     for (const pdfPath of ['/resume.pdf', '/resume-en.pdf']) {
       const pdfRes = await page.request.get(`http://localhost:4173${pdfPath}`);
