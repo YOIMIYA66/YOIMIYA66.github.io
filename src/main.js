@@ -11,8 +11,8 @@ import '@fontsource-variable/geist-mono/wght.css';
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
 
   const PAGE_TITLES = {
-    zh: '吕炳荣 · Lyu Bingrong | AI 系统与大模型安全评测求职主页',
-    en: 'Lyu Bingrong (YOIMIYA66) | AI Systems & LLM Safety Evaluation Portfolio'
+    zh: '吕炳荣 · Lyu Bingrong | 大模型安全评测与 AI Agent 工程求职主页',
+    en: 'Lyu Bingrong (YOIMIYA66) | LLM Safety Eval & AI Agent Engineering Portfolio'
   };
 
   /* ---------- 1. 语言切换与标题/提示同步 ---------- */
@@ -362,11 +362,6 @@ import '@fontsource-variable/geist-mono/wght.css';
       setStat('clawd-downloads-zh', `${(Math.floor(releaseDownloads / 1000) / 10).toFixed(1)}万+`);
       setStat('clawd-downloads-en', `${Math.floor(releaseDownloads / 1000)}k+`);
     }
-    const xerjStars = data.xerj && data.xerj.stars;
-    if (Number.isFinite(xerjStars) && xerjStars > 0) {
-      setStat('xerj-stars-short', `${(Math.floor(xerjStars / 100) / 10).toFixed(1)}K`);
-      setStat('xerj-stars-zh-wan', `${(Math.floor(xerjStars / 100) / 100).toFixed(2)} 万`);
-    }
     if (data.updatedAt) {
       setStat('stats-updated', data.updatedAt);
     }
@@ -407,14 +402,12 @@ import '@fontsource-variable/geist-mono/wght.css';
       }
     } catch (e) {}
 
-    const [clawdMeta, xerjMeta, releasesList] = await Promise.all([
+    const [clawdMeta, releasesList] = await Promise.all([
       fetchJsonLow('https://api.github.com/repos/rullerzhou-afk/clawd-on-desk'),
-      fetchJsonLow('https://api.github.com/repos/xerj-org/xerj'),
       fetchJsonLow('https://api.github.com/repos/rullerzhou-afk/clawd-on-desk/releases?per_page=100')
     ]);
 
     const liveStars = clawdMeta && Number(clawdMeta.stargazers_count);
-    const liveXerjStars = xerjMeta && Number(xerjMeta.stargazers_count);
     let liveReleases = null;
     let liveDownloads = null;
     if (Array.isArray(releasesList) && releasesList.length > 0 && releasesList.length < 100) {
@@ -425,7 +418,7 @@ import '@fontsource-variable/geist-mono/wght.css';
       }, 0);
     }
 
-    if (!Number.isFinite(liveStars) && !Number.isFinite(liveXerjStars) && !liveReleases) return;
+    if (!Number.isFinite(liveStars) && !liveReleases) return;
 
     const merged = {
       updatedAt: new Date().toISOString().slice(0, 10),
@@ -434,9 +427,6 @@ import '@fontsource-variable/geist-mono/wght.css';
         mergedPrs: base?.clawd?.mergedPrs ?? 0,
         releases: liveReleases || (base?.clawd?.releases ?? 0),
         releaseDownloads: liveDownloads || (base?.clawd?.releaseDownloads ?? 0)
-      },
-      xerj: {
-        stars: Number.isFinite(liveXerjStars) ? liveXerjStars : (base?.xerj?.stars ?? 0)
       }
     };
 

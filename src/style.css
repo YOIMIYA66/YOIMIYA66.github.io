@@ -199,7 +199,6 @@ main:focus, section[tabindex="-1"]:focus { outline: none; }
 }
 .pixel-badge.star-badge { background: var(--brand-deep); color: var(--card); }
 .pixel-badge.star-badge .p-dot { background: var(--card); }
-.pixel-badge.xerj-badge { background: #EEF2FF; border-color: var(--ink); color: #4338CA; }
 
 .pixel-chip {
   display: inline-flex;
@@ -217,13 +216,6 @@ main:focus, section[tabindex="-1"]:focus { outline: none; }
   image-rendering: pixelated;
   vertical-align: middle;
 }
-.pixel-chip.flagship-chip {
-  background: var(--brand-deep);
-  color: #FFFFFF;
-  font-weight: 700;
-  letter-spacing: .06em;
-}
-.pixel-chip--xerj { background: #4F46E5; color: #FFFFFF; border-color: var(--ink); }
 .pixel-chip--red { background: #DC2626; color: #FFFFFF; border-color: var(--ink); }
 .pixel-chip--amber { background: #B45309; color: #FFFFFF; border-color: var(--ink); }
 .pixel-chip--bronze { background: #B45309; color: #FFFFFF; border-color: var(--ink); }
@@ -555,7 +547,6 @@ html[data-lang="zh"] .role {
   max-width: 100%;
   transition: transform .12s steps(2), box-shadow .12s steps(2), background .12s;
 }
-.email-pill--alt { background: var(--paper-bg); }
 .email-pill:hover {
   transform: translate(-2px, -2px);
   box-shadow: var(--px3d-lg);
@@ -571,12 +562,6 @@ html[data-lang="zh"] .role {
   padding-block: 4px;
 }
 .email-send:hover { color: var(--brand-deep); text-decoration: underline; text-underline-offset: 3px; }
-.email-pill .mail-tag {
-  font: 600 12px/1 var(--mono);
-  letter-spacing: .04em;
-  color: var(--muted);
-  white-space: nowrap;
-}
 .email-copy {
   appearance: none;
   background: none;
@@ -1111,15 +1096,14 @@ html[data-lang="zh"] .pull {
 .monitor-footer-lines { display: flex; flex-direction: column; gap: 2px; line-height: 1.35; font-family: var(--mono); }
 .monitor-footer-highlight { font-weight: 700; letter-spacing: .04em; color: #34D399; }
 
-/* 作品 01 实机运行与 XERJ 双展台 */
-.clawd-showcase-duo {
-  display: grid;
-  grid-template-columns: minmax(0, 1.24fr) minmax(0, 1fr);
-  gap: 22px;
-  align-items: stretch;
-  margin: 36px 0 0;
+/* 作品 01 实机运行展台 */
+.clawd-showcase-media {
+  margin: 34px 0 0;
+  max-width: 860px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
 }
-.clawd-showcase-media { margin: 0; display: flex; flex-direction: column; gap: 12px; }
 .showcase-frame.lit {
   border: 1px solid var(--ink);
   background: #0D1117;
@@ -1159,71 +1143,6 @@ html[data-lang="zh"] .pull {
 .clawd-hero-img { width: 100%; height: auto; aspect-ratio: 1040 / 500; display: block; }
 .showcase-img { width: 100%; height: auto; display: block; }
 
-/* XERJ 认证展示卡片 */
-.xerj-showcase-card {
-  background: var(--card);
-  border: 1px solid var(--ink);
-  box-shadow: var(--px3d), var(--sx, 4px) var(--sy, 8px) 26px -10px var(--shadow);
-  padding: 20px 22px 18px;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  gap: 12px;
-  transition: transform .15s steps(3), box-shadow .15s steps(3);
-}
-.xerj-showcase-card:hover {
-  transform: translate(-2px, -2px);
-  box-shadow: var(--px3d-lg), var(--sx, 6px) var(--sy, 10px) 30px -10px var(--shadow);
-}
-.xerj-card-header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding-bottom: 12px;
-  border-bottom: 1px dashed var(--rule-strong);
-  gap: 10px;
-}
-.xerj-badge-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-.xerj-status-tag {
-  font: 600 12px/1.2 var(--mono);
-  letter-spacing: .06em;
-  color: #4F46E5;
-  background: rgba(79, 70, 229, .08);
-  padding: 2px 7px;
-  border: 1px solid rgba(79, 70, 229, .2);
-}
-.xerj-card-body { display: flex; flex-direction: column; flex-grow: 1; }
-.xerj-card-title { margin: 4px 0 2px; font: 700 17px/1.35 var(--serif); color: var(--ink); letter-spacing: -.01em; }
-.xerj-subtitle { margin: 0 0 10px; font: 600 12px/1.35 var(--mono); color: var(--brand-deep); }
-.xerj-commit-box {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px 16px;
-  padding: 10px 14px;
-  background: var(--paper-bg);
-  border: 1px solid var(--rule-strong);
-  margin-bottom: 12px;
-}
-.commit-stat-item { display: flex; flex-direction: column; gap: 3px; }
-.commit-stat-label { font: 600 12px/1 var(--mono); letter-spacing: .06em; color: var(--muted); }
-.commit-hash-link { font: 700 12px/1.2 var(--mono); color: #4F46E5; text-decoration: none; }
-.commit-hash-link:hover { text-decoration: underline; }
-.commit-stat-val { font: 600 12px/1.2 var(--mono); color: var(--ink); white-space: nowrap; }
-.xerj-desc { margin: 0; font: 400 13px/1.65 var(--sans); color: var(--soft); }
-.xerj-desc strong { color: var(--ink); }
-.xerj-desc + .xerj-desc { margin-top: 6px; }
-.xerj-card-actions {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  flex-wrap: wrap;
-  margin-top: auto;
-  padding-top: 12px;
-  border-top: 1px dashed var(--rule);
-}
-
 /* 成果认证条与按钮 */
 .proof-bar {
   display: flex;
@@ -1260,18 +1179,11 @@ html[data-lang="zh"] .pull {
   color: var(--brand-deep);
 }
 .proof-card-link:active { transform: translate(1px, 1px); box-shadow: none; }
-.proof-card-link.xerj-main-btn {
-  background: #EEF2FF;
-  color: #4338CA;
-  border-color: #6366F1;
-  font-weight: 700;
-}
-.proof-card-link.xerj-main-btn:hover { background: #4F46E5; color: #FFFFFF; }
 
 .points {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  margin-top: 44px;
+  margin-top: 40px;
   border-top: 1px solid var(--rule-strong);
 }
 .points div { padding: 18px 24px 4px; border-left: 1px solid var(--rule); }
@@ -1288,6 +1200,40 @@ html[data-lang="zh"] .pull {
   color: var(--brand-deep);
 }
 .points p { margin: 0; font: 400 14.5px/1.82 var(--sans); color: var(--soft); text-wrap: pretty; }
+.points code,
+.xerj-footnote code {
+  font-family: var(--mono);
+  font-size: .88em;
+  padding: 1px 5px;
+  background: rgba(31, 30, 29, .06);
+  border: 1px solid rgba(31, 30, 29, .14);
+  color: var(--ink);
+}
+.points a.inline-ref {
+  color: var(--brand-deep);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-color: rgba(168, 80, 47, .35);
+}
+.points a.inline-ref:hover { text-decoration-color: currentColor; }
+
+.xerj-footnote {
+  margin: 22px 0 0;
+  padding: 10px 14px;
+  border-left: 2px solid var(--brand-deep);
+  background: rgba(31, 30, 29, .03);
+  font: 400 13.5px/1.68 var(--sans);
+  color: var(--soft);
+}
+.xerj-footnote a {
+  color: var(--brand-deep);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-color: rgba(168, 80, 47, .35);
+}
+.xerj-footnote a:hover { text-decoration-color: currentColor; }
 
 .reading {
   display: grid;
@@ -1685,7 +1631,7 @@ html[data-lang="zh"] .pull {
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .lamp { display: none; }
-  .stage.lit, .box.lit, .frame.lit, .skill-card.lit, .contact-card.lit, .showcase-frame.lit, .xerj-showcase-card, .top-honor-card, .figs div {
+  .stage.lit, .box.lit, .frame.lit, .skill-card.lit, .contact-card.lit, .showcase-frame.lit, .top-honor-card, .figs div {
     transform: none;
     box-shadow: var(--px3d);
     transition: none;
@@ -1713,7 +1659,6 @@ html[data-lang="zh"] .pull {
   .points div:first-child, .wins div:first-child { border-top: 0; }
   .skills-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
   .top-honors-grid { grid-template-columns: minmax(0, 1fr); gap: 12px; }
-  .clawd-showcase-duo { grid-template-columns: minmax(0, 1fr); gap: 20px; }
 }
 
 @media (max-width: 860px) {
@@ -1732,25 +1677,23 @@ html[data-lang="zh"] .pull {
   .nav {
     width: 100%;
     order: 3;
-    overflow-x: auto;
-    scroll-snap-type: x mandatory;
-    -webkit-overflow-scrolling: touch;
-    scrollbar-width: none;
-    gap: 8px;
+    display: flex;
+    flex-wrap: nowrap;
+    justify-content: space-between;
+    gap: 5px;
     padding: 6px 0 2px;
     border-top: 1px dashed var(--rule);
     margin-top: 0;
   }
-  .nav::-webkit-scrollbar { display: none; }
   .nav a {
-    scroll-snap-align: start;
-    flex-shrink: 0;
-    padding: 6px 11px;
-    font-size: 13px;
-    line-height: 1.2;
+    flex: 1 1 auto;
+    padding: 6px 5px;
+    font: 500 12px/1.2 var(--sans);
     min-height: 34px;
     display: inline-flex;
     align-items: center;
+    justify-content: center;
+    text-align: center;
     background: var(--card);
     border: 1px solid var(--rule);
   }
@@ -1762,26 +1705,33 @@ html[data-lang="zh"] .pull {
     font-weight: 600;
   }
   .cover, .about, .fgrid { grid-template-columns: minmax(0, 1fr); }
-  .cover { padding-block: 20px 36px; gap: 28px; }
-  .figs { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 10px; }
+  .cover { padding-block: 14px 28px; gap: 22px; }
+  .figs { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
   .plate { max-width: 300px; width: 100%; }
   .colophon { flex-direction: column; }
 }
 
 @media (max-width: 680px) {
+  .kicker { margin-bottom: 10px; white-space: normal; word-break: break-word; font-size: 11.5px; }
   .name {
     white-space: normal;
-    font-size: clamp(36px, 11vw, 56px);
+    font-size: clamp(34px, 10.5vw, 52px);
     line-height: 1.05;
     letter-spacing: -.03em;
     word-break: break-word;
   }
-  .role { white-space: normal; font-size: 15px; line-height: 1.45; }
-  .kicker { white-space: normal; word-break: break-word; font-size: 12px; }
-  .kicker .pixel-chip { margin-bottom: 4px; display: inline-flex; }
-  .status { white-space: normal; font-size: 12px; line-height: 1.4; }
+  .role { margin-top: 10px; white-space: normal; font-size: 14.5px; line-height: 1.42; }
+  .hero-focus-tags { margin-top: 10px; gap: 6px; }
+  .focus-pill { padding: 3px 8px; font-size: 11.5px; }
+  .lead { margin-top: 10px; font-size: 14px; line-height: 1.65; }
+  .figs { margin-top: 14px; gap: 8px; }
+  .figs div { padding: 8px 10px; gap: 3px; }
+  .figs dd { margin-bottom: 2px; font-size: 21px; }
+  .figs dt { font-size: 11.5px; }
+  .links { margin-top: 14px; gap: 8px; }
+  .links a.go, .print-btn { padding: 10px 14px; font-size: 12.5px; }
+  .status { margin-top: 12px; white-space: normal; font-size: 12px; line-height: 1.4; }
   .print-btn, .email-pill { max-width: 100%; }
-  .print-btn { font-size: 12px; padding: 10px 16px; }
   .email-send { font-size: 12px; }
   .showcase-bar { padding: 8px 12px; gap: 8px; }
   .showcase-title { font-size: 12px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -1804,17 +1754,7 @@ html[data-lang="zh"] .pull {
   .cv > li { grid-template-columns: minmax(0, 1fr); gap: 4px; }
   .facts li, .facts.en li { grid-template-columns: minmax(0, 1fr); gap: 2px; }
   .facts b { line-height: 1.5; }
-  .figs { gap: 12px 10px; }
   .term-body p { white-space: nowrap; word-break: normal; }
-  .xerj-commit-box { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px 12px; padding: 10px 12px; }
-  .xerj-commit-box .commit-stat-item:last-child {
-    grid-column: 1 / -1;
-    padding-top: 8px;
-    border-top: 1px dashed var(--rule);
-    flex-direction: row;
-    align-items: center;
-    justify-content: space-between;
-  }
   .contact-card-header { flex-wrap: wrap; gap: 6px; }
   .contact-card-sub { display: none; }
   .skills-grid { grid-template-columns: minmax(0, 1fr); gap: 12px; }
@@ -1839,7 +1779,7 @@ html[data-lang="zh"] .pull {
   .mast-wrap { position: static; }
   body { background: #FFFFFF !important; color: #1F1E1D !important; font-size: 13px !important; }
   .page { max-width: 100% !important; padding: 0 !important; margin: 0 !important; }
-  .lit, .box, .skill-card, .frame, .showcase-frame, .contact-card, .xerj-showcase-card, .top-honor-card {
+  .lit, .box, .skill-card, .frame, .showcase-frame, .contact-card, .top-honor-card {
     box-shadow: none !important;
     border: 1px solid rgba(0, 0, 0, .15) !important;
     background: #FFFFFF !important;
