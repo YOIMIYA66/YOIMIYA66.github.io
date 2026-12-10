@@ -105,6 +105,15 @@ async function main() {
 
     const honorsRows = await page.$$eval('.honors-table tbody tr', (rows) => rows.length);
     assert.strictEqual(honorsRows, 8, `Expected 8 pure awards in honors table, got ${honorsRows}`);
+    assert.strictEqual(await page.$('.top-honors-grid'), null, 'Duplicate .top-honors-grid cards should be removed');
+    assert.strictEqual(await page.$('#experience .wins'), null, 'Duplicate #experience .wins cards should be removed');
+
+    const collapsibleCheck = await page.evaluate(() => {
+      const notes = Array.from(document.querySelectorAll('details.work-note--collapsible'));
+      return { count: notes.length, anyOpen: notes.some((n) => n.open) };
+    });
+    assert.strictEqual(collapsibleCheck.count, 2, `Expected 2 collapsible post-mortem <details> panels (Work 02 + Work 03), got ${collapsibleCheck.count}`);
+    assert.strictEqual(collapsibleCheck.anyOpen, false, 'Collapsible post-mortem panels should default to closed');
 
     // 2c. Verify fake like counter is removed and ZH resume links point to ./resume.pdf
     const likeCountEl = await page.$('#like-count');
@@ -133,13 +142,29 @@ async function main() {
     );
     assert.strictEqual(doubleChromeCount, 0, `Work 02/03 should not render outer .showcase-bar, got ${doubleChromeCount}`);
 
-    // 2e. Verify zero truncated .skill-tags li in ZH at 1200px
+    // 2e. Verify zero truncated .skill-tags li and zero multi-line split inline code pills in ZH at 1200px
     const zhTruncatedSkills = await page.evaluate(() => {
       return Array.from(document.querySelectorAll('.skill-tags.zh li'))
         .filter((el) => el.scrollWidth > el.clientWidth + 1)
         .map((el) => el.textContent.trim());
     });
     assert.strictEqual(zhTruncatedSkills.length, 0, `Truncated ZH skill items at 1200px: ${zhTruncatedSkills.join(', ')}`);
+
+    // Expand collapsible post-mortems temporarily to verify zero split inline code pills inside them too
+    await page.$$eval('details.work-note--collapsible', (els) => els.forEach((e) => { e.open = true; }));
+    const splitCodePills = await page.evaluate(() => {
+      return Array.from(document.querySelectorAll('.points code, .work-note code'))
+        .filter((el) => {
+          const style = getComputedStyle(el);
+          if (style.display === 'none' || style.visibility === 'hidden') return false;
+          const rect = el.getBoundingClientRect();
+          if (rect.width === 0 && rect.height === 0) return false;
+          return el.getClientRects().length > 1;
+        })
+        .map((el) => el.textContent.trim());
+    });
+    assert.strictEqual(splitCodePills.length, 0, `Inline code pills should not split across lines at 1200px: ${splitCodePills.join(', ')}`);
+    await page.$$eval('details.work-note--collapsible', (els) => els.forEach((e) => { e.open = false; }));
 
     for (const pdfPath of ['/resume.pdf', '/resume-en.pdf']) {
       const pdfRes = await page.request.get(`http://localhost:4173${pdfPath}`);
@@ -160,6 +185,26 @@ async function main() {
     // 3. Verify XERJ compact footnote resolves cleanly
     const xerjNoteBg = await page.$eval('.xerj-footnote', (el) => getComputedStyle(el).backgroundColor);
     assert.notStrictEqual(xerjNoteBg, 'rgba(0, 0, 0, 0)', '.xerj-footnote should have a non-transparent background');
+
+    // Move cursor away from Hero CTA so hover styles don't distort desktop screenshots or alignment checks
+    await page.mouse.move(0, 0);
+    await page.waitForTimeout(100);
+    const heroCtaAlign = await page.evaluate(() => {
+      const go = document.querySelector('.links a.go').getBoundingClientRect();
+      const pdf = document.querySelector('.links .print-btn').getBoundingClientRect();
+      const email = document.querySelector('.links .email-pill').getBoundingClientRect();
+      return {
+        goTop: Math.round(go.top), goBottom: Math.round(go.bottom),
+        pdfTop: Math.round(pdf.top), pdfBottom: Math.round(pdf.bottom),
+        emailTop: Math.round(email.top), emailBottom: Math.round(email.bottom)
+      };
+    });
+    assert(
+      Math.abs(heroCtaAlign.goTop - heroCtaAlign.pdfTop) <= 1 &&
+      Math.abs(heroCtaAlign.goTop - heroCtaAlign.emailTop) <= 1 &&
+      Math.abs(heroCtaAlign.goBottom - heroCtaAlign.emailBottom) <= 1,
+      `Desktop 1200px ZH Hero CTA buttons & email pill should align on one equal-height row: ${JSON.stringify(heroCtaAlign)}`
+    );
 
     // 4. Desktop section screenshots
     const sections = [
