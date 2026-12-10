@@ -1623,8 +1623,6 @@ img, video, picture { max-width: 100%; }
   75% { transform: scale(.92); }
   100% { transform: scale(1.18); }
 }
-.like-count { font-weight: 800; color: #DC2626; font-family: var(--mono); transition: transform .15s ease, color .15s ease; }
-.like-badge-btn.popped .like-count { transform: scale(1.12); color: #B91C1C; }
 
 /* ---------- 减弱动效无障碍 ---------- */
 @media (prefers-reduced-motion: reduce) {

@@ -6,7 +6,8 @@ import { fileURLToPath } from 'url';
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 const STATS_PATH = path.resolve(__dirname, '../public/clawd-stats.json');
-const OUT_PDF = path.resolve(__dirname, '../public/resume.pdf');
+const OUT_PDF_ZH = path.resolve(__dirname, '../public/resume.pdf');
+const OUT_PDF_EN = path.resolve(__dirname, '../public/resume-en.pdf');
 
 function loadStats() {
   const fallback = {
@@ -21,21 +22,8 @@ function loadStats() {
   }
 }
 
-async function generateResume() {
-  const stats = loadStats();
-  const clawdStars = stats.clawd.stars.toLocaleString('en-US');
-  const clawdPrs = stats.clawd.mergedPrs;
-  const clawdReleases = stats.clawd.releases;
-  const clawdDownloadsWan = (Math.floor(stats.clawd.releaseDownloads / 1000) / 10).toFixed(1);
-  const xerjShort = (Math.floor(stats.xerj.stars / 100) / 10).toFixed(1);
-
-  const html = `<!doctype html>
-<html lang="zh-CN">
-<head>
-<meta charset="utf-8">
-<title>吕炳荣 - 个人简历</title>
-<style>
-  @page {
+function buildBaseCss() {
+  return `  @page {
     size: A4;
     margin: 11mm 12.5mm;
   }
@@ -347,7 +335,18 @@ async function generateResume() {
     font-variant-numeric: tabular-nums;
     font-size: 8.2pt;
     flex-shrink: 0;
-  }
+  }`;
+}
+
+function buildZhHtml(view) {
+  const { clawdStars, clawdPrs, clawdReleases, clawdDownloadsWan, xerjShort } = view;
+  return `<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>吕炳荣 - 个人简历</title>
+<style>
+${buildBaseCss()}
 </style>
 </head>
 <body>
@@ -495,28 +494,307 @@ async function generateResume() {
   </section>
 </body>
 </html>`;
+}
 
-  if (fs.existsSync(OUT_PDF)) {
-    try { fs.chmodSync(OUT_PDF, 0o666); } catch {}
+function buildEnHtml(view) {
+  const { clawdStars, clawdPrs, clawdReleases, clawdDownloadsK, xerjShort } = view;
+  return `<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Lyu Bingrong (YOIMIYA66) - Resume</title>
+<style>
+${buildBaseCss()}
+
+  /* ===== English Typography & Layout Calibration ===== */
+  @page {
+    size: A4;
+    margin: 10.5mm 12mm;
   }
+  body {
+    font-family: "Segoe UI", "Segoe UI Symbol", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+    font-size: 8.6pt;
+    line-height: 1.42;
+  }
+  .header {
+    padding-top: 8px;
+    padding-bottom: 8px;
+    margin-bottom: 9px;
+  }
+  .identity {
+    gap: 8px;
+  }
+  h1 {
+    font-size: 19pt;
+    letter-spacing: -0.01em;
+  }
+  .name-en {
+    font-size: 10pt;
+    letter-spacing: 0.01em;
+  }
+  .status-pill {
+    font-size: 8pt;
+    padding: 2.5px 9px;
+  }
+  .target-row {
+    margin-top: 4.5px;
+    font-size: 9pt;
+  }
+  .summary-line {
+    margin-top: 3px;
+    font-size: 8.45pt;
+  }
+  .contact-bar {
+    margin-top: 6px;
+    padding: 5px 11px;
+    font-size: 7.05pt;
+    font-family: ui-monospace, "Cascadia Mono", Consolas, monospace;
+  }
+  section {
+    margin-bottom: 11px;
+  }
+  h2 {
+    font-size: 9.7pt;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+    padding-bottom: 2.5px;
+    margin-bottom: 5.5px;
+  }
+  .item {
+    margin-bottom: 7.5px;
+  }
+  .item-left {
+    gap: 6px;
+  }
+  .item-title {
+    font-size: 9.25pt;
+  }
+  .item-role {
+    font-size: 8.5pt;
+  }
+  .item-date {
+    font-size: 8.05pt;
+  }
+  .badge {
+    font-size: 7.35pt;
+    padding: 0.5px 5.5px;
+  }
+  .meta-line {
+    font-size: 8.5pt;
+  }
+  ul.bullets {
+    margin-top: 2.5px;
+  }
+  ul.bullets li {
+    margin-bottom: 2.5px;
+  }
+  code {
+    font-size: 8pt;
+  }
+  .skills-table {
+    gap: 3.5px;
+  }
+  .skill-row {
+    grid-template-columns: 122px 1fr;
+    gap: 8px;
+    font-size: 8.35pt;
+  }
+  .honors-grid {
+    gap: 3px 16px;
+    font-size: 8.25pt;
+  }
+  .honor-yr {
+    font-size: 7.85pt;
+  }
+</style>
+</head>
+<body>
+  <header class="header">
+    <div class="header-top">
+      <div class="identity">
+        <h1>Lyu Bingrong</h1>
+        <span class="name-en">(YOIMIYA66)</span>
+      </div>
+      <span class="status-pill"><span class="status-dot"></span>2026 B.S. Graduate · Available Immediately</span>
+    </div>
+    <div class="target-row">
+      <span class="target-label">Target Roles: </span>LLM Evaluation &amp; Safety / AI Agent Systems / Computer Vision
+    </div>
+    <div class="summary-line">${clawdStars}+★ OSS Maintainer (XERJ Featured) · Challenge Cup Nat'l 1st · 2× Kaggle Bronze · BAAI LLM Eval Intern</div>
+    <div class="contact-bar">
+      <span>Email: <a class="primary-link" href="mailto:lyubingrong@foxmail.com">lyubingrong@foxmail.com</a></span>
+      <span class="sep">|</span>
+      <span>Alt: <a href="mailto:lvbingrong0129@gmail.com">lvbingrong0129@gmail.com</a></span>
+      <span class="sep">|</span>
+      <span>Web: <a href="https://yoimiya66.github.io/">yoimiya66.github.io</a></span>
+      <span class="sep">|</span>
+      <span>GitHub: <a href="https://github.com/YOIMIYA66">github.com/YOIMIYA66</a></span>
+    </div>
+  </header>
 
-  const browser = await chromium.launch({ channel: 'msedge' });
+  <section>
+    <h2>Education</h2>
+    <div class="item">
+      <div class="item-head">
+        <div class="item-left">
+          <span class="item-title">North University of China</span>
+          <span class="item-role">B.S. in Software Engineering</span>
+          <span class="badge badge--slate">GPA 3.3/5.0 (Top 10%)</span>
+          <span class="badge badge--slate">3rd-Class Merit Scholarship</span>
+        </div>
+        <span class="item-date">2022.09 – 2026.06</span>
+      </div>
+      <div class="meta-line"><span class="kw">Core Courses: </span>Foundations of AI (99), Machine Learning (90), Deep Learning &amp; Image Processing (80), Python &amp; Data Analysis (80), Operating&nbsp;Systems, Data Structures &amp; Algorithms.</div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Internship</h2>
+    <div class="item">
+      <div class="item-head">
+        <div class="item-left">
+          <span class="item-title">Beijing Academy of Artificial Intelligence (BAAI)</span>
+          <span class="item-role">Intelligent Evaluation Intern</span>
+          <span class="badge">LLM Safety &amp; Eval</span>
+        </div>
+        <span class="item-date">2024.11 – 2025.03</span>
+      </div>
+      <ul class="bullets">
+        <li><span class="kw">LLM Safety Red-Teaming: </span>Surveyed guardrails and jailbreak taxonomies (JailbreakBench, SORRY-Bench); built attack templates across instruction injection (roleplay, prompt extraction, priority override), obfuscation (Base64, Best-of-N), and chained prompts (multi-turn, STCA, SATA, ActorAttack, past-tense) to probe LLM defense boundaries.</li>
+        <li><span class="kw">Arena Corpus Profiling &amp; Filtering: </span>Designed a 15-dimension intent taxonomy over the 57k-entry LMSYS Chatbot Arena pool and profiled <span class="metric">28k+</span> representative prompts; revealed structural shifts between long-context (&gt;10k chars) and standard queries, translating findings into cleaning rules and eval weighting aligned with leaderboard dimensions.</li>
+        <li><span class="kw">Bilingual Eval Suite &amp; Diversity Scoring: </span>Co-built a <span class="metric">900+</span> bilingual eval suite across 8 domains (QA, retrieval, writing, math, coding, logic, subject knowledge, data formatting), applying embedding-matrix similarity scoring to quantify prompt semantic diversity.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section>
+    <h2>Open Source &amp; Projects</h2>
+    <div class="item">
+      <div class="item-head">
+        <div class="item-left">
+          <span class="item-title"><a class="ref" href="https://github.com/rullerzhou-afk/clawd-on-desk">Clawd on Desk</a></span>
+          <span class="badge">GitHub ${clawdStars}+ ★</span>
+          <span class="item-role">Core Maintainer</span>
+        </div>
+        <span class="item-date">2025 – 2026</span>
+      </div>
+      <ul class="bullets">
+        <li><span class="kw">Open-Source Maintenance &amp; Distribution: </span>Cross-platform AI coding companion (AGPL-3.0) supporting 26 tools (Claude Code, Codex, Cursor, Gemini, etc.) on official winget; authored <span class="metric">${clawdPrs} merged PRs</span> across ${clawdReleases} releases with <span class="metric">${clawdDownloadsK}k+</span> project GitHub Releases downloads.</li>
+        <li><span class="kw">Architecture &amp; System Stability: </span>Led global settings and state-machine refactoring; core commit <a class="ref" href="https://github.com/rullerzhou-afk/clawd-on-desk/commit/a86f96e6f4c44beb3c47b219aaee1c1b2ac6cd0c"><code>a86f96e</code></a> (477 L / 6 files) featured by <a class="ref" href="https://hub.xerj.org/contributors/YOIMIYA66">XERJ</a> (★${xerjShort}K) as a reference worked-example; extended async multi-agent hooks with polling &amp; throttling to keep CPU/memory low across concurrent sessions; fixed Windows tray/multi-DPI issues and maintained winget release CI.</li>
+      </ul>
+    </div>
+
+    <div class="item">
+      <div class="item-head">
+        <div class="item-left">
+          <span class="item-title">Mingmou Baji: Bilateral Retinal 8-Disease Screening</span>
+          <span class="badge">Challenge Cup Nat'l 1st</span>
+          <span class="item-role">Project Lead</span>
+        </div>
+        <span class="item-date">2024 – 2025</span>
+      </div>
+      <ul class="bullets">
+        <li>Addressed monocular models losing bilateral symmetry priors by designing a weight-shared twin CNN backbone with cross-eye feature fusion on <span class="metric">ODIR-5K+</span> for end-to-end 8-disease retinal screening (<span class="metric">AUC 98.4%</span>), earning a granted software copyright.</li>
+      </ul>
+    </div>
+
+    <div class="item">
+      <div class="item-head">
+        <div class="item-left">
+          <span class="item-title">Adverse-Weather Traffic Sign Recognition</span>
+          <span class="badge">RAICOM Nat'l 2nd</span>
+          <span class="item-role">Project Lead</span>
+        </div>
+        <span class="item-date">2025 – 2026</span>
+      </div>
+      <ul class="bullets">
+        <li>Built a two-stage adaptive de-rain/de-fog enhancement → object detection pipeline for haze, heavy rain, and night low-light conditions, optimizing data augmentation and inference strategies for weather-degraded traffic scenes.</li>
+      </ul>
+    </div>
+
+    <div class="item">
+      <div class="item-head">
+        <div class="item-left">
+          <span class="item-title">International AI Competitions &amp; PaddlePaddle Ecosystem</span>
+          <span class="badge">2× Kaggle Bronze</span>
+          <span class="badge badge--slate">PaddlePaddle Campus Leader</span>
+        </div>
+        <span class="item-date">2023 – 2026</span>
+      </div>
+      <ul class="bullets">
+        <li><span class="kw">2× Kaggle Bronze Medals: </span>NVIDIA Nemotron Reasoning (<span class="metric">Rank 256 / 4,185, Top 6.1%</span>; test-time search &amp; CoT pruning); Deep Past Akkadian Translation (<span class="metric">Rank 141 / 2,674, Top 5.3%</span>; low-resource PEFT/LoRA fine-tuning).</li>
+        <li><span class="kw">RecSys Competition: </span>TAAC × KDD Cup 2026 Recommendation Track — <span class="metric">Rank 160 / 1,873 (Top 8.5%)</span>.</li>
+        <li><span class="kw">PaddlePaddle Tooling &amp; Community: </span>Led Baidu PaddlePaddle Pilot Group at NUC, hosting CV &amp; LLM workshops; core contributor (<span class="metric">13&nbsp;commits</span>) to AI Studio fine-tuning Skill <a class="ref" href="https://github.com/liuyunlin/cli-trainer"><code>cli-trainer</code></a> (job scheduling, data validation, log streaming, credential sanitization).</li>
+      </ul>
+    </div>
+  </section>
+
+  <section>
+    <h2>Technical Skills</h2>
+    <div class="skills-table">
+      <div class="skill-row"><span class="skill-cat">LLM Eval &amp; Safety</span><span>Red-Teaming &amp; Jailbreak Templates, Prompt Taxonomy &amp; Cleaning, Bilingual Eval Design, Embedding Diversity.</span></div>
+      <div class="skill-row"><span class="skill-cat">AI Agents &amp; Systems</span><span>Electron / Node.js, JavaScript, Multi-Agent Async Hooks, State-Machine Decoupling, GitHub Actions CI/CD, winget.</span></div>
+      <div class="skill-row"><span class="skill-cat">Deep Learning &amp; Tools</span><span>Python, PyTorch, OpenCV, Hugging Face, PEFT / LoRA, Object Detection &amp; Image Enhancement, Docker, Git.</span></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Honors &amp; Awards (8)</h2>
+    <ul class="honors-grid">
+      <li><span class="honor-award">19th "Challenge Cup" AI+ Special Track — <b>Nat'l 1st</b></span><span class="honor-yr">2025</span></li>
+      <li><span class="honor-award">RAICOM Robotics Developer Finals — <b>Nat'l 2nd</b></span><span class="honor-yr">2026</span></li>
+      <li><span class="honor-award">Kaggle NVIDIA Nemotron Reasoning — <b>Int'l Bronze</b></span><span class="honor-yr">2026</span></li>
+      <li><span class="honor-award">Kaggle Deep Past Akkadian Translation — <b>Int'l Bronze</b></span><span class="honor-yr">2026</span></li>
+      <li><span class="honor-award">16th China College Service Outsourcing — <b>Nat'l 3rd</b></span><span class="honor-yr">2025</span></li>
+      <li><span class="honor-award">China Int'l College Innovation Finals — <b>Nat'l Bronze</b></span><span class="honor-yr">2024</span></li>
+      <li><span class="honor-award">6th Zhongguancun Talent Maker Global — <b>3rd Place</b></span><span class="honor-yr">2024</span></li>
+      <li><span class="honor-award">China Univ. Computer Comp. (C4) Ladder — <b>Prov. 2nd</b></span><span class="honor-yr">2024</span></li>
+    </ul>
+  </section>
+</body>
+</html>`;
+}
+
+async function renderPdf(browser, html, outPath) {
+  if (fs.existsSync(outPath)) {
+    try { fs.chmodSync(outPath, 0o666); } catch {}
+  }
+  const page = await browser.newPage({ viewport: { width: 794, height: 1123 } });
   try {
-    const page = await browser.newPage({ viewport: { width: 794, height: 1123 } });
     await page.setContent(html, { waitUntil: 'networkidle' });
     await page.pdf({
-      path: OUT_PDF,
+      path: outPath,
       format: 'A4',
       printBackground: true,
       preferCSSPageSize: true
     });
-    console.log('Generated resume PDF ->', OUT_PDF);
+    console.log('Generated resume PDF ->', outPath);
+  } finally {
+    await page.close();
+  }
+}
+
+async function generateResumes() {
+  const stats = loadStats();
+  const view = {
+    clawdStars: stats.clawd.stars.toLocaleString('en-US'),
+    clawdPrs: stats.clawd.mergedPrs,
+    clawdReleases: stats.clawd.releases,
+    clawdDownloadsWan: (Math.floor(stats.clawd.releaseDownloads / 1000) / 10).toFixed(1),
+    clawdDownloadsK: Math.floor(stats.clawd.releaseDownloads / 1000),
+    xerjShort: (Math.floor(stats.xerj.stars / 100) / 10).toFixed(1)
+  };
+
+  const browser = await chromium.launch({ channel: 'msedge' });
+  try {
+    await renderPdf(browser, buildZhHtml(view), OUT_PDF_ZH);
+    await renderPdf(browser, buildEnHtml(view), OUT_PDF_EN);
   } finally {
     await browser.close();
   }
 }
 
-generateResume().catch((err) => {
+generateResumes().catch((err) => {
   console.error(err);
   process.exit(1);
 });

@@ -83,6 +83,29 @@ async function main() {
     const honorsRows = await page.$$eval('.honors-table tbody tr', (rows) => rows.length);
     assert.strictEqual(honorsRows, 8, `Expected 8 pure awards in honors table, got ${honorsRows}`);
 
+    // 2c. Verify fake like counter is removed and ZH resume links point to ./resume.pdf
+    const likeCountEl = await page.$('#like-count');
+    assert.strictEqual(likeCountEl, null, '#like-count should not exist after removing hardcoded counter');
+    const likeBadge = await page.$('#like-badge');
+    assert(likeBadge, '#like-badge easter egg button should still exist');
+
+    const zhResumeLinks = await page.evaluate(() =>
+      ['.print-btn', '.social-resume'].map((sel) => {
+        const el = document.querySelector(sel);
+        return el ? { sel, href: el.getAttribute('href'), download: el.getAttribute('download') } : null;
+      })
+    );
+    for (const item of zhResumeLinks) {
+      assert(item, 'Expected resume link to exist in ZH mode');
+      assert.strictEqual(item.href, './resume.pdf', `ZH ${item.sel} should point to ./resume.pdf, got ${item.href}`);
+      assert.strictEqual(item.download, '吕炳荣-简历.pdf', `ZH ${item.sel} download mismatch: ${item.download}`);
+    }
+
+    for (const pdfPath of ['/resume.pdf', '/resume-en.pdf']) {
+      const pdfRes = await page.request.get(`http://localhost:4173${pdfPath}`);
+      assert.strictEqual(pdfRes.status(), 200, `Expected HTTP 200 for ${pdfPath}, got ${pdfRes.status()}`);
+    }
+
     const statsCheck = await page.evaluate(() => ({
       stars: document.querySelector('[data-stat="clawd-stars-exact"]')?.textContent.trim(),
       prs: document.querySelector('[data-stat="clawd-prs"]')?.textContent.trim(),
@@ -163,6 +186,23 @@ async function main() {
     assert.strictEqual(enCheck.lang, 'en', 'EN mode should set lang="en"');
     assert(!/[\u4e00-\u9fff]/.test(enCheck.title), `EN mode document.title should not contain Chinese: ${enCheck.title}`);
     assert.strictEqual(enCheck.leaks.length, 0, `EN mode leaked visible Chinese text:\n${enCheck.leaks.join('\n')}`);
+
+    // 6b. Verify EN mode switches resume links to ./resume-en.pdf and heart easter egg still works
+    const enResumeLinks = await page.evaluate(() =>
+      ['.print-btn', '.social-resume'].map((sel) => {
+        const el = document.querySelector(sel);
+        return el ? { sel, href: el.getAttribute('href'), download: el.getAttribute('download') } : null;
+      })
+    );
+    for (const item of enResumeLinks) {
+      assert(item, 'Expected resume link to exist in EN mode');
+      assert.strictEqual(item.href, './resume-en.pdf', `EN ${item.sel} should point to ./resume-en.pdf, got ${item.href}`);
+      assert.strictEqual(item.download, 'Lyu_Bingrong_Resume.pdf', `EN ${item.sel} download mismatch: ${item.download}`);
+    }
+    await page.click('#like-badge');
+    await page.waitForTimeout(100);
+    const eggTooltipShown = await page.$eval('#egg', (el) => el.classList.contains('show-tooltip'));
+    assert.strictEqual(eggTooltipShown, true, 'Clicking #like-badge should show encouraging tooltip');
 
     const enHero = await page.$('.cover');
     if (enHero) await enHero.screenshot({ path: path.join(ARTIFACT_DIR, 'desktop_hero_en.png') });

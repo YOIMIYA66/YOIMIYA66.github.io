@@ -27,6 +27,14 @@ import '@fontsource-variable/geist-mono/wght.css';
     document.querySelectorAll('[data-title-zh][data-title-en]').forEach((el) => {
       el.setAttribute('title', l === 'en' ? el.dataset.titleEn : el.dataset.titleZh);
     });
+
+    document.querySelectorAll('[data-href-zh][data-href-en]').forEach((el) => {
+      el.setAttribute('href', l === 'en' ? el.dataset.hrefEn : el.dataset.hrefZh);
+    });
+
+    document.querySelectorAll('[data-download-zh][data-download-en]').forEach((el) => {
+      el.setAttribute('download', l === 'en' ? el.dataset.downloadEn : el.dataset.downloadZh);
+    });
   }
 
   document.querySelectorAll('[data-set-lang]').forEach((b) => {
@@ -163,17 +171,10 @@ import '@fontsource-variable/geist-mono/wght.css';
   /* ---------- 5. 版权页彩蛋：16-Bit 像素点赞徽章 ---------- */
   const egg = document.getElementById('egg');
   const likeBtn = document.getElementById('like-badge');
-  const likeCountEl = document.getElementById('like-count');
   const tooltipZh = document.getElementById('like-tooltip-zh');
   const tooltipEn = document.getElementById('like-tooltip-en');
 
-  if (egg && likeBtn && likeCountEl) {
-    let likes = 66;
-    try {
-      likes = parseInt(localStorage.getItem('yoimiya_likes') || '66', 10);
-    } catch (e) {}
-    likeCountEl.textContent = likes;
-
+  if (egg && likeBtn) {
     const THANK_MESSAGES = [
       { zh: '感谢你的认可与支持！♥', en: 'Thank you for your support! ♥' },
       { zh: '收到一份鼓励，更有动力了！✨', en: 'Energy recharged! Thanks for the boost! ✨' },
@@ -185,10 +186,6 @@ import '@fontsource-variable/geist-mono/wght.css';
     let tooltipTimer = null;
 
     likeBtn.addEventListener('click', () => {
-      likes++;
-      try { localStorage.setItem('yoimiya_likes', String(likes)); } catch (e) {}
-      likeCountEl.textContent = likes;
-
       likeBtn.classList.remove('popped');
       void likeBtn.offsetWidth;
       likeBtn.classList.add('popped');
