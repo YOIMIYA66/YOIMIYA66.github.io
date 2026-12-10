@@ -381,7 +381,7 @@ ${buildBaseCss()}
           <span class="item-title">中北大学</span>
           <span class="item-role">软件工程 · 全日制工学学士</span>
           <span class="badge badge--slate">GPA 3.3/5.0（专业前 10%）</span>
-          <span class="badge badge--slate">校级三等奖学金</span>
+          <span class="badge badge--slate">二等奖学金×2 · 三等奖学金×2</span>
         </div>
         <span class="item-date">2022.09 – 2026.06</span>
       </div>
@@ -640,7 +640,7 @@ ${buildBaseCss()}
           <span class="item-title">North University of China</span>
           <span class="item-role">B.S. in Software Engineering</span>
           <span class="badge badge--slate">GPA 3.3/5.0 (Top 10%)</span>
-          <span class="badge badge--slate">3rd-Class Merit Scholarship</span>
+          <span class="badge badge--slate">2× 2nd &amp; 2× 3rd Scholarships</span>
         </div>
         <span class="item-date">2022.09 – 2026.06</span>
       </div>
