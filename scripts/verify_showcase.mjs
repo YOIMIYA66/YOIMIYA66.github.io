@@ -71,7 +71,7 @@ async function main() {
     await copyBtn.click();
     await page.waitForTimeout(2200);
     const restoredCopyText = (await copyBtn.$eval('.note .zh', (el) => el.textContent.trim()));
-    assert.strictEqual(restoredCopyText, '点击复制', `Copy button label should restore after rapid double-click, got "${restoredCopyText}"`);
+    assert.strictEqual(restoredCopyText, '一键复制', `Copy button label should restore after rapid double-click, got "${restoredCopyText}"`);
 
     for (const [cardSel, btnSel] of [['#contact .mail', '#copy-mail'], ['#contact .mail-alt', '#copy-mail-alt']]) {
       const wBefore = await page.$eval(cardSel, (el) => el.getBoundingClientRect().width);
