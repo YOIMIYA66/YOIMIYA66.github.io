@@ -973,7 +973,7 @@ html[data-lang="zh"] .pull {
   grid-template-columns: minmax(0, 360px) minmax(0, 1fr);
   gap: clamp(32px, 5vw, 72px);
   align-items: start;
-  margin-top: 40px;
+  margin-top: 28px;
 }
 .fgrid.showcase-grid {
   grid-template-columns: minmax(0, 480px) minmax(0, 1fr);
@@ -1387,7 +1387,7 @@ html[data-lang="zh"] .pull {
 .points {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  margin-top: 40px;
+  margin-top: 28px;
   border-top: 1px solid var(--rule-strong);
 }
 .points div { padding: 18px 24px 4px; border-left: 1px solid var(--rule); }
