@@ -366,6 +366,10 @@ import '@fontsource-variable/geist-mono/wght.css';
       setStat('clawd-downloads-zh', `${(Math.floor(releaseDownloads / 1000) / 10).toFixed(1)}万+`);
       setStat('clawd-downloads-en', `${Math.floor(releaseDownloads / 1000)}k+`);
     }
+    const xerjStars = data.xerj && Number(data.xerj.stars);
+    if (Number.isFinite(xerjStars) && xerjStars > 0) {
+      setStat('xerj-stars-short', `${(Math.floor(xerjStars / 100) / 10).toFixed(1)}k`);
+    }
     if (data.updatedAt) {
       setStat('stats-updated', data.updatedAt);
     }
@@ -389,7 +393,7 @@ import '@fontsource-variable/geist-mono/wght.css';
   }
 
   (async function syncLiveStats() {
-    const CACHE_KEY = 'yoimiya_gh_live_v1';
+    const CACHE_KEY = 'yoimiya_gh_live_v2';
     const CACHE_TTL = 30 * 60 * 1000;
 
     let base = await fetchJsonLow('./clawd-stats.json', 3000);
@@ -406,12 +410,14 @@ import '@fontsource-variable/geist-mono/wght.css';
       }
     } catch (e) {}
 
-    const [clawdMeta, releasesList] = await Promise.all([
+    const [clawdMeta, releasesList, xerjMeta] = await Promise.all([
       fetchJsonLow('https://api.github.com/repos/rullerzhou-afk/clawd-on-desk'),
-      fetchJsonLow('https://api.github.com/repos/rullerzhou-afk/clawd-on-desk/releases?per_page=100')
+      fetchJsonLow('https://api.github.com/repos/rullerzhou-afk/clawd-on-desk/releases?per_page=100'),
+      fetchJsonLow('https://api.github.com/repos/xerj-org/xerj')
     ]);
 
     const liveStars = clawdMeta && Number(clawdMeta.stargazers_count);
+    const liveXerjStars = xerjMeta && Number(xerjMeta.stargazers_count);
     let liveReleases = null;
     let liveDownloads = null;
     if (Array.isArray(releasesList) && releasesList.length > 0 && releasesList.length < 100) {
@@ -422,7 +428,7 @@ import '@fontsource-variable/geist-mono/wght.css';
       }, 0);
     }
 
-    if (!Number.isFinite(liveStars) && !liveReleases) return;
+    if (!Number.isFinite(liveStars) && !liveReleases && !Number.isFinite(liveXerjStars)) return;
 
     const merged = {
       updatedAt: new Date().toISOString().slice(0, 10),
@@ -431,6 +437,9 @@ import '@fontsource-variable/geist-mono/wght.css';
         mergedPrs: base?.clawd?.mergedPrs ?? 0,
         releases: liveReleases || (base?.clawd?.releases ?? 0),
         releaseDownloads: liveDownloads || (base?.clawd?.releaseDownloads ?? 0)
+      },
+      xerj: {
+        stars: Number.isFinite(liveXerjStars) ? liveXerjStars : (base?.xerj?.stars ?? 0)
       }
     };
 

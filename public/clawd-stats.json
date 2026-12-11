@@ -1,14 +1,14 @@
 {
-  "updatedAt": "2026-12-10",
+  "updatedAt": "2026-12-11",
   "clawd": {
     "repo": "rullerzhou-afk/clawd-on-desk",
-    "stars": 6900,
+    "stars": 6902,
     "mergedPrs": 74,
     "releases": 44,
-    "releaseDownloads": 259997
+    "releaseDownloads": 260686
   },
   "xerj": {
     "repo": "xerj-org/xerj",
-    "stars": 26739
+    "stars": 26863
   }
 }
