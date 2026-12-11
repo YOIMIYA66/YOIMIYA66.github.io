@@ -987,16 +987,19 @@ html[data-lang="zh"] .pull {
 }
 .showcase-grid:not(.showcase-grid--cv) .proof-bar {
   margin-top: 16px;
-  padding: 10px 12px;
-  gap: 8px 10px;
+  padding: 9px 10px;
+  gap: 6px 8px;
+}
+.showcase-grid:not(.showcase-grid--cv) .proof-bar-actions {
+  gap: 6px;
 }
 .showcase-grid:not(.showcase-grid--cv) .proof-bar-text {
-  font-size: 11.5px;
-  letter-spacing: .04em;
+  font-size: 11px;
+  letter-spacing: .03em;
 }
 .showcase-grid:not(.showcase-grid--cv) .proof-card-link {
-  padding: 6px 10px;
-  font-size: 11.5px;
+  padding: 5px 8px;
+  font-size: 11px;
 }
 .fgrid.showcase-grid--cv {
   grid-template-columns: minmax(0, 1.88fr) minmax(300px, 1fr);

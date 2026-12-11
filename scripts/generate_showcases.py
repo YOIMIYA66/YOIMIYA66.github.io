@@ -53,7 +53,7 @@ def create_work03(lang='zh'):
     draw.ellipse([52, 14, 62, 24], fill=(39, 201, 63, 255))
     
     draw.text((78, 13), "KAGGLE_STANDINGS :: FRONTIER_REASONING & LOW_RESOURCE_NLP", fill=(148, 163, 184, 255), font=f['title'])
-    badge_text = "2x BRONZE MEDALS · VERIFIED"
+    badge_text = "2x KAGGLE BRONZE MEDALS"
     badge_bbox = f['sm'].getbbox(badge_text)
     badge_w = badge_bbox[2] - badge_bbox[0]
     badge_pad_x = 16
