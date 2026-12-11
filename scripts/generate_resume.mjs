@@ -340,7 +340,7 @@ function buildBaseCss() {
 }
 
 function buildZhHtml(view) {
-  const { clawdStars, clawdPrs, clawdReleases, clawdDownloadsWan } = view;
+  const { clawdStars, clawdPrs, clawdReleases, clawdDownloadsWan, xerjStarsShort } = view;
   return `<!doctype html>
 <html lang="zh-CN">
 <head>
@@ -422,7 +422,7 @@ ${buildBaseCss()}
       </div>
       <ul class="bullets">
         <li><span class="kw">开源核心维护与分发：</span>跨平台 AI 编程工具桌面伴侣（AGPL-3.0），接入 Claude Code、Codex、Cursor、Gemini 等 26 款主流工具并上架官方 winget；个人累计合并 <span class="metric">${clawdPrs} 个 PR</span>，项目发布 ${clawdReleases} 个版本，项目 GitHub Releases 累计下载 <span class="metric">${clawdDownloadsWan} 万+</span>。</li>
-        <li><span class="kw">设置系统重构与稳定性：</span>推进多轮设置控件与交互重构（#964、#968、#1036 等），提交 <a class="ref" href="https://github.com/rullerzhou-afk/clawd-on-desk/commit/a86f96e6f4c44beb3c47b219aaee1c1b2ac6cd0c"><code>a86f96e</code></a>（8 文件，+535/−56，抽出 <code>createSubpageHost</code> 并补全测试）入选 <a class="ref" href="https://hub.xerj.org/contributors/YOIMIYA66">XERJ Corpus Hub</a> 参考实现；扩展多 Agent 异步 Hook 接入；修复 Windows 托盘与多屏 DPI 漂移并维护自动化发版 CI。</li>
+        <li><span class="kw">设置系统重构与稳定性：</span>推进多轮设置控件与交互重构（#964、#968、#1036 等），提交 <a class="ref" href="https://github.com/rullerzhou-afk/clawd-on-desk/commit/a86f96e6f4c44beb3c47b219aaee1c1b2ac6cd0c"><code>a86f96e</code></a>（8 文件，+535/−56，抽出 <code>createSubpageHost</code> 并补全测试）入选 <a class="ref" href="https://hub.xerj.org/contributors/YOIMIYA66">XERJ Corpus Hub</a>（<a class="ref" href="https://github.com/xerj-org/xerj">主项目 ${xerjStarsShort}★</a>）参考实现；扩展多 Agent 异步 Hook 接入；修复 Windows 托盘与多屏 DPI 漂移并维护自动化发版 CI。</li>
       </ul>
     </div>
 
@@ -450,7 +450,7 @@ ${buildBaseCss()}
         <span class="item-date">2026</span>
       </div>
       <ul class="bullets">
-        <li>初赛自建外部天气数据清洗管线，「清洗外源预训练→官方 + sqrt 权重」单模 <span class="metric">0.9425</span>（推理 82s）、三模 <span class="metric">0.9450</span>；决赛 5 折 ConvNeXt-Small + 单折 DINOv3（0.45:0.55）达 <span class="metric">0.969</span>，修复 778 组 aHash 泄露与 BGR/RGB 偏移。</li>
+        <li>初赛自建外源天气数据清洗管线，「外源预训练→官方 + sqrt 权重收尾」两阶段单模 <code>ConvNeXt-Tiny-ECA</code> 达 <span class="metric">0.9425</span>（推理 82s）；决赛 5 折 ConvNeXt-Small + 单折 DINOv3（0.45:0.55）达 <span class="metric">0.969</span>，修复 778 组 aHash 泄露与 BGR/RGB 偏移。</li>
       </ul>
     </div>
 
@@ -498,7 +498,7 @@ ${buildBaseCss()}
 }
 
 function buildEnHtml(view) {
-  const { clawdStars, clawdPrs, clawdReleases, clawdDownloadsK } = view;
+  const { clawdStars, clawdPrs, clawdReleases, clawdDownloadsK, xerjStarsShort } = view;
   return `<!doctype html>
 <html lang="en">
 <head>
@@ -681,7 +681,7 @@ ${buildBaseCss()}
       </div>
       <ul class="bullets">
         <li><span class="kw">Open-Source Maintenance &amp; Distribution: </span>Cross-platform AI coding companion (AGPL-3.0) supporting 26 tools (Claude Code, Codex, Cursor, Gemini, etc.) on official winget; authored <span class="metric">${clawdPrs} merged PRs</span> across ${clawdReleases} releases with <span class="metric">${clawdDownloadsK}k+</span> project GitHub Releases downloads.</li>
-        <li><span class="kw">Settings Refactors &amp; Reliability: </span>Led settings UI refactors (#964, #968, #1036); commit <a class="ref" href="https://github.com/rullerzhou-afk/clawd-on-desk/commit/a86f96e6f4c44beb3c47b219aaee1c1b2ac6cd0c"><code>a86f96e</code></a> (8 files, +535/−56; extracted <code>createSubpageHost</code> with tests) included in <a class="ref" href="https://hub.xerj.org/contributors/YOIMIYA66">XERJ Corpus Hub</a>; extended async multi-agent hooks with polling &amp; throttling; fixed Windows tray/multi-DPI issues and maintained winget release CI.</li>
+        <li><span class="kw">Settings Refactors &amp; Reliability: </span>Led settings UI refactors (#964, #968, #1036); commit <a class="ref" href="https://github.com/rullerzhou-afk/clawd-on-desk/commit/a86f96e6f4c44beb3c47b219aaee1c1b2ac6cd0c"><code>a86f96e</code></a> (8 files, +535/−56; extracted <code>createSubpageHost</code> with tests) included in <a class="ref" href="https://hub.xerj.org/contributors/YOIMIYA66">XERJ Corpus Hub</a> (<a class="ref" href="https://github.com/xerj-org/xerj">${xerjStarsShort}★ parent repo</a>); extended async multi-agent hooks with polling &amp; throttling; fixed Windows tray/multi-DPI issues and maintained winget release CI.</li>
       </ul>
     </div>
 
@@ -709,7 +709,7 @@ ${buildBaseCss()}
         <span class="item-date">2026</span>
       </div>
       <ul class="bullets">
-        <li>Prelims (4-class weather): cleaned external data for 2-stage pretrain → official sqrt-weighted (<span class="metric">0.9425</span>, 82s inf.) &amp; 3-model (<span class="metric">0.9450</span>). Finals (25-class signs): 5-fold ConvNeXt-Small + 1-fold DINOv3 (0.45:0.55) hit <span class="metric">0.969</span>; fixed 778 aHash leaks &amp; BGR/RGB skew.</li>
+        <li>Prelims (4-class weather): cleaned external data for 2-stage pretrain → official sqrt-weighted <code>ConvNeXt-Tiny-ECA</code> (<span class="metric">0.9425</span>, 82s inf.). Finals (25-class signs): 5-fold ConvNeXt-Small + 1-fold DINOv3 (0.45:0.55) hit <span class="metric">0.969</span>; fixed 778 aHash leaks &amp; BGR/RGB skew.</li>
       </ul>
     </div>
 
@@ -782,7 +782,8 @@ async function generateResumes() {
     clawdPrs: stats.clawd.mergedPrs,
     clawdReleases: stats.clawd.releases,
     clawdDownloadsWan: (Math.floor(stats.clawd.releaseDownloads / 1000) / 10).toFixed(1),
-    clawdDownloadsK: Math.floor(stats.clawd.releaseDownloads / 1000)
+    clawdDownloadsK: Math.floor(stats.clawd.releaseDownloads / 1000),
+    xerjStarsShort: `${(Math.floor((stats.xerj?.stars ?? 26863) / 100) / 10).toFixed(1)}k`
   };
 
   const browser = await chromium.launch({ channel: 'msedge' });

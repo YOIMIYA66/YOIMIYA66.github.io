@@ -100,22 +100,28 @@ async function main() {
 
     const credibilityCheck = await page.evaluate(() => {
       const fullText = document.body.textContent + ' ' + Array.from(document.querySelectorAll('meta[content]')).map((m) => m.content).join(' ');
+      const xerjFootnote = document.querySelector('.xerj-footnote');
+      const xerjStarEl = xerjFootnote?.querySelector('[data-stat="xerj-stars-short"]');
       return {
-        hasXerjStars: /26\.7K|2\.67\s*万/i.test(fullText),
+        xerjStarText: xerjStarEl ? xerjStarEl.textContent.trim() : null,
+        hasXerjRepoLink: Boolean(xerjFootnote?.querySelector('a[href="https://github.com/xerj-org/xerj"]')),
         hasOldCommitScale: /477\s*行|\+477\s*L/.test(fullText),
         hasIntlBronze: /国际铜牌|Int'l Bronze/.test(fullText),
         hasFakeNemotronTts: /Test-Time Search|思维链剪枝|测试时推理搜索|测试时提示搜索/i.test(fullText),
         hasFakeDeepPastPeft: /低资源古语料\s*PEFT|Low-Resource PEFT/i.test(fullText),
+        hasWeakRaicomEnsemble: /三模融合|0\.9450/.test(fullText),
         hasXerjCard: Boolean(document.querySelector('.xerj-showcase-card')),
-        hasXerjFootnote: Boolean(document.querySelector('.xerj-footnote')),
+        hasXerjFootnote: Boolean(xerjFootnote),
         hasDeepPastNote: Boolean(document.querySelector('#kaggle-project .work-note'))
       };
     });
-    assert.strictEqual(credibilityCheck.hasXerjStars, false, 'Site should not advertise XERJ star count');
+    assert(/^\d+\.\dk$/.test(credibilityCheck.xerjStarText || ''), `Expected synced XERJ parent repo stars inside .xerj-footnote, got "${credibilityCheck.xerjStarText}"`);
+    assert.strictEqual(credibilityCheck.hasXerjRepoLink, true, 'XERJ footnote should link parent repo star count to xerj-org/xerj');
     assert.strictEqual(credibilityCheck.hasOldCommitScale, false, 'Site should use verified commit a86f96e scale (8 files, +535/-56)');
     assert.strictEqual(credibilityCheck.hasIntlBronze, false, 'Site should use "Kaggle 铜牌 / Kaggle Bronze" without "国际 / Int\'l"');
     assert.strictEqual(credibilityCheck.hasFakeNemotronTts, false, 'Site should not claim Test-Time Search / CoT pruning on Nemotron');
     assert.strictEqual(credibilityCheck.hasFakeDeepPastPeft, false, 'Site should not claim PEFT/LoRA fine-tuning on Deep Past');
+    assert.strictEqual(credibilityCheck.hasWeakRaicomEnsemble, false, 'Work 02 should highlight the 0.9425 two-stage single model without weak 3-model 0.9450 mention');
     assert.strictEqual(credibilityCheck.hasXerjCard, false, 'Oversized XERJ card should be removed');
     assert.strictEqual(credibilityCheck.hasXerjFootnote, true, 'Compact XERJ footnote should exist in Work 01');
     assert.strictEqual(credibilityCheck.hasDeepPastNote, true, 'Deep Past data-bottleneck post-mortem .work-note should exist in Work 03');

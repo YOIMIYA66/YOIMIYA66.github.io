@@ -25,25 +25,25 @@ def get_fonts():
     sans_bold = ["msyhbd.ttc", "segoeuib.ttf", "arialbd.ttf"]
     sans_reg = ["msyh.ttc", "segoeui.ttf", "arial.ttf"]
     return {
-        "bar_mono": load_font(mono_bold, 12),
-        "bar_badge": load_font(mono_bold, 11),
-        "sec_title": load_font(sans_bold, 13.5),
-        "pill_bold": load_font(mono_bold, 12),
-        "pill_sm": load_font(sans_bold, 10.8),
-        "node_tag": load_font(mono_bold, 9.5),
-        "node_title": load_font(sans_bold, 13.2),
-        "node_sub": load_font(sans_reg, 10.8),
-        "eye_lbl": load_font(sans_bold, 11.2),
-        "micro": load_font(sans_reg, 10.2),
-        "mono_sm": load_font(mono_bold, 10.2),
-        "mono_md": load_font(mono_bold, 12.2),
-        "disease_code": load_font(mono_bold, 12),
-        "disease_name": load_font(sans_reg, 11),
-        "metric_big": load_font(mono_bold, 25),
-        "metric_mid": load_font(mono_bold, 22),
-        "metric_lbl": load_font(sans_bold, 12),
-        "proof_tag": load_font(mono_bold, 9.8),
-        "proof_txt": load_font(sans_reg, 11.4),
+        "bar_mono": load_font(mono_bold, 12.5),
+        "bar_badge": load_font(mono_bold, 11.5),
+        "sec_title": load_font(sans_bold, 14.5),
+        "pill_bold": load_font(mono_bold, 12.5),
+        "pill_sm": load_font(sans_bold, 11.8),
+        "node_tag": load_font(mono_bold, 10.4),
+        "node_title": load_font(sans_bold, 14.4),
+        "node_sub": load_font(sans_reg, 11.8),
+        "eye_lbl": load_font(sans_bold, 12.2),
+        "micro": load_font(sans_reg, 11.2),
+        "mono_sm": load_font(mono_bold, 11.2),
+        "mono_md": load_font(mono_bold, 13.0),
+        "disease_code": load_font(mono_bold, 12.5),
+        "disease_name": load_font(sans_reg, 12.0),
+        "metric_big": load_font(mono_bold, 27),
+        "metric_mid": load_font(mono_bold, 24),
+        "metric_lbl": load_font(sans_bold, 12.8),
+        "proof_tag": load_font(mono_bold, 10.6),
+        "proof_txt": load_font(sans_reg, 12.4),
     }
 
 
@@ -246,12 +246,12 @@ def create_work02_eye_showcase(lang="zh"):
         draw_centered_text(draw, [s(36), s(cy + r + 6), s(180), s(cy + r + 24)], lbl, f["eye_lbl"], INK_MID)
 
     # Preprocessing pill at bottom of Col 1
-    prep_box = [s(36), s(398), s(184), s(422)]
+    prep_box = [s(28), s(398), s(192), s(422)]
     draw.rectangle(prep_box, fill=CARD_BG, outline=BORDER, width=s(1))
     draw_centered_text(
         draw,
         prep_box,
-        "Center-Crop · No Watermark" if lang == "en" else "中心裁剪 · 去黑边与水印",
+        "Center-Crop · Clean" if lang == "en" else "中心裁剪 · 去黑边与水印",
         f["micro"],
         INK_DIM,
     )
@@ -283,7 +283,7 @@ def create_work02_eye_showcase(lang="zh"):
 
     # Shared Weights Bridge
     draw_dashed_vline(draw, 359, 216, 268, TERRA, width=1.6, dash=4, gap=3)
-    share_pill = [s(268), s(229), s(450), s(255)]
+    share_pill = [s(254), s(229), s(464), s(255)]
     draw.rectangle(share_pill, fill=TERRA_BG, outline=TERRA, width=s(1.2))
     draw_centered_text(
         draw,
@@ -432,14 +432,14 @@ def create_work02_eye_showcase(lang="zh"):
     res_box = [s(804), s(316), s(1064), s(422)]
     draw.rectangle(res_box, fill=EMERALD_BG, outline=EMERALD_BD, width=s(1.5))
     draw.text((s(818), s(326)), "PATIENT-LEVEL ODIR-5K+", fill=EMERALD, font=f["node_tag"])
-    draw.text((s(818), s(346)), "0.9183", fill=(255, 255, 255, 255), font=f["metric_big"])
-    draw.text((s(942), s(357)), "Macro-AUC", fill=EMERALD, font=f["metric_lbl"])
+    draw.text((s(818), s(344)), "0.9183", fill=(255, 255, 255, 255), font=f["metric_big"])
+    draw.text((s(950), s(356)), "Macro-AUC", fill=EMERALD, font=f["metric_lbl"])
     sub_res = (
-        "Weighted-AUC 0.8822 · Copyright Granted"
+        "Weighted 0.8822 · Copyright Granted"
         if lang == "en"
-        else "Weighted-AUC 0.8822 · 获批软件著作权"
+        else "Weighted 0.8822 · 获批软件著作权"
     )
-    draw.text((s(818), s(393)), sub_res, fill=EMERALD_HI, font=f["micro"])
+    draw.text((s(818), s(392)), sub_res, fill=EMERALD_HI, font=f["micro"])
 
     # =========================================================================
     # TRACK 02: RAICOM ADVERSE-WEATHER & TRAFFIC SIGN VISION (y = 448..642)
@@ -469,7 +469,7 @@ def create_work02_eye_showcase(lang="zh"):
     draw_centered_text(draw, w1_pill, "0.45", f["mono_sm"], CYAN_HI)
     draw.text(
         (s(48), s(532)),
-        "5-Fold Supervised CNN · Local Edges" if lang == "en" else "5 折监督卷积 · 局部纹理与数字边缘",
+        "5-Fold CNN · Local Edge Cues" if lang == "en" else "5 折监督卷积 · 局部边缘纹理",
         fill=INK_DIM,
         font=f["micro"],
     )
@@ -482,7 +482,7 @@ def create_work02_eye_showcase(lang="zh"):
     draw_centered_text(draw, w2_pill, "0.55", f["mono_sm"], AMBER_HI)
     draw.text(
         (s(48), s(602)),
-        "1-Fold Self-Sup ViT · Weather Robust" if lang == "en" else "单折自监督基座 · 恶劣光照域鲁棒",
+        "1-Fold ViT · Weather Robust" if lang == "en" else "单折自监督 ViT · 恶劣光照鲁棒",
         fill=INK_DIM,
         font=f["micro"],
     )
@@ -513,15 +513,15 @@ def create_work02_eye_showcase(lang="zh"):
     # Right: 3 Compact Verified Proof Strips (x=604..1064)
     strips = (
         [
-            ("PRELIMS", CYAN_BG, CYAN_BD, CYAN_HI, "Cleaned External 2-Stage: 0.9425 (82s inf.) · 3-Model 0.9450"),
-            ("CV LEAK", EMERALD_BG, EMERALD_BD, EMERALD_HI, "778 aHash near-duplicate leaks caught → Grouped 5-Fold CV"),
+            ("PRELIMS", CYAN_BG, CYAN_BD, CYAN_HI, "Cleaned 2-Stage Single Model: 0.9425 (82s inf.)"),
+            ("CV LEAK", EMERALD_BG, EMERALD_BD, EMERALD_HI, "778 aHash near-duplicate leaks → Grouped 5-Fold CV"),
             ("PARITY", AMBER_BG, AMBER_BD, AMBER_HI, "OpenCV BGR/RGB fix: prelims online F1 0.7735 → 0.93+"),
         ]
         if lang == "en"
         else [
-            ("PRELIMS", CYAN_BG, CYAN_BD, CYAN_HI, "初赛 4 类：清洗外源两阶段 0.9425 (推理 82s) · 三模融合 0.9450"),
-            ("CV LEAK", EMERALD_BG, EMERALD_BD, EMERALD_HI, "aHash 排查 778 组近重复跨折泄露 → 重建严格分组 5 折"),
-            ("PARITY", AMBER_BG, AMBER_BD, AMBER_HI, "修复 OpenCV BGR/RGB 偏移：初赛线上 F1 0.7735 → 0.93+"),
+            ("PRELIMS", CYAN_BG, CYAN_BD, CYAN_HI, "初赛 4 类：清洗外源两阶段单模 0.9425（推理 82s）"),
+            ("CV LEAK", EMERALD_BG, EMERALD_BD, EMERALD_HI, "aHash 排查 778 组近重复泄露 → 重建严格分组 5 折"),
+            ("PARITY", AMBER_BG, AMBER_BD, AMBER_HI, "修复 OpenCV BGR/RGB 偏移：初赛 F1 0.7735 → 0.93+"),
         ]
     )
 
@@ -531,7 +531,7 @@ def create_work02_eye_showcase(lang="zh"):
         tbox = [s(614), s(sy + 8), s(684), s(sy + 30)]
         draw.rectangle(tbox, fill=tbg, outline=tbd, width=s(1))
         draw_centered_text(draw, tbox, tag, f["proof_tag"], tfg)
-        draw.text((s(696), s(sy + 11)), txt, fill=INK_HI, font=f["proof_txt"])
+        draw.text((s(696), s(sy + 10)), txt, fill=INK_HI, font=f["proof_txt"])
 
     # Downsample 2x -> 1x with LANCZOS for crisp anti-aliased finish
     final_img = canvas.resize((W, H), Image.Resampling.LANCZOS)

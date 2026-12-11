@@ -3,14 +3,14 @@ from PIL import Image, ImageDraw, ImageFont
 
 def get_fonts():
     try:
-        font_mono_lg = ImageFont.truetype("arialbd.ttf", 22)
+        font_mono_lg = ImageFont.truetype("arialbd.ttf", 24)
         font_mono_md = ImageFont.truetype("arialbd.ttf", 15)
-        font_mono_sm = ImageFont.truetype("arialbd.ttf", 12)
-        font_title = ImageFont.truetype("arial.ttf", 13)
-        font_zh_title = ImageFont.truetype("msyhbd.ttc", 13)
-        font_zh_body = ImageFont.truetype("msyh.ttc", 11)
-        font_zh_tag = ImageFont.truetype("msyhbd.ttc", 11)
-        font_zh_micro = ImageFont.truetype("msyh.ttc", 9)
+        font_mono_sm = ImageFont.truetype("arialbd.ttf", 13)
+        font_title = ImageFont.truetype("arial.ttf", 13.5)
+        font_zh_title = ImageFont.truetype("msyhbd.ttc", 14)
+        font_zh_body = ImageFont.truetype("msyh.ttc", 13)
+        font_zh_tag = ImageFont.truetype("msyhbd.ttc", 12)
+        font_zh_micro = ImageFont.truetype("msyh.ttc", 10)
     except:
         font_mono_lg = ImageFont.load_default()
         font_mono_md = font_mono_lg
@@ -98,32 +98,32 @@ def create_work03(lang='zh'):
     
     # Col 1: Deep Past
     draw.rectangle([card_margin, b_top, card_margin + col_w, b_top + b_h], fill=(16, 24, 39, 255), outline=(34, 47, 67, 255), width=1)
-    draw.text((card_margin + 16, b_top + 12), "DEEP PAST AKKADIAN", fill=(148, 163, 184, 255), font=f['sm'])
-    draw.text((card_margin + 16, b_top + 32), "Rank 141 / 2,674", fill=(251, 191, 36, 255), font=f['lg'])
+    draw.text((card_margin + 16, b_top + 11), "DEEP PAST AKKADIAN", fill=(148, 163, 184, 255), font=f['sm'])
+    draw.text((card_margin + 16, b_top + 31), "Rank 141 / 2,674", fill=(251, 191, 36, 255), font=f['lg'])
     # Bronze badge box
-    draw.rectangle([card_margin + 16, b_top + 68, card_margin + 160, b_top + 88], fill=(180, 83, 9, 255))
-    draw.text((card_margin + 24, b_top + 71), "BRONZE · TOP 5.3%", fill=(255, 255, 255, 255), font=f['sm'])
-    draw.text((card_margin + 16, b_top + 98), desc1, fill=(148, 163, 184, 255), font=desc_font)
+    draw.rectangle([card_margin + 16, b_top + 66, card_margin + 170, b_top + 88], fill=(180, 83, 9, 255))
+    draw.text((card_margin + 24, b_top + 70), "BRONZE · TOP 5.3%", fill=(255, 255, 255, 255), font=f['sm'])
+    draw.text((card_margin + 16, b_top + 96), desc1, fill=(196, 206, 220, 255), font=desc_font)
     
     # Col 2: Nemotron
     col2_x = card_margin + col_w + 12
     draw.rectangle([col2_x, b_top, col2_x + col_w, b_top + b_h], fill=(16, 24, 39, 255), outline=(34, 47, 67, 255), width=1)
-    draw.text((col2_x + 16, b_top + 12), "NVIDIA NEMOTRON REASONING", fill=(148, 163, 184, 255), font=f['sm'])
-    draw.text((col2_x + 16, b_top + 32), "Rank 256 / 4,185", fill=(251, 191, 36, 255), font=f['lg'])
+    draw.text((col2_x + 16, b_top + 11), "NVIDIA NEMOTRON REASONING", fill=(148, 163, 184, 255), font=f['sm'])
+    draw.text((col2_x + 16, b_top + 31), "Rank 256 / 4,185", fill=(251, 191, 36, 255), font=f['lg'])
     # Bronze badge box
-    draw.rectangle([col2_x + 16, b_top + 68, col2_x + 160, b_top + 88], fill=(180, 83, 9, 255))
-    draw.text((col2_x + 24, b_top + 71), "BRONZE · TOP 6.1%", fill=(255, 255, 255, 255), font=f['sm'])
-    draw.text((col2_x + 16, b_top + 98), desc2, fill=(148, 163, 184, 255), font=desc_font)
+    draw.rectangle([col2_x + 16, b_top + 66, col2_x + 170, b_top + 88], fill=(180, 83, 9, 255))
+    draw.text((col2_x + 24, b_top + 70), "BRONZE · TOP 6.1%", fill=(255, 255, 255, 255), font=f['sm'])
+    draw.text((col2_x + 16, b_top + 96), desc2, fill=(196, 206, 220, 255), font=desc_font)
 
     # Col 3: KDD Cup
     col3_x = col2_x + col_w + 12
     draw.rectangle([col3_x, b_top, col3_x + col_w, b_top + b_h], fill=(16, 24, 39, 255), outline=(34, 47, 67, 255), width=1)
-    draw.text((col3_x + 16, b_top + 12), "TAAC x KDD CUP 2026", fill=(148, 163, 184, 255), font=f['sm'])
-    draw.text((col3_x + 16, b_top + 32), "Rank 160 / 1,873", fill=(56, 189, 248, 255), font=f['lg'])
+    draw.text((col3_x + 16, b_top + 11), "TAAC x KDD CUP 2026", fill=(148, 163, 184, 255), font=f['sm'])
+    draw.text((col3_x + 16, b_top + 31), "Rank 160 / 1,873", fill=(56, 189, 248, 255), font=f['lg'])
     # Top 8.5% badge box
-    draw.rectangle([col3_x + 16, b_top + 68, col3_x + 150, b_top + 88], fill=(3, 105, 161, 255))
-    draw.text((col3_x + 24, b_top + 71), "GLOBAL TOP 8.5%", fill=(255, 255, 255, 255), font=f['sm'])
-    draw.text((col3_x + 16, b_top + 98), desc3, fill=(148, 163, 184, 255), font=desc_font)
+    draw.rectangle([col3_x + 16, b_top + 66, col3_x + 162, b_top + 88], fill=(3, 105, 161, 255))
+    draw.text((col3_x + 24, b_top + 70), "GLOBAL TOP 8.5%", fill=(255, 255, 255, 255), font=f['sm'])
+    draw.text((col3_x + 16, b_top + 96), desc3, fill=(196, 206, 220, 255), font=desc_font)
 
     suffix = '-en' if lang == 'en' else ''
     canvas.save(f'public/assets/work03-kaggle-showcase{suffix}.png', 'PNG', optimize=True)
